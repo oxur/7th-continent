@@ -21,6 +21,12 @@ Start at AGENTS.md without chat context. Locate movement cost and reachability v
 
 [Arc ledger](ledger.md) owns composition. CDC assembles the close and reconciles each finding to a row. Sofie independently checks the final source and records the gate before declaring the arc closed. Stop here.
 
+## Current execution
+
+CDC holds exclusive planning mutation/index ownership following Sofie’s opening handoff. Source mutation/index belongs to CC only. Slice 01 is open with [plan](slice01-table-reference/slice-plan.md), [ledger](slice01-table-reference/ledger.md) and immutable initial [assignment](slice01-table-reference/cc-prompt.md); ready for Sofie to dispatch the approved CC context. The Slice 01 report returns via a unique temporary path so CDC preserves it with attribution without overlapping planning edits. Slice 02 detail remains held until Slice 01 acceptance.
+
 ## Version History
 
 - v1.0 · 2026-12-24 · Opened on the starter revision. Text and data precede the owner-only visual build so the first increment stands on its own.
+
+- v1.1 · 2026-12-24 · CDC opened Slice 01 with a source-grounded recipe, exact file/data contracts, full intake and semantic checks; recorded exclusive ownership and report transport from the first-slice handoff. No scope change.
