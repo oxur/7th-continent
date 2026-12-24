@@ -1,6 +1,6 @@
 # Slice 02 · Private illustrated edition
 
-Status: open, ready for CC dispatch. Plan v1.0, 2026-12-24. Parent: [Arc 01](../arc-plan.md), increment 2. Acceptance: [ledger.md](ledger.md), 9 rows.
+Status: independent review complete; Python delivery superseded, remaining obligations transferred to Slice 03. Plan v1.1, 2026-12-24. Parent: [Arc 01](../arc-plan.md), increment 2. Acceptance: [ledger.md](ledger.md), 9 preserved rows. The binding design below records the issued historical assignment; current execution follows the Rust-only amendment in Arc 01 and Slice 03. No Python commands may be executed.
 
 ## Outcome and ownership
 
@@ -59,3 +59,4 @@ Current assignment: `arc01-rules/slice02-illustrated-edition/cc-prompt.md`.
 ## Version History
 
 - v1.0 · 2026-12-24 · Opened from accepted Slice 01 IDs/locations. Resolved private-output ownership, deterministic edition/manifest, strict schema/link validation and real clean/populated checks; no user CLI or later-arc work.
+- v1.1 · 2026-12-24 · Reviewed `58f4b81`; preserved CC report verbatim and independent evidence. Duncan superseded Python delivery. Shared-loader findings and final-build rows explicitly re-enter Slice 03. This is not full Slice 02 or Arc 01 acceptance.
