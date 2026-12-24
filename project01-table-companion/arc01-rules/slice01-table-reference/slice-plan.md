@@ -1,6 +1,6 @@
 # Slice 01 · Table reference
 
-Status: open; assignment ready for CC dispatch. Parent: [Arc 01](../arc-plan.md), increment 1. Plan v1.0, 2026-12-24. Acceptance: [ledger.md](ledger.md), 10 rows.
+Status: open; initial candidate reviewed with changes required; iteration 01 ready for CC dispatch. Parent: [Arc 01](../arc-plan.md), increment 1. Plan v1.1, 2026-12-24. Acceptance: [ledger.md](ledger.md), 10 rows.
 
 ## Outcome and boundaries
 
@@ -36,12 +36,19 @@ CDC completed the prompt-authoring six-part check: the source is a clean starter
 
 ## Assignment history
 
-Current assignment: `arc01-rules/slice01-table-reference/cc-prompt.md`.
+Current assignment: `arc01-rules/slice01-table-reference/cc-prompt-iteration01.md`.
+
+Initial candidate `2d13ee4fdc9ac76e05a08288a4a32610071a4b98` was clean. CDC reproduced structural/odds/privacy checks but found eight semantic/evidence corrections; see [independent review](cdc-verification.md). The original CC [report](closing-report.md) is preserved verbatim. Slice 02 remains held; corrective pass 1 of 5 is ready. No source changes by CDC and no scope change. The correction is a ten-file bounded delta; prior accepted-looking subchecks remain candidate-qualified, not final row acceptance.
+
+Author readiness for iteration 01: CDC read every delivery file and all 24 rendered pages, checked each finding against actual text/visual witnesses, inspected/reran the real one-off checker and independent inventory, and supplied exact repair shapes plus contrasting oracles. All eight corrections fit the original contract; no held design decision. The glyph-to-JSON-to-prose route replaces receipt-only visual assurances with an observed representative value. The new manifest preserves complete intake and correction evidence with a fresh temp return.
 
 | Assignment | Issued | Predecessor | Reason | Disposition |
 |---|---|---|---|---|
-| `cc-prompt.md` | 2026-12-24 | none | Implement the first usable offline rules reference | ready for Sofie dispatch |
+| `cc-prompt.md` | 2026-12-24 | none | Implement the first usable offline rules reference | returned; changes required at `2d13ee4` |
+| `cc-prompt-iteration01.md` | 2026-12-24 | `cc-prompt.md` | Correct F01–F08 from independent review | ready for Sofie dispatch |
 
 ## Version History
 
 - v1.0 · 2026-12-24 · CDC opened the first increment against the pinned source/PDF; fixed file/data contracts and semantic checks before CC implementation.
+
+- v1.1 · 2026-12-24 · CDC preserved CC attempt 1 and recorded independently reproduced checks plus F01–F08; opened correction 01 without reducing scope or advancing Slice 02.

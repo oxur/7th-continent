@@ -1,0 +1,58 @@
+# CDC verification · Slice 01
+
+## Current verdict
+
+**Changes required; Slice 01 remains open.** CDC (assigned independent slice reviewer, OpenAI Codex gpt-6.1-sol High as requested) reviewed CC candidate `2d13ee4fdc9ac76e05a08288a4a32610071a4b98`, parent `191c2bd8964966ac682b2aa1caa48a5402b34127`, against planning `b2904818ee0adf3577ffc4c0e73b0edaee1ff084` and the immutable initial `cc-prompt.md`. This is review attempt 1, 2026-12-24. Source was clean before and after review; CDC made no source changes. Backend identity is not independently attested here.
+
+CC's report was copied verbatim from `/private/tmp/seventh-slice01-cc-FslNtv/closing-report.md` to [closing-report.md](closing-report.md), SHA-256 `6dbe25447475653f9c9d1a941c477866df376877b1cb8365737ce9a0b1b87b45`. It remains CC-authored attestation, including its mistaken fist description. It is not edited to match this review. A later report will be preserved as a distinct attributed attempt.
+
+## Scope and independently reproduced evidence
+
+CDC read every changed Markdown file, `.gitignore`, all five JSON files in lossless record projections, the complete CC report and its actual one-off checking script. Compared the full 21-file baseline-to-candidate diff and tracked inventory. The Apache license is byte-identical. Revalidated the owner PDF SHA-256 `4f7f252f3b13e221c2172daef4f4c3228ec80a68dd751875b499852b86c3fd36`, 24 pages, using PyMuPDF 1.26.7. Read all 24 page renders independently in six ordered batches, with higher-resolution crops for small action pictures. Prior author intake included all extracted text; this review rechecked actual visual pages rather than trusting CC's inventory. Private renders remain solely in `/private/tmp/seventh-cdc-review01/` and are excluded from planning/source.
+
+Reproduced at the exact candidate:
+
+- `python3 /private/tmp/seventh-slice01-cc-FslNtv/check.py /Users/oubiwann/lab/oxur/7th-continent/.worktrees/arc01-rules` exited 0. Inspected the script first. It checks exact JSON shapes, duplicate keys, versions, IDs, references, types, paths and table values, and local Markdown links; it does not verify semantic correctness of locators, glyphs or prose.
+- A separate CDC Python inspection over actual `git ls-files` and parsed JSON confirmed 22 tracked files, 21 changed, 15 Markdown, 143 local links, 130 source references with integer matching one-based pages, unchanged license, and no tracked PDF/media/private paths. Both checks found 7 topics, 36 icon records and 10 action records. Those counts describe delivery, not completeness: a missing p.10 action demonstrates the distinction.
+- Compared the entire rendered p.13 matrix to the data: 42 positions, 34 integer values, 8 nulls, all exact. Three cards/two successes is printed 75%; one card/four successes is unprinted/null; seven cards is outside the table. Footnote limitations are preserved. Compared all player-limit cells visually against pp.7/15; all values match.
+- `git diff --check 191c2bd8964966ac682b2aa1caa48a5402b34127 HEAD` exited 0. `git check-ignore -v -- .local/example.md private/example.md expedition/example.md example.pdf rules/example.pdf` matched all five hypothetical private paths. `wc -w rules/quick-reference.md` returned 1770. `git status --porcelain` remained empty.
+
+Started from AGENTS and followed all eleven prescribed question routes. Routing, ordinary Curse/discard, mixed-origin draws, State acquisition count/replacement, seven action steps, half-stars, lock/mandatory distinctions, movement chain/obstacle, limits, crafting/transfer and unknown `007` have useful correct explanations. The full comparison also found the defects below. Printed-page and word-count checks do not discharge these semantic failures.
+
+## Findings requiring correction
+
+Each finding is within the original rule completeness/accuracy contract. No scope amendment or weakened check is proposed.
+
+| ID | Severity / affected rows | Evidence, consequence and required correction |
+|---|---|---|
+| F01 | serious; S01, S07 | `rules/quick-reference.md:64` and `rules/topics/saving-and-endings.md:15` say a consequence ending the adventure for “all involved” loses the whole game. Printed p.22 requires an action in which **all characters** participate. One explorer ending their adventure in a two-explorer game is an individual elimination, not a collective loss. Restore the all-characters prerequisite in both routes, alongside the independent Curse loss condition. |
+| F02 | serious; S01, S03, S08 | `rules/quick-reference.md:24` and `rules/topics/action-resolution.md:14` say “indicated paranoia State” without supplying the required number; no failure panel need indicate it. Printed pp.12/22 unconditionally require the active player to take card **100** after a multi-character failed action's consequence. Preserve this actionable printed structural number and explain that the rule also applies without a failure panel. Align failure-panel icon prose/data so “no failure effect” cannot erase the collective penalty. |
+| F03 | serious; S08, S09 | `rules/icons.md:75` and `rules/data/icons.json:676` still call the p.24 all-character symbol a “Red stepped fist”; it is a red staircase/series of steps, with no fist. `rules/data/actions.json` and the action-picture table omit the black head/profile glyph visibly offered in the white square on p.10's hand-Skill example. Preserve existing IDs, correct the appearance, add a descriptive head/profile action entry and corresponding table route without assigning an unprinted official name or gameplay meaning. Re-enumerate the complete actual glyph population. `action.rest` currently routes only to `rule.states-and-life-force`, which says nothing about resting or its prohibition; route it to the relevant explanation. |
+| F04 | correctness-grade; S08, S09 | Semantic locator verification fails despite structural validity. `icon.temporary` cites p.5 for Temporary event, but that section/glyph is on p.4; `icon.exploration-deck` points to p.6 Action cards rather than Exploration cards; `action.make-fire` cites p.20 “Using an item” even though that section is on p.21 and the p.20 fire resource is a different symbol; `icon.terrain-prohibition` cites p.20 where that restriction is not stated/shown. Many other refs carry generic sections from another page, e.g. p.17 Curse “Card types” and p.15 performed-action “A Temporary event.” Audit all 130 current source refs against actual pages, keep only real witnesses and supply meaningful section/entry/example locators; they need not be verbatim headings, but must identify the right content on that page. Correct reference-notes coverage saying resume is p.22; it is p.21. |
+| F05 | serious; S03, S06 | `rules/topics/items-and-crafting.md:13` places “At zero, discard” directly after paying to use an item, suggesting immediate removal. Printed p.11 removes the die during Item but allows its selected effects during that action; p.12 discards the cards at Discard. The action topic already gets this right. Distinguish zero reached by Item-step use from a consequence's direct durability loss on p.17; a final-use item still provides its Cost/Result effects before discard. Align every affected explanation without weakening the direct-loss rule. |
+| F06 | correctness-grade; S01, S05 | `rules/quick-reference.md:43` says to “take the terrain” after clearing Exploration. Printed p.18 says take the indicated Adventure card, generally a Terrain card, and only conditionally fit/add arrows if it is terrain. The deeper topic preserves this condition. Make the default quick answer equally accurate for a nonterrain Adventure result. |
+| F07 | correctness-grade; S04 | `rules/topics/consequences.md:17` says “banish a numbered card, take green if possible without looking,” omitting that the numbered-card instruction banishes a green card **from the Adventure Deck** if possible (p.17 Important). Distinguish this from banishing an already identified in-play card or green-to-gold replacement; do not invite banishing a matching card in a player's possession. |
+| F08 | correctness-grade; S07 | `rules/topics/saving-and-endings.md:7` describes bottom-to-top Character/hand followed by item Save cards, without saying that both hand cards and the item Save groups belong underneath that Character. Printed p.21 nests both under each Character; otherwise adjacent players' items can be misgrouped. Give an unambiguous grouping/order description, preserving each item under its oriented Save card and the subsequent Discard, Action Deck, Satchel and terrain groups. Align the quick save summary. |
+
+Sofie independently flagged F01/F02 and the p.18 type condition during review; CDC reproduced them against the pages. F03's red steps was explicitly called out in the review handoff; CDC verified the candidate still contains the error. These are corroborated findings, not accepted merely on another context's report. The p.4/p.10 Temporary event depicts the already catalogued fight symbol; it is not a novel action.
+
+## Row disposition after attempt 1
+
+All ten rows remain open pending the coherent correction. Passing subchecks retain their original candidate/time identity; none are silently promoted to completed acceptance. Opening denominator 10 equals CC's proposed row denominator and this review's denominator.
+
+| Row | Independent result |
+|---|---|
+| S01 | Plain routes and compactness pass; F01/F02/F06 invalidate accurate quick answers. |
+| S02 | Setup, player limits, precedence and action availability compare correctly to the source; retained as reproduced evidence for this candidate, with final row closure pending. |
+| S03 | Core sequence/origin checks pass; F02/F05 leave consequence and lifecycle ambiguity. |
+| S04 | State and card-zone distinctions pass; F07 leaves numbered banish incomplete. |
+| S05 | Deeper movement/reachability/exploration and table-space procedure pass; F06 contradicts that result at the default quick route. |
+| S06 | Craft/keyword/cap/transfer checks pass; F05 needs final-use timing correction. |
+| S07 | Preconditions, resume, join/leave and main destinations useful; F01/F08 block accurate endings/save grouping. |
+| S08 | Most legend meanings correctly distinguished; F02/F03/F04 block completeness and symbol verification. |
+| S09 | Structural/table matrix checks pass; F03/F04 block semantic record/link contract. |
+| S10 | Private scope and commit boundary pass; CC's no-known-findings/complete-inventory assertions are not borne out. Preserve the report, correct through a new assignment and return attributable fresh evidence. |
+
+## Bubble-up and next action
+
+The first increment is promising and locally usable, but not accepted. No extra arc or source implementation change is required beyond the existing contract. Keep Slice 02 held. The issue is semantic correctness and faithful evidence, not a failure of the Markdown-plus-JSON design. CDC issues `cc-prompt-iteration01.md` for these exact repairs, with accepted values/schema/privacy retained. This is corrective pass 1 of a maximum five; the original prompt and report remain preserved. CDC will independently check the repair and affected cross-surfaces at its exact returned revision. A retrospective belongs at actual closure, not a prefilled success record now.
