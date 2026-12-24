@@ -165,6 +165,11 @@ These labels describe the pictures and, where given, the names used in the bookâ
 | Head profile | Action pictured on a Skill in hand, p. 10 | [Action resolution](topics/action-resolution.md) |
 | Magnifying glass | Brown matching effect pictured on the item, p. 5 | [Action resolution](topics/action-resolution.md) |
 | Letter-like marks | Brown matching effect pictured on the item, p. 5 | [Action resolution](topics/action-resolution.md) |
+| Music notes | Brown matching effect on the left item example, p. 9 | [Action resolution](topics/action-resolution.md) |
+| Key | Brown matching effect on the item example, p. 13 | [Action resolution](topics/action-resolution.md) |
+| Target rings | Brown matching effect on the combined item, p. 20 | [Action resolution](topics/action-resolution.md) |
+| Angled rod | Brown matching effect on the Bonus and combined item, pp. 5 and 20 | [Action resolution](topics/action-resolution.md) |
+| Plus cross | Brown matching effect on the Skill example, p. 6 | [Action resolution](topics/action-resolution.md) |
 | Crossed utensils | Action pictured on the item example, p. 10 | [Action resolution](topics/action-resolution.md) |
 | Crafting tool | Craft a Skill into an item | [Crafting](topics/items-and-crafting.md) |
 | Flame | Make fire | [Items](topics/items-and-crafting.md) |

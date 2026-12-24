@@ -389,6 +389,107 @@
           "locator": "Terrain card example — upper-right action"
         }
       ]
+    },
+    {
+      "id": "action.music-notes",
+      "name": "Music notes",
+      "aliases": [
+        "paired notes"
+      ],
+      "appearance": "Paired music notes in brown matching-effect square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 9,
+          "printed_page": 9,
+          "locator": "Setup — left item example, music notes"
+        }
+      ]
+    },
+    {
+      "id": "action.key",
+      "name": "Key",
+      "aliases": [
+        "key picture"
+      ],
+      "appearance": "Key with round bow and toothed end in brown matching-effect square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 13,
+          "printed_page": 13,
+          "locator": "Action example — enlarged item effects, key"
+        }
+      ]
+    },
+    {
+      "id": "action.target-rings",
+      "name": "Target rings",
+      "aliases": [
+        "concentric target"
+      ],
+      "appearance": "Concentric target rings in brown matching-effect square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 20,
+          "printed_page": 20,
+          "locator": "Combining an item — lower item effect row, target"
+        }
+      ]
+    },
+    {
+      "id": "action.angled-archery",
+      "name": "Angled rod",
+      "aliases": [
+        "angled archery picture"
+      ],
+      "appearance": "Diagonal rod with short hanging line in brown matching-effect square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 5,
+          "printed_page": 5,
+          "locator": "Bonus card example — angled rod effect"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 20,
+          "printed_page": 20,
+          "locator": "Combining an item — lower item effect row, angled rod"
+        }
+      ]
+    },
+    {
+      "id": "action.plus-cross",
+      "name": "Plus cross",
+      "aliases": [
+        "plus symbol"
+      ],
+      "appearance": "White plus cross in brown matching-effect square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 6,
+          "printed_page": 6,
+          "locator": "Skill card examples — Improved camp, first matching effect"
+        }
+      ]
     }
   ]
 }
