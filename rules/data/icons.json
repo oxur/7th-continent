@@ -1,0 +1,1306 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "id": "icon.action-deck",
+      "name": "Action cards",
+      "aliases": [
+        "blue back"
+      ],
+      "appearance": "Blue diamond",
+      "meaning": "Skills and Curses form the Action Deck.",
+      "conditions": [
+        "Shared life force."
+      ],
+      "confusions": [
+        "The Discard Pile holds the same card family."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 6,
+          "printed_page": 6,
+          "locator": "Action cards"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Decks"
+        }
+      ],
+      "related_ids": [
+        "rule.setup-and-limits"
+      ]
+    },
+    {
+      "id": "icon.adventure-deck",
+      "name": "Adventure cards",
+      "aliases": [
+        "numbered cards"
+      ],
+      "appearance": "Green or gold diamond",
+      "meaning": "Numbered cards in the Adventure Deck.",
+      "conditions": [
+        "Green precedes gold for the same number."
+      ],
+      "confusions": [
+        "A terrain number in play does not summon a card."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 4,
+          "printed_page": 4,
+          "locator": "Adventure cards"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 14,
+          "printed_page": 14,
+          "locator": "Take a card summoned by a numbox"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Decks"
+        }
+      ],
+      "related_ids": [
+        "rule.consequences"
+      ]
+    },
+    {
+      "id": "icon.exploration-deck",
+      "name": "Exploration cards",
+      "aliases": [
+        "fog cards"
+      ],
+      "appearance": "Grey diamond",
+      "meaning": "Cards that hide unexplored spaces.",
+      "conditions": [
+        "Resolve before replacing the space."
+      ],
+      "confusions": [
+        "A numbox directly calls an Adventure card."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 6,
+          "printed_page": 6,
+          "locator": "Action cards"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 18,
+          "printed_page": 18,
+          "locator": "Opening the space occupied by an Exploration card"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Decks"
+        }
+      ],
+      "related_ids": [
+        "rule.exploration-and-movement"
+      ]
+    },
+    {
+      "id": "icon.curse",
+      "name": "Curse",
+      "aliases": [
+        "Curse card"
+      ],
+      "appearance": "Skull",
+      "meaning": "Worth zero successes.",
+      "conditions": [
+        "A discard-origin Curse with empty deck ends play."
+      ],
+      "confusions": [
+        "A Curse drawn from the deck is harmless."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 6,
+          "printed_page": 6,
+          "locator": "Curse"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 17,
+          "printed_page": 17,
+          "locator": "Card types"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Card types"
+        }
+      ],
+      "related_ids": [
+        "rule.states-and-life-force"
+      ]
+    },
+    {
+      "id": "icon.skill",
+      "name": "Skill",
+      "aliases": [
+        "Skill card"
+      ],
+      "appearance": "Blue hand",
+      "meaning": "A positive Action card.",
+      "conditions": [
+        "At most one revealed Skill may be kept per action."
+      ],
+      "confusions": [
+        "Character-specific Skills go only to their owner."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 6,
+          "printed_page": 6,
+          "locator": "Skill"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 12,
+          "printed_page": 12,
+          "locator": "Card types"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Card types"
+        }
+      ],
+      "related_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.state",
+      "name": "State or Character",
+      "aliases": [
+        "State card",
+        "Character card"
+      ],
+      "appearance": "Orange hand",
+      "meaning": "A harmful State or the character card.",
+      "conditions": [
+        "States are held separately from the Skill and Bonus limit."
+      ],
+      "confusions": [
+        "The acquisition loss symbol has a separate effect."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 5,
+          "printed_page": 5,
+          "locator": "State"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 7,
+          "printed_page": 7,
+          "locator": "Character cards"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 16,
+          "printed_page": 16,
+          "locator": "A State"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Card types"
+        }
+      ],
+      "related_ids": [
+        "rule.states-and-life-force"
+      ]
+    },
+    {
+      "id": "icon.bonus",
+      "name": "Bonus",
+      "aliases": [
+        "Bonus card"
+      ],
+      "appearance": "Green hand",
+      "meaning": "A positive card held in hand.",
+      "conditions": [
+        "Counts toward the Skill and Bonus limit."
+      ],
+      "confusions": [
+        "It is not a blue Skill."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 5,
+          "printed_page": 5,
+          "locator": "Bonus"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 15,
+          "printed_page": 15,
+          "locator": "Card types"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Card types"
+        }
+      ],
+      "related_ids": [
+        "rule.setup-and-limits"
+      ]
+    },
+    {
+      "id": "icon.item",
+      "name": "Item",
+      "aliases": [
+        "Item card"
+      ],
+      "appearance": "Black die",
+      "meaning": "A card in an inventory with durability shown by a die.",
+      "conditions": [
+        "Several cards can form one item."
+      ],
+      "confusions": [
+        "Quest items go under the shared card."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 5,
+          "printed_page": 5,
+          "locator": "Item"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 15,
+          "printed_page": 15,
+          "locator": "An Item"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 20,
+          "printed_page": 20,
+          "locator": "Card types"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Card types"
+        }
+      ],
+      "related_ids": [
+        "rule.items-and-crafting"
+      ]
+    },
+    {
+      "id": "icon.quest",
+      "name": "Quest item",
+      "aliases": [
+        "Clue",
+        "Quest card"
+      ],
+      "appearance": "Brown book",
+      "meaning": "Stored under the Satchel & Journal.",
+      "conditions": [
+        "Shared and readable at any time."
+      ],
+      "confusions": [
+        "It does not use an inventory die."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 5,
+          "printed_page": 5,
+          "locator": "Quest item"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 7,
+          "printed_page": 7,
+          "locator": "Clue cards"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 15,
+          "printed_page": 15,
+          "locator": "A Quest item"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Card types"
+        }
+      ],
+      "related_ids": [
+        "rule.setup-and-limits"
+      ]
+    },
+    {
+      "id": "icon.temporary",
+      "name": "Temporary event",
+      "aliases": [
+        "Temporary event"
+      ],
+      "appearance": "Hourglass",
+      "meaning": "Resolve immediately and discard unless instructed otherwise.",
+      "conditions": [
+        "A mandatory action waits for the current action to finish."
+      ],
+      "confusions": [
+        "A Permanent event stays attached."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 5,
+          "printed_page": 5,
+          "locator": "Temporary event"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 15,
+          "printed_page": 15,
+          "locator": "A Temporary event"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Card types"
+        }
+      ],
+      "related_ids": [
+        "rule.consequences"
+      ]
+    },
+    {
+      "id": "icon.permanent",
+      "name": "Permanent event",
+      "aliases": [
+        "Permanent event"
+      ],
+      "appearance": "Curved placement arrow",
+      "meaning": "Place aligned with its arrow toward the attached terrain.",
+      "conditions": [
+        "Its effects and actions are available on that terrain."
+      ],
+      "confusions": [
+        "The action in its placement arrow has already been performed."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 4,
+          "printed_page": 4,
+          "locator": "Permanent event"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 15,
+          "printed_page": 15,
+          "locator": "Card types"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Card types"
+        }
+      ],
+      "related_ids": [
+        "rule.consequences"
+      ]
+    },
+    {
+      "id": "icon.purchase",
+      "name": "Purchasing cost",
+      "aliases": [
+        "experience cost"
+      ],
+      "appearance": "Grey ornate X",
+      "meaning": "Spend the indicated experience to purchase an Advanced Skill when permitted.",
+      "conditions": [
+        "Only when the game offers a purchase."
+      ],
+      "confusions": [
+        "A blue X+ is an action cost."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 6,
+          "printed_page": 6,
+          "locator": "Purchasing cost"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 23,
+          "printed_page": 23,
+          "locator": "Purchasing cost"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Purchasing cost"
+        }
+      ],
+      "related_ids": [
+        "rule.setup-and-limits"
+      ]
+    },
+    {
+      "id": "icon.available",
+      "name": "Available action",
+      "aliases": [
+        "action square"
+      ],
+      "appearance": "White square",
+      "meaning": "An action may be chosen if its prerequisites are met.",
+      "conditions": [
+        "Resolve one action at a time."
+      ],
+      "confusions": [
+        "A brown square marks a matching effect."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 10,
+          "printed_page": 10,
+          "locator": "Take an action"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 11,
+          "printed_page": 11,
+          "locator": "Action resolution"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Actions"
+        }
+      ],
+      "related_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.performed",
+      "name": "Performed action",
+      "aliases": [
+        "already performed"
+      ],
+      "appearance": "White square in a placement arrow",
+      "meaning": "This action cannot be repeated from the attached terrain while the event remains.",
+      "conditions": [
+        "The arrow points toward the terrain."
+      ],
+      "confusions": [
+        "A free white square offers an action."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 10,
+          "printed_page": 10,
+          "locator": "Take an action"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 15,
+          "printed_page": 15,
+          "locator": "A Temporary event"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Actions"
+        }
+      ],
+      "related_ids": [
+        "rule.setup-and-limits"
+      ]
+    },
+    {
+      "id": "icon.mandatory",
+      "name": "Mandatory action",
+      "aliases": [
+        "mandatory"
+      ],
+      "appearance": "White square with red jagged frame",
+      "meaning": "Take immediately after the current action, or on arrival where applicable.",
+      "conditions": [
+        "The involved group takes it collectively and no others may join. A temporary-event follow-up keeps that group."
+      ],
+      "confusions": [
+        "A lock restricts cost changes. It does not mean mandatory."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 10,
+          "printed_page": 10,
+          "locator": "Take an action"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 15,
+          "printed_page": 15,
+          "locator": "A Temporary event"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 19,
+          "printed_page": 19,
+          "locator": "Moving to another Terrain card"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Actions"
+        }
+      ],
+      "related_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.matching-effect",
+      "name": "Matching effect",
+      "aliases": [
+        "effect match"
+      ],
+      "appearance": "Brown square",
+      "meaning": "Apply only during an action of the matching type while involved.",
+      "conditions": [
+        "An item must be used for its effects."
+      ],
+      "confusions": [
+        "A white square offers an action."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 11,
+          "printed_page": 11,
+          "locator": "Action resolution"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 12,
+          "printed_page": 12,
+          "locator": "Result"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 21,
+          "printed_page": 21,
+          "locator": "Using an item"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Actions"
+        }
+      ],
+      "related_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.lock",
+      "name": "Locked cost",
+      "aliases": [
+        "locked"
+      ],
+      "appearance": "Red padlock",
+      "meaning": "Do not alter default cost by group trade or extra draws.",
+      "conditions": [
+        "Effects from cards in hand or inventory may reduce cost."
+      ],
+      "confusions": [
+        "The all-character symbol controls participation."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 11,
+          "printed_page": 11,
+          "locator": "Action resolution"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Actions"
+        }
+      ],
+      "related_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.all-character",
+      "name": "All characters",
+      "aliases": [
+        "group required"
+      ],
+      "appearance": "Red stepped fist",
+      "meaning": "Every character must participate.",
+      "conditions": [
+        "All characters must join, including when the consequence can reset the board elsewhere."
+      ],
+      "confusions": [
+        "A red mandatory frame controls timing and restricts participation to the currently involved group."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 10,
+          "printed_page": 10,
+          "locator": "Take an action"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 11,
+          "printed_page": 11,
+          "locator": "Action resolution"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Actions"
+        }
+      ],
+      "related_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.terrain-prohibition",
+      "name": "Terrain restriction",
+      "aliases": [
+        "no fire",
+        "no craft",
+        "no rest"
+      ],
+      "appearance": "Red barred circle",
+      "meaning": "On this terrain the indicated fire, craft and rest actions are forbidden.",
+      "conditions": [
+        "Applies while on the terrain."
+      ],
+      "confusions": [
+        "Missing resources alone do not prohibit crafting."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 20,
+          "printed_page": 20,
+          "locator": "Crafting an item"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Actions"
+        }
+      ],
+      "related_ids": [
+        "rule.items-and-crafting"
+      ]
+    },
+    {
+      "id": "icon.cost",
+      "name": "Default cost",
+      "aliases": [
+        "cost"
+      ],
+      "appearance": "Blue diamond X+",
+      "meaning": "Minimum default number of Action cards.",
+      "conditions": [
+        "Effects and permitted trades can change the final cost."
+      ],
+      "confusions": [
+        "A gold star gives difficulty."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 11,
+          "printed_page": 11,
+          "locator": "Action resolution"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Actions"
+        }
+      ],
+      "related_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.cost-reduction",
+      "name": "Cost reduction",
+      "aliases": [
+        "discount"
+      ],
+      "appearance": "Blue diamond with minus X",
+      "meaning": "Subtract the indicated cards during Cost.",
+      "conditions": [
+        "Final cost cannot be negative."
+      ],
+      "confusions": [
+        "A lock still allows card effects."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 11,
+          "printed_page": 11,
+          "locator": "Action resolution"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Actions"
+        }
+      ],
+      "related_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.difficulty",
+      "name": "Difficulty",
+      "aliases": [
+        "required successes"
+      ],
+      "appearance": "Gold star with X",
+      "meaning": "Minimum successes needed for success.",
+      "conditions": [
+        "A group trade can raise it."
+      ],
+      "confusions": [
+        "An individual full star is a success."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 11,
+          "printed_page": 11,
+          "locator": "Action resolution"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Actions"
+        }
+      ],
+      "related_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.success",
+      "name": "Success",
+      "aliases": [
+        "full star"
+      ],
+      "appearance": "Full gold star",
+      "meaning": "Add one success during Result.",
+      "conditions": [
+        "Pair complementary half-stars only on equally oriented cards."
+      ],
+      "confusions": [
+        "A lucky 7 alone gives no success."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 12,
+          "printed_page": 12,
+          "locator": "Result"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Actions"
+        }
+      ],
+      "related_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.half-star",
+      "name": "Half star",
+      "aliases": [
+        "half success"
+      ],
+      "appearance": "Left or right half of a gold star",
+      "meaning": "Pair complementary halves to make a full star.",
+      "conditions": [
+        "Cards must face the same way."
+      ],
+      "confusions": [
+        "A half alone is not a full success."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 12,
+          "printed_page": 12,
+          "locator": "Result"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 13,
+          "printed_page": 13,
+          "locator": "Result"
+        }
+      ],
+      "related_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.lucky-seven",
+      "name": "Lucky 7",
+      "aliases": [
+        "lucky seven"
+      ],
+      "appearance": "Dark stylized 7",
+      "meaning": "An effect may grant a success per revealed 7.",
+      "conditions": [
+        "Only revealed left-strip icons count."
+      ],
+      "confusions": [
+        "Without a matching effect a 7 adds zero."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 12,
+          "printed_page": 12,
+          "locator": "Result"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 13,
+          "printed_page": 13,
+          "locator": "Step 3"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Actions"
+        }
+      ],
+      "related_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.success-per-seven",
+      "name": "Success per lucky 7",
+      "aliases": [
+        "per 7"
+      ],
+      "appearance": "Gold star over stylized 7",
+      "meaning": "Add one success per revealed lucky 7 during Result.",
+      "conditions": [
+        "Use an eligible item or Skill effect."
+      ],
+      "confusions": [
+        "It is worth zero with no revealed 7."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 12,
+          "printed_page": 12,
+          "locator": "Result"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Actions"
+        }
+      ],
+      "related_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.success-panel",
+      "name": "Success consequence",
+      "aliases": [
+        "success result"
+      ],
+      "appearance": "White panel",
+      "meaning": "Apply this consequence on success.",
+      "conditions": [
+        "Meet or exceed difficulty."
+      ],
+      "confusions": [
+        "Dark panel is failure."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 11,
+          "printed_page": 11,
+          "locator": "Action resolution"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 12,
+          "printed_page": 12,
+          "locator": "Result"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Actions"
+        }
+      ],
+      "related_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.failure-panel",
+      "name": "Failure consequence",
+      "aliases": [
+        "failure result"
+      ],
+      "appearance": "Dark panel",
+      "meaning": "Apply this consequence on failure.",
+      "conditions": [
+        "No failure panel means no failure consequence."
+      ],
+      "confusions": [
+        "A failed collective action also gives the active player paranoia."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 11,
+          "printed_page": 11,
+          "locator": "Action resolution"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 12,
+          "printed_page": 12,
+          "locator": "Result"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Actions"
+        }
+      ],
+      "related_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.numbox",
+      "name": "Numbox",
+      "aliases": [
+        "numbered card"
+      ],
+      "appearance": "Dark-green numbered box",
+      "meaning": "Take the matching Adventure card, green first.",
+      "conditions": [
+        "Restore the Past if no matching card is available."
+      ],
+      "confusions": [
+        "A number printed on terrain identifies it."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 14,
+          "printed_page": 14,
+          "locator": "Action consequences and card effects"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Action consequences and card effects"
+        }
+      ],
+      "related_ids": [
+        "rule.consequences"
+      ]
+    },
+    {
+      "id": "icon.explore-replace",
+      "name": "Explore and replace",
+      "aliases": [
+        "open space"
+      ],
+      "appearance": "Grey diamond arrow to green",
+      "meaning": "After resolving Exploration, replace the open space with its Adventure card.",
+      "conditions": [
+        "A Permanent event can block the space."
+      ],
+      "confusions": [
+        "Placing terrain does not move figures."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 18,
+          "printed_page": 18,
+          "locator": "Action consequences and card effects"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Action consequences and card effects"
+        }
+      ],
+      "related_ids": [
+        "rule.exploration-and-movement"
+      ]
+    },
+    {
+      "id": "icon.banish-replace",
+      "name": "Banish and replace",
+      "aliases": [
+        "green to gold"
+      ],
+      "appearance": "Green diamond arrow to gold",
+      "meaning": "Banish the green card and immediately replace it with gold of the same number.",
+      "conditions": [
+        "Store the banished card separately."
+      ],
+      "confusions": [
+        "Ordinary discard goes to the Past."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 17,
+          "printed_page": 17,
+          "locator": "Action consequences and card effects"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Action consequences and card effects"
+        }
+      ],
+      "related_ids": [
+        "rule.consequences"
+      ]
+    },
+    {
+      "id": "icon.move-consequence",
+      "name": "Move consequence",
+      "aliases": [
+        "move figures"
+      ],
+      "appearance": "Black four-way arrow",
+      "meaning": "Move all involved figures to one reachable terrain.",
+      "conditions": [
+        "An uninterrupted chain is required. Intervening events can block it."
+      ],
+      "confusions": [
+        "Not an exploration command or a numbox."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 19,
+          "printed_page": 19,
+          "locator": "Moving to another Terrain card"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Moving to another Terrain card"
+        }
+      ],
+      "related_ids": [
+        "rule.exploration-and-movement"
+      ]
+    },
+    {
+      "id": "icon.banner",
+      "name": "Number banner",
+      "aliases": [
+        "blue banner",
+        "purple banner"
+      ],
+      "appearance": "Blue or purple flag with pictograph and value",
+      "meaning": "Optionally add the banner value to the summoned number.",
+      "conditions": [
+        "An involved character must use the matching item or Quest item."
+      ],
+      "confusions": [
+        "The base number remains an option."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 14,
+          "printed_page": 14,
+          "locator": "Action consequences and card effects"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Action consequences and card effects"
+        }
+      ],
+      "related_ids": [
+        "rule.consequences"
+      ]
+    },
+    {
+      "id": "icon.durability-loss",
+      "name": "Durability loss",
+      "aliases": [
+        "lose durability"
+      ],
+      "appearance": "Minus and black X die",
+      "meaning": "Affected players distribute the indicated pip loss across items unless told otherwise.",
+      "conditions": [
+        "Discard an item when its die reaches zero."
+      ],
+      "confusions": [
+        "Using an item normally costs one pip."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 17,
+          "printed_page": 17,
+          "locator": "Lower item durability"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Lower item durability"
+        }
+      ],
+      "related_ids": [
+        "rule.items-and-crafting"
+      ]
+    },
+    {
+      "id": "icon.state-loss",
+      "name": "State life-force loss",
+      "aliases": [
+        "discard for State"
+      ],
+      "appearance": "Crossed cards beside orange hand",
+      "meaning": "Discard one Action card per Character and State already held before acquiring this State.",
+      "conditions": [
+        "Prevention avoids the loss. Replacement follows payment."
+      ],
+      "confusions": [
+        "A Curse revealed from the empty-deck discard ends play."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 16,
+          "printed_page": 16,
+          "locator": "A State"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "A State"
+        }
+      ],
+      "related_ids": [
+        "rule.states-and-life-force"
+      ]
+    },
+    {
+      "id": "icon.hidden-link",
+      "name": "Hidden-number back link",
+      "aliases": [
+        "hidden number"
+      ],
+      "appearance": "Number with question marks or back-link marker",
+      "meaning": "Check the taken card’s reverse for the number of the card that revealed it.",
+      "conditions": [
+        "Return the wrong card if the link is absent."
+      ],
+      "confusions": [
+        "A numbox is a direct instruction."
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 16,
+          "printed_page": 16,
+          "locator": "Spotting a hidden number"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 19,
+          "printed_page": 19,
+          "locator": "Spotting a hidden number"
+        }
+      ],
+      "related_ids": [
+        "rule.exploration-and-movement"
+      ]
+    }
+  ]
+}

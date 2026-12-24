@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "id": "action.fight",
+      "name": "Fight",
+      "aliases": [
+        "combat"
+      ],
+      "appearance": "Sword in white square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 3,
+          "printed_page": 3,
+          "locator": "Fight action"
+        }
+      ]
+    },
+    {
+      "id": "action.dig",
+      "name": "Dig",
+      "aliases": [
+        "digging"
+      ],
+      "appearance": "Shovel in white square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 11,
+          "printed_page": 11,
+          "locator": "Dig action"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 13,
+          "printed_page": 13,
+          "locator": "Dig action"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 21,
+          "printed_page": 21,
+          "locator": "Dig action"
+        }
+      ]
+    },
+    {
+      "id": "action.pathfind",
+      "name": "Pathfind",
+      "aliases": [
+        "explore"
+      ],
+      "appearance": "Pathfinding sign in white square",
+      "rule_ids": [
+        "rule.exploration-and-movement"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 18,
+          "printed_page": 18,
+          "locator": "Opening the space occupied by an Exploration card"
+        }
+      ]
+    },
+    {
+      "id": "action.move",
+      "name": "Move",
+      "aliases": [
+        "walk"
+      ],
+      "appearance": "Walking figure in white square",
+      "rule_ids": [
+        "rule.exploration-and-movement"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 19,
+          "printed_page": 19,
+          "locator": "Moving to another Terrain card"
+        }
+      ]
+    },
+    {
+      "id": "action.swim-sail",
+      "name": "Swim or sail",
+      "aliases": [
+        "swim",
+        "sail"
+      ],
+      "appearance": "Anchor in white square",
+      "rule_ids": [
+        "rule.exploration-and-movement"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 14,
+          "printed_page": 14,
+          "locator": "If the numbox is associated with a banner"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 19,
+          "printed_page": 19,
+          "locator": "Moving to another Terrain card"
+        }
+      ]
+    },
+    {
+      "id": "action.snowshoes",
+      "name": "Snowshoe picture",
+      "aliases": [
+        "snowshoes"
+      ],
+      "appearance": "Pair of snowshoes in white square",
+      "rule_ids": [
+        "rule.exploration-and-movement"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 19,
+          "printed_page": 19,
+          "locator": "Moving to another Terrain card"
+        }
+      ]
+    },
+    {
+      "id": "action.craft",
+      "name": "Craft",
+      "aliases": [
+        "crafting"
+      ],
+      "appearance": "Crafting tool in white square",
+      "rule_ids": [
+        "rule.items-and-crafting"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 20,
+          "printed_page": 20,
+          "locator": "Crafting an item"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 21,
+          "printed_page": 21,
+          "locator": "Crafting an item"
+        }
+      ]
+    },
+    {
+      "id": "action.make-fire",
+      "name": "Make fire",
+      "aliases": [
+        "fire"
+      ],
+      "appearance": "Flame in white square",
+      "rule_ids": [
+        "rule.items-and-crafting"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 20,
+          "printed_page": 20,
+          "locator": "Using an item"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 21,
+          "printed_page": 21,
+          "locator": "Using an item"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Using an item"
+        }
+      ]
+    },
+    {
+      "id": "action.rest",
+      "name": "Rest",
+      "aliases": [
+        "resting"
+      ],
+      "appearance": "Bed in white square",
+      "rule_ids": [
+        "rule.states-and-life-force"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 24,
+          "printed_page": 24,
+          "locator": "Icons"
+        }
+      ]
+    },
+    {
+      "id": "action.crossed-utensils",
+      "name": "Crossed utensils picture",
+      "aliases": [
+        "crossed cutlery"
+      ],
+      "appearance": "Crossed utensils in white square on the item example",
+      "rule_ids": [
+        "rule.action-resolution"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 10,
+          "printed_page": 10,
+          "locator": "Take an action"
+        }
+      ]
+    }
+  ]
+}

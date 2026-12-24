@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "rulebook-en-2017",
+      "title": "The 7th Continent Rulebook, English, Serious Poulp 2017",
+      "language": "en",
+      "sha256": "4f7f252f3b13e221c2172daef4f4c3228ec80a68dd751875b499852b86c3fd36",
+      "page_count": 24
+    }
+  ]
+}

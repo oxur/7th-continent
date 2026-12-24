@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "id": "rule.setup-and-limits",
+      "title": "Setup and limits",
+      "aliases": [
+        "setup",
+        "hand limit",
+        "turn",
+        "decks"
+      ],
+      "path": "topics/setup-and-limits.md",
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 9,
+          "printed_page": 9,
+          "locator": "Setup"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 10,
+          "printed_page": 10,
+          "locator": "Turn sequence"
+        }
+      ],
+      "related_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "rule.action-resolution",
+      "title": "Action resolution",
+      "aliases": [
+        "cost",
+        "difficulty",
+        "success",
+        "keep a Skill"
+      ],
+      "path": "topics/action-resolution.md",
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 11,
+          "printed_page": 11,
+          "locator": "Action resolution"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 12,
+          "printed_page": 12,
+          "locator": "Result"
+        }
+      ],
+      "related_ids": [
+        "rule.consequences"
+      ]
+    },
+    {
+      "id": "rule.consequences",
+      "title": "Consequences",
+      "aliases": [
+        "numbox",
+        "discard",
+        "return",
+        "banish",
+        "number"
+      ],
+      "path": "topics/consequences.md",
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 14,
+          "printed_page": 14,
+          "locator": "Consequences of actions and events"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 15,
+          "printed_page": 15,
+          "locator": "A Permanent event"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 16,
+          "printed_page": 16,
+          "locator": "Discard a card"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 17,
+          "printed_page": 17,
+          "locator": "Banish a card"
+        }
+      ],
+      "related_ids": [
+        "rule.states-and-life-force"
+      ]
+    },
+    {
+      "id": "rule.states-and-life-force",
+      "title": "States and life force",
+      "aliases": [
+        "Curse",
+        "exhaustion",
+        "State",
+        "Discard Pile"
+      ],
+      "path": "topics/states-and-life-force.md",
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 16,
+          "printed_page": 16,
+          "locator": "A State"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 17,
+          "printed_page": 17,
+          "locator": "Life force – Action Deck and Discard Pile"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 18,
+          "printed_page": 18,
+          "locator": "Life force – Action Deck and Discard Pile"
+        }
+      ],
+      "related_ids": [
+        "rule.exploration-and-movement"
+      ]
+    },
+    {
+      "id": "rule.exploration-and-movement",
+      "title": "Exploration and movement",
+      "aliases": [
+        "move",
+        "reachable",
+        "explore",
+        "hidden number"
+      ],
+      "path": "topics/exploration-and-movement.md",
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 18,
+          "printed_page": 18,
+          "locator": "Exploring the continent"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 19,
+          "printed_page": 19,
+          "locator": "Moving to another Terrain card"
+        }
+      ],
+      "related_ids": [
+        "rule.items-and-crafting"
+      ]
+    },
+    {
+      "id": "rule.items-and-crafting",
+      "title": "Items and crafting",
+      "aliases": [
+        "craft",
+        "durability",
+        "combine",
+        "swap"
+      ],
+      "path": "topics/items-and-crafting.md",
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 20,
+          "printed_page": 20,
+          "locator": "Combining an item"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 21,
+          "printed_page": 21,
+          "locator": "Using an item"
+        }
+      ],
+      "related_ids": [
+        "rule.saving-and-endings"
+      ]
+    },
+    {
+      "id": "rule.saving-and-endings",
+      "title": "Saving and endings",
+      "aliases": [
+        "save",
+        "resume",
+        "win",
+        "lose",
+        "join"
+      ],
+      "path": "topics/saving-and-endings.md",
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 21,
+          "printed_page": 21,
+          "locator": "Saving the game"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 22,
+          "printed_page": 22,
+          "locator": "Win or die!"
+        }
+      ],
+      "related_ids": [
+        "rule.setup-and-limits"
+      ]
+    }
+  ]
+}

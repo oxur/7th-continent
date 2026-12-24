@@ -1,2 +1,5 @@
 # 7th-continent
-A helper tool for playing The 7th Continent board game
+
+A helper for playing The 7th Continent board game. Start with the [table reference](rules/quick-reference.md) for a quick ruling, or use the [index](rules/index.md) to find a topic. [AGENTS](AGENTS.md) describes the route and privacy boundaries for a fresh session.
+
+The reference works offline in a plain checkout. The players decide what happens. Consult the physical card when its text differs from the rulebook. The owner can consult their English Rulebook PDF by printed page when a symbol needs visual confirmation. A local illustrated edition is not included.

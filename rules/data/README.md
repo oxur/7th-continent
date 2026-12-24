@@ -1,0 +1,19 @@
+# Data contract
+
+These UTF-8 JSON files describe the same rules as the [reference](../README.md). They carry facts and links for later consumers. No executable consumer is supplied here. IDs are stable lowercase dotted names with kebab-case components. Do not derive an ID from an adventure card number.
+
+## Version and references
+
+Every file has an integer `schema_version` of 1. Consumers must reject unsupported versions before using records. Reject duplicate keys and unresolved references. IDs are globally unique across sources, topics, icons, actions and the odds object. A source reference has exactly `source_id`, `pdf_page`, `printed_page` and `locator`. The source ID resolves in sources.json. Pages are one-based, 1–24 for this source. Printed and PDF pages coincide on numbered pages. A cover reference may have a null printed page. Locators identify sections or examples. Preserve references when presenting claims.
+
+Paths use POSIX separators relative to `rules/` and must stay within it. They name existing tracked Markdown. ID arrays contain strings resolving to records. Aliases are search hints and may overlap, such as “fire” for an action and a resource. Resolve by record type and context, and present alternatives when ambiguous. An absent match remains unknown.
+
+## Files
+
+- `sources.json` has `schema_version` and `sources`. Each source has `id`, `title`, `language`, `sha256` and `page_count`.
+- `topics.json` has `schema_version` and `records`. Each record has `id`, `title`, `aliases`, `path`, `source_refs` and `related_ids`.
+- `icons.json` has the same envelope. Each record has `id`, `name`, `aliases`, `appearance`, `meaning`, `conditions`, `confusions`, `source_refs` and `related_ids`.
+- `actions.json` has the same envelope. Each record has `id`, `name`, `aliases`, `appearance`, `rule_ids` and `source_refs`. Descriptive labels help identify pictured glyphs. They do not define new actions. A white action square and a brown matching-effect square have different roles.
+- `odds.json` is one object with `schema_version`, `id`, `source_refs`, `drawn_cards`, `required_successes`, `percentages`, `assumptions` and `limitations`. Rows follow required successes and columns follow drawn cards. A number is a printed integer percentage. Null means visibly unprinted, and an out-of-range query has no value. Preserve both as unknown. Do not interpolate or present these as current-deck probabilities.
+
+Text fields are nonempty strings. Plural alias, condition, confusion, reference and ID fields are arrays as applicable. Source references and action rule IDs are nonempty. The odds assumptions and limitations are nonempty string arrays. Changes to field meaning or shape require a new version and explicit consumer support.
