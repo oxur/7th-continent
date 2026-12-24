@@ -23,7 +23,7 @@ Start at AGENTS.md without chat context. Locate movement cost and reachability v
 
 ## Current execution
 
-CDC holds exclusive planning mutation/index ownership following Sofie’s opening handoff. Source mutation/index belongs to CC only. Slice 01 is open with [plan](slice01-table-reference/slice-plan.md), [ledger](slice01-table-reference/ledger.md) and immutable initial [assignment](slice01-table-reference/cc-prompt.md); the initial candidate was returned with changes required; [correction 02](slice01-table-reference/cc-prompt-iteration02.md) is ready for Sofie to dispatch the approved CC context. The Slice 01 report returns via a unique temporary path so CDC preserves it with attribution without overlapping planning edits. Slice 02 detail remains held until Slice 01 acceptance.
+CDC retains exclusive planning mutation/index ownership; CC alone mutates source/index. Slice 01 is independently accepted at `4f3219807e338ddee16dcd9fc2992cfa813fc378`, all 10 rows closed after two corrective passes; [verification](slice01-table-reference/cdc-verification.md) and [retrospective](slice01-table-reference/cdc-retrospective.md) preserve the actual history. Supersedes the prior current-execution snapshot, which held Slice 02 during corrections. Slice 02 is now open with [plan](slice02-illustrated-edition/slice-plan.md), [ledger](slice02-illustrated-edition/ledger.md) and immutable [CC assignment](slice02-illustrated-edition/cc-prompt.md), ready for Sofie dispatch. The accepted action locations and explicit unreadable-fragment limit carry into real crop QA. CC reports return via unique temporary paths; CDC preserves them without overlapping planning writes. Arc composition/Sofie gate remain open; no Arc 02 execution.
 
 ## Version History
 
@@ -34,3 +34,5 @@ CDC holds exclusive planning mutation/index ownership following Sofie’s openin
 - v1.2 · 2026-12-24 · Slice 01 independent review reproduced structural/odds/privacy checks and found semantic/evidence defects at `2d13ee4`; opened correction 01 and kept Slice 02 held. No roadmap or acceptance change.
 
 - v1.3 · 2026-12-24 · Slice 01 correction 01 fixed rule conditions and most visual witnesses; S01–S07 accepted at `81fefcd`, but distinguishable brown-picture omissions require correction 02. Complete page-sweep/reusable-location method directed by Sofie; Slice 02 remains held.
+
+- v1.4 · 2026-12-24 · Slice 01 accepted at `4f32198` after actual-page/crop review; all reports and retrospective preserved. Opened Slice 02 with deterministic new-output-only private build, crop metadata and native clean/populated offline validation; reuses accepted locations and keeps the unknown fragment unknown. No roadmap/acceptance change.

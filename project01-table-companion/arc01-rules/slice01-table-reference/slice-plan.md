@@ -1,6 +1,6 @@
 # Slice 01 · Table reference
 
-Status: open; correction 01 reviewed; S01-S07 accepted, remaining F03 held; iteration 02 ready for CC dispatch. Parent: [Arc 01](../arc-plan.md), increment 1. Plan v1.2, 2026-12-24. Acceptance: [ledger.md](ledger.md), 10 rows.
+Status: closed; CDC independently accepted all 10 rows at source `4f3219807e338ddee16dcd9fc2992cfa813fc378`. Parent: [Arc 01](../arc-plan.md), increment 1. Plan v1.3, 2026-12-24. Acceptance: [ledger.md](ledger.md), 10 rows.
 
 ## Outcome and boundaries
 
@@ -40,9 +40,11 @@ CDC inspected the entire correction delta and new pictures against high-zoom ori
 
 ## Assignment history
 
-Current assignment: `arc01-rules/slice01-table-reference/cc-prompt-iteration02.md`.
+Last executed assignment: `arc01-rules/slice01-table-reference/cc-prompt-iteration02.md`, accepted. No active CC work remains in this slice.
 
-Initial candidate `2d13ee4fdc9ac76e05a08288a4a32610071a4b98` was clean. CDC reproduced structural/odds/privacy checks but found eight semantic/evidence corrections; see [independent review](cdc-verification.md). The original CC [report](closing-report.md) is preserved verbatim. Slice 02 remains held; corrective pass 1 of 5 is ready. No source changes by CDC and no scope change. The correction is a ten-file bounded delta; prior accepted-looking subchecks remain candidate-qualified, not final row acceptance.
+[Independent acceptance](cdc-verification.md), [all CC reports preserved](closing-report.md) and [CDC retrospective](cdc-retrospective.md) close this increment. The 21 accepted action locations feed [Slice 02](../slice02-illustrated-edition/slice-plan.md). No rulebook fragment was reconstructed; unreadable p.7 clue imagery remains unknown.
+
+Historical iteration-01 review snapshot: initial candidate `2d13ee4fdc9ac76e05a08288a4a32610071a4b98` was clean. CDC reproduced structural/odds/privacy checks but found eight semantic/evidence corrections; see [independent review](cdc-verification.md). The original CC [report](closing-report.md) is preserved verbatim. Slice 02 remains held; corrective pass 1 of 5 is ready. No source changes by CDC and no scope change. The correction is a ten-file bounded delta; prior accepted-looking subchecks remain candidate-qualified, not final row acceptance.
 
 Author readiness for iteration 01: CDC read every delivery file and all 24 rendered pages, checked each finding against actual text/visual witnesses, inspected/reran the real one-off checker and independent inventory, and supplied exact repair shapes plus contrasting oracles. All eight corrections fit the original contract; no held design decision. The glyph-to-JSON-to-prose route replaces receipt-only visual assurances with an observed representative value. The new manifest preserves complete intake and correction evidence with a fresh temp return.
 
@@ -50,7 +52,7 @@ Author readiness for iteration 01: CDC read every delivery file and all 24 rende
 |---|---|---|---|---|
 | `cc-prompt.md` | 2026-12-24 | none | Implement the first usable offline rules reference | returned; changes required at `2d13ee4` |
 | `cc-prompt-iteration01.md` | 2026-12-24 | `cc-prompt.md` | Correct F01–F08 from independent review | returned; remaining F03 coverage at `81fefcd` |
-| `cc-prompt-iteration02.md` | 2026-12-24 | `cc-prompt-iteration01.md` | Complete visually distinguishable action pictures and reusable witnesses | ready for Sofie dispatch |
+| `cc-prompt-iteration02.md` | 2026-12-24 | `cc-prompt-iteration01.md` | Complete visually distinguishable action pictures and reusable witnesses | accepted at `4f32198` |
 
 ## Version History
 
@@ -59,3 +61,5 @@ Author readiness for iteration 01: CDC read every delivery file and all 24 rende
 - v1.1 · 2026-12-24 · CDC preserved CC attempt 1 and recorded independently reproduced checks plus F01–F08; opened correction 01 without reducing scope or advancing Slice 02.
 
 - v1.2 · 2026-12-24 · Accepted S01–S07 and F01/F02/F04–F08 at correction candidate `81fefcd`; retained their exact evidence. Remaining readable brown-picture omissions keep S08–S10 open. Sofie directed one full high-zoom page sweep with unreadable/decorative dispositions and reusable glyph locations; correction 02 has a two-file source delta. CDC acknowledges its first review did not consolidate these brown omissions. No scope or acceptance change.
+
+- v1.3 · 2026-12-24 · CDC accepted correction 02 at `4f32198`, closed all 10 rows and F03 after independent crop/population checks, preserved the third CC report and wrote the retrospective. Reused accepted witness bounds to open Slice 02; no scope change.

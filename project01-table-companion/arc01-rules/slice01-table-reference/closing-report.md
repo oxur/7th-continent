@@ -492,3 +492,112 @@ Totals old 130, final 143, retained 62, removed 68, added 81.
 - `action.climbing-figure` · Black climbing figure in white square · pp. 4, 10
 - `action.folded-map` · Folded sheet with arrow in white square · pp. 4
 
+
+
+---
+
+<!-- CC correction 02 report, preserved verbatim by CDC; source 4f32198 -->
+
+# Slice 01 correction 02 · CC closing report
+
+## Intake
+
+Assignment cc-prompt-iteration02.md at planning 729236d1bc4a865b588a90ae5010646739bcdcd7. Planning and source were clean. Source project01/arc01-rules at 81fefcd2aa86c9ed7041c425cb0ba34353787cef. Requested CC OpenAI Codex gpt-6-luna High. Backend identity is not independently reported. CDC owns planning and independent review, Sofie owns dispatch and arc gate, CC owns source and index.
+
+The current prompt, ledger, source AGENTS and data contract were freshly read. The preceding pass loaded the complete original assignment and correction, source and planning contracts, collaboration-framework and Rust entrypoints, project-management and verification guides and required engineering sections. The current assignment's required text and visual coverage are checked below. No Rust edits, new product, planning writes, network, publishing or later slices. Only actions.json and icons.md may change.
+
+Readback. Preserve the accepted rules, IDs and page witnesses. Re-examine all actual action pictures independently of the existing list, distinguishing white available actions from brown matching effects and other symbols. Add only source-witnessed descriptive identities. Provide one tight normalized rectangle per final action picture, with one-based page, frame and a visual check. Preserve unknown card contents and private book material outside Git. Recheck all structural contracts and leave acceptance to CDC.
+## Visual sweep and F03 disposition
+
+The pinned PDF SHA-256 is 4f7f252f3b13e221c2172daef4f4c3228ec80a68dd751875b499852b86c3fd36. PyMuPDF 1.26.7 rendered all 24 displayed pages at 1.4× for context. The first pass surveyed the page population before comparing the delivered IDs. Embedded raster bounds matching the small glyph dimensions produced 87 candidate regions across 21 pages, rendered at 8× into page contact strips. All strips were inspected. These bounds alone miss pictures baked into card illustrations, so additional 8× card-region crops on pp. 4–10, 13–14 and 20–21 and the p. 24 legend were inspected. The 21 selected crops were each rendered at 8× and inspected again. Full-page context supplies the frame distinction. No source imagery is included here or tracked. The map lists readable representative action identities and repeated examples. Tiny illegible fragments and non-action symbols are excluded.
+
+F03 proposes correction of the full visual population. Five distinct brown-only records were added. Music notes use p. 9, key p. 13, target rings p. 20, angled rod pp. 5 and 20, and plus cross p. 6. The last is a separate white plus in a brown square. Labels describe the pictures without assigning unseen card effects. The accepted 16 IDs, meanings and routes remain unchanged. The union of 21 visually distinguished identities matches the JSON and Markdown table.
+
+### Page coverage
+
+01 · Cover. Decorative illustration and title, no action square.
+02 · Introduction and contents. No action square.
+03 · Fight. Action example and its card framing. Other marks are cost/result symbols.
+04 · Folded map, move, climbing figure, fight. Terrain and Permanent event examples. Card type and number marks excluded.
+05 · Letter marks, magnifying glass, make fire, open hand, angled rod, swim or sail, pathfind. White action and brown matching-effect examples. The Bonus rod is a brown match.
+06 · Craft, make fire, plus cross. Skill example has a white plus on brown, distinct from the wrench. Card-type hands and stars excluded.
+07 · Card and journal examples. The tiny clue-card square is too soft to identify separately even enlarged. No new identity assigned. Card-type and resource marks excluded.
+08 · Board and component overview. Small card faces repeat the terrain and event pictures from p. 4. Deck backs, hand/card types, resource and decorative art excluded.
+09 · Music notes, fight, move, craft, make fire, swim or sail, angled rod. Setup illustrations repeat action squares. Notes are a brown match on the left item.
+10 · Fight, pathfind, folded map, move, climbing figure, head profile, rest, crossed utensils, open hand. Turn sequence shows repeated card pictures. State hand and mandatory frames are separate symbols.
+11 · Dig. White action example and brown matching effect. Stars and numbered panels excluded.
+12 · Consequences. Skull and other consequence marks are outside the action-picture set.
+13 · Dig, fight, key. The enlarged brown row has separate shovel, crossed swords and key boxes. The key differs from the magnifier on p. 5.
+14 · Swim or sail, craft. White anchor in the example and white crafting tool on the raft card. Resource pictographs and the blank banner are excluded.
+15 · Placement and consequence examples. No additional readable action picture. Arrows, card backs and consequence marks excluded.
+16 · States and life force. No distinct readable action picture. State, deck and loss symbols excluded.
+17 · Card handling and consequence diagrams. No distinct readable action picture. Dice, discard and replacement marks excluded.
+18 · Pathfind, move. White action squares in exploration and movement examples. Placement arrows are separate.
+19 · Move, snowshoes, swim or sail. Three separate white movement pictures. No new action identity.
+20 · Craft, move, fight, target rings, angled rod. White crafting action and brown item matches. The lower row separates swords, target and rod. The upper item repeats existing pictures.
+21 · Craft, make fire, dig. White action examples and brown item matches. Resource symbols and durability dice excluded.
+22 · Save and end conditions. No distinct readable action picture. Card types and rule symbols excluded.
+23 · Glossary and reference. No distinct readable action picture. Text, reference marks and ornament excluded.
+24 · Make fire, craft, rest. Legend restrictions show the hammock. The remaining legend marks describe frames, resources, consequences or other rules.
+
+### Reusable visual witnesses
+
+Each printed page equals the one-based PDF page. All displayed pages have rotation 0 and dimensions 595.276 × 841.890 PDF points. Rectangles use displayed top-left origin, x divided by width and y divided by height. Bounds include the picture frame and a small margin where available. Adjacent callout overlays occasionally touch the frame. Values are rounded outward to six decimals. These are visual crop locations for Slice 02, not a tracked registry.
+
+| ID | Printed/PDF page | Frame | Normalized rectangle |
+|---|---:|---|---|
+| action.fight | 3 | white | [0.203267, 0.735250, 0.251984, 0.770885] |
+| action.dig | 11 | white | [0.411573, 0.133034, 0.461971, 0.168669] |
+| action.pathfind | 18 | white | [0.335138, 0.643789, 0.366217, 0.666358] |
+| action.move | 19 | white | [0.274662, 0.095618, 0.309101, 0.121156] |
+| action.swim-sail | 19 | white | [0.358657, 0.095618, 0.393095, 0.121156] |
+| action.snowshoes | 19 | white | [0.316659, 0.095618, 0.351098, 0.121156] |
+| action.craft | 21 | white | [0.508167, 0.162729, 0.536726, 0.183516] |
+| action.make-fire | 21 | white | [0.420813, 0.195987, 0.451892, 0.217962] |
+| action.rest | 24 | white | [0.453571, 0.553516, 0.481290, 0.575491] |
+| action.crossed-utensils | 10 | white | [0.622400, 0.549953, 0.637520, 0.561832] |
+| action.head-profile | 10 | white | [0.771910, 0.410980, 0.787030, 0.422859] |
+| action.magnifying-glass | 5 | brown | [0.171349, 0.252408, 0.194868, 0.269038] |
+| action.letter-marks | 5 | brown | [0.146150, 0.252408, 0.168830, 0.269038] |
+| action.open-hand | 5 | white | [0.119272, 0.444832, 0.136912, 0.457899] |
+| action.climbing-figure | 4 | white | [0.113392, 0.609937, 0.131872, 0.624785] |
+| action.folded-map | 4 | white | [0.219226, 0.397320, 0.235186, 0.409793] |
+| action.music-notes | 9 | brown | [0.077275, 0.722184, 0.095754, 0.735845] |
+| action.key | 13 | brown | [0.765191, 0.484029, 0.790390, 0.502441] |
+| action.target-rings | 20 | brown | [0.864304, 0.789295, 0.883624, 0.802956] |
+| action.angled-archery | 5 | brown | [0.147830, 0.769696, 0.171350, 0.788702] |
+| action.plus-cross | 6 | brown | [0.549325, 0.654479, 0.566964, 0.667546] |
+
+## Checks and self-review
+
+Applied the candidate to the two authorized files after verifying source HEAD and a clean index/worktree. Ran the existing full-source check.py from the previous pass against the actual worktree, then again after commit. Both runs passed. Five JSON files parsed with duplicate-key rejection and exact schemas. Results were 7 topics, 36 icons, 21 actions, one source, 42 odds positions, 34 integer percentages and 8 nulls. All 155 local Markdown links resolved across 15 Markdown files. The shared aliases cost, explore and hidden number span distinct record kinds and retain their existing routes. The odds examples returned 75 for three cards and two successes, null for one card and four successes, and no column for seven cards.
+
+Compared the first 16 action records to 81fefcd and found them identical. Compared sources, odds, topics and icons JSON bytes to 81fefcd and found them identical. Diff inspection showed only the five appended action records and five Markdown rows. The accepted prose, limits, and all other source files remain unchanged. Compared all 21 source identities and picture names with the visual witnesses and Markdown rows. In particular, the p. 13 key has a bow and teeth and remains separate from the p. 5 magnifier. The p. 20 target and angled rod occupy distinct boxes. The p. 6 plus is distinct from the crafting tool. These names describe appearances and do not establish the effects of unseen cards.
+
+Commands and results included git diff --check, the full checker, a baseline comparison using git show, git diff --name-only, git diff --cached --name-only, git ls-files --others --exclude-standard, and git status --short. All passed. The only changed paths were the two authorized files. No untracked or staged unrelated files were present. The PDF hash matched the pinned value. No PDF, raster, database or extracted card material was added. An early tool display truncated a long diagnostic listing and the bounded views recovered the relevant content. No source check failed.
+
+Committed with git add -- rules/data/actions.json rules/icons.md and git commit --only -m "fix(rules): complete readable action picture inventory" -- rules/data/actions.json rules/icons.md. Source commit 4f3219807e338ddee16dcd9fc2992cfa813fc378 has parent 81fefcd2aa86c9ed7041c425cb0ba34353787cef. Post-commit git diff --check HEAD^ HEAD passed. git diff-tree listed only the two authorized files and git status --porcelain was empty. Branch remains project01/arc01-rules.
+
+## Ten row proposals
+
+| Row | CC proposal | Evidence |
+|---|---|---|
+| S01 | Retain done | CDC independently reproduced plain-checkout routing and word count at 81fefcd. No route prose changed. |
+| S02 | Retain done | CDC independently reproduced setup, limits and action availability at 81fefcd. No rule prose changed. |
+| S03 | Retain done | CDC independently reproduced action order, costs and consequences at 81fefcd. No rule prose changed. |
+| S04 | Retain done | CDC independently reproduced State, discard and numbered-card distinctions at 81fefcd. No rule prose changed. |
+| S05 | Retain done | CDC independently reproduced exploration, movement and hidden-number procedures at 81fefcd. No rule prose changed. |
+| S06 | Retain done | CDC independently reproduced item costs, limits and transfer cases at 81fefcd. No rule prose changed. |
+| S07 | Retain done | CDC independently reproduced save, end and joining/leaving cases at 81fefcd. No rule prose changed. |
+| S08 | Propose done | Fresh complete page sweep, selected crops, page map and source/Markdown comparison above. F03 is proposed repaired. The remaining accepted findings were preserved. |
+| S09 | Propose done | Fresh schema, reference, link and 42-position oracle checks on committed source. Odds and source metadata are byte-identical to the accepted baseline. The original rendered-page comparison remains revision-qualified at 81fefcd. |
+| S10 | Propose done | Fresh scope, privacy, diff, clean status, commit and report inspection. Prior semantic evidence is retained where the two-file metadata addition cannot affect it. |
+
+## Self-review and bubble-up
+
+Only picture metadata and its offline table changed. The visual method can distinguish displayed shapes within the pinned book, subject to the documented tiny unreadable fragment. The actual card remains authoritative for names and effects. No new prose rule or adventure content is inferred. The selected rectangles are intended for Slice 02 crop configuration and have no tracked generator or registry.
+
+Return this third attempt to CDC through Sofie for independent review of F03, the new inventory and links, and applicability of retained evidence. S08–S10 are CC proposals only. CDC owns acceptance and planning updates. Sofie owns the arc gate. Slice 02 remains held.
+
+
+<!-- CDC closing coordination: accepted at 4f3219807e338ddee16dcd9fc2992cfa813fc378; independent verdict in cdc-verification.md; retrospective in cdc-retrospective.md. Arc gate remains pending. -->
