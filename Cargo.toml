@@ -1,0 +1,21 @@
+[package]
+name = "seventh-rules"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+publish = false
+description = "Offline validation for the table reference and private illustrated edition"
+
+[dependencies]
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+thiserror = "=2.0.24"
+pulldown-cmark = { version = "=0.13.1", default-features = false }
+sha2 = "=0.10.9"
+
+[dev-dependencies]
+tempfile = "=3.27.0"
+
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"

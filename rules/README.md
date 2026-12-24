@@ -1,6 +1,6 @@
 # Reference notes
 
-Start with the [quick reference](quick-reference.md), then follow the [index](index.md) to one topic or the [icon key](icons.md). The [glossary](glossary.md) explains recurring terms. The [data contract](data/README.md) supplies stable identifiers for later tools.
+Start with the [quick reference](quick-reference.md), then follow the [index](index.md) to one topic or the [icon key](icons.md). The [visual guide](visual-guide.md) explains the optional private edition. The [glossary](glossary.md) explains recurring terms. The [data contract](data/README.md) supplies stable identifiers for later tools.
 
 This reference uses the owner-supplied English 2017 Serious Poulp rulebook, 24 PDF pages, SHA-256 `4f7f252f3b13e221c2172daef4f4c3228ec80a68dd751875b499852b86c3fd36`. Printed page numbers match PDF page positions, counted from one. The cover is PDF page 1. Open the owner's copy to the cited page for visual comparison. Other editions have not been checked. No PDF, extracted pages or artwork is distributed here.
 

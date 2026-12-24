@@ -2,6 +2,8 @@
 
 Read the frame and context as well as the picture. These descriptions identify symbols without reproducing artwork. See the [action key](data/actions.json) for stable action IDs and the [action procedure](topics/action-resolution.md) for timing. [Book p. 24]
 
+The [visual guide](visual-guide.md) connects these descriptions to private page images and crops when built.
+
 ## Action cards
 
 **Blue diamond.** Skills and Curses form the Action Deck. Shared life force. The Discard Pile holds the same card family. [Book pp. 6, 24](topics/setup-and-limits.md) · `icon.action-deck`

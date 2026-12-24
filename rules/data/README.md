@@ -1,6 +1,6 @@
 # Data contract
 
-These UTF-8 JSON files describe the same rules as the [reference](../README.md). They carry facts and links for later consumers. No executable consumer is supplied here. IDs are stable lowercase dotted names with kebab-case components. Do not derive an ID from an adventure card number.
+These UTF-8 JSON files describe the same rules as the [reference](../README.md). They carry facts and links for later consumers. The offline validation library and private builder check these files at runtime. IDs are stable lowercase dotted names with kebab-case components. Do not derive an ID from an adventure card number.
 
 ## Version and references
 
@@ -17,3 +17,7 @@ Paths use POSIX separators relative to `rules/` and must stay within it. They na
 - `odds.json` is one object with `schema_version`, `id`, `source_refs`, `drawn_cards`, `required_successes`, `percentages`, `assumptions` and `limitations`. Rows follow required successes and columns follow drawn cards. A number is a printed integer percentage. Null means visibly unprinted, and an out-of-range query has no value. Preserve both as unknown. Do not interpolate or present these as current-deck probabilities.
 
 Text fields are nonempty strings. Plural alias, condition, confusion, reference and ID fields are arrays as applicable. Source references and action rule IDs are nonempty. The odds assumptions and limitations are nonempty string arrays. Changes to field meaning or shape require a new version and explicit consumer support.
+
+## Crop locations
+
+`crops.json` has `schema_version`, `source_id` and `crops`. Each crop has `id`, `kind`, `page`, `bounds`, `label` and `rule_ids`. Kinds are icon, action and example. Every icon and action has one crop, alongside six named examples. Bounds are normalized `[x0,y0,x1,y1]` on the displayed page from the top left, with positive area within the unit square. Pages are one-based. Labels describe the pictured context and rule IDs resolve to topics. Images are generated privately by the [visual guide](../visual-guide.md).

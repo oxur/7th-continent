@@ -1,0 +1,951 @@
+{
+  "schema_version": 1,
+  "source_id": "rulebook-en-2017",
+  "crops": [
+    {
+      "id": "action.fight",
+      "kind": "action",
+      "page": 3,
+      "bounds": [
+        0.203267,
+        0.73525,
+        0.251984,
+        0.770885
+      ],
+      "label": "Fight · Sword in white square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "action.dig",
+      "kind": "action",
+      "page": 11,
+      "bounds": [
+        0.411573,
+        0.133034,
+        0.461971,
+        0.168669
+      ],
+      "label": "Dig · Shovel in white square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "action.pathfind",
+      "kind": "action",
+      "page": 18,
+      "bounds": [
+        0.335138,
+        0.643789,
+        0.366217,
+        0.666358
+      ],
+      "label": "Pathfind · Pathfinding sign in white square",
+      "rule_ids": [
+        "rule.exploration-and-movement"
+      ]
+    },
+    {
+      "id": "action.move",
+      "kind": "action",
+      "page": 19,
+      "bounds": [
+        0.274662,
+        0.095618,
+        0.309101,
+        0.121156
+      ],
+      "label": "Move · Walking figure in white square",
+      "rule_ids": [
+        "rule.exploration-and-movement"
+      ]
+    },
+    {
+      "id": "action.swim-sail",
+      "kind": "action",
+      "page": 19,
+      "bounds": [
+        0.358657,
+        0.095618,
+        0.393095,
+        0.121156
+      ],
+      "label": "Swim or sail · Anchor in white square",
+      "rule_ids": [
+        "rule.exploration-and-movement"
+      ]
+    },
+    {
+      "id": "action.snowshoes",
+      "kind": "action",
+      "page": 19,
+      "bounds": [
+        0.316659,
+        0.095618,
+        0.351098,
+        0.121156
+      ],
+      "label": "Snowshoe picture · Pair of snowshoes in white square",
+      "rule_ids": [
+        "rule.exploration-and-movement"
+      ]
+    },
+    {
+      "id": "action.craft",
+      "kind": "action",
+      "page": 21,
+      "bounds": [
+        0.508167,
+        0.162729,
+        0.536726,
+        0.183516
+      ],
+      "label": "Craft · Crafting tool in white square",
+      "rule_ids": [
+        "rule.items-and-crafting"
+      ]
+    },
+    {
+      "id": "action.make-fire",
+      "kind": "action",
+      "page": 21,
+      "bounds": [
+        0.420813,
+        0.195987,
+        0.451892,
+        0.217962
+      ],
+      "label": "Make fire · Flame in white square",
+      "rule_ids": [
+        "rule.items-and-crafting"
+      ]
+    },
+    {
+      "id": "action.rest",
+      "kind": "action",
+      "page": 24,
+      "bounds": [
+        0.453571,
+        0.553516,
+        0.48129,
+        0.575491
+      ],
+      "label": "Rest · Hammock between tree and post in white square",
+      "rule_ids": [
+        "rule.items-and-crafting"
+      ]
+    },
+    {
+      "id": "action.crossed-utensils",
+      "kind": "action",
+      "page": 10,
+      "bounds": [
+        0.6224,
+        0.549953,
+        0.63752,
+        0.561832
+      ],
+      "label": "Crossed utensils picture · Crossed utensils in white square on the item example",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "action.head-profile",
+      "kind": "action",
+      "page": 10,
+      "bounds": [
+        0.77191,
+        0.41098,
+        0.78703,
+        0.422859
+      ],
+      "label": "Head profile · Black head profile in white square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "action.magnifying-glass",
+      "kind": "action",
+      "page": 5,
+      "bounds": [
+        0.171349,
+        0.252408,
+        0.194868,
+        0.269038
+      ],
+      "label": "Magnifying glass · Magnifying glass in brown matching-effect square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "action.letter-marks",
+      "kind": "action",
+      "page": 5,
+      "bounds": [
+        0.14615,
+        0.252408,
+        0.16883,
+        0.269038
+      ],
+      "label": "Letter-like marks · Letter-like marks in brown matching-effect square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "action.open-hand",
+      "kind": "action",
+      "page": 5,
+      "bounds": [
+        0.119272,
+        0.444832,
+        0.136912,
+        0.457899
+      ],
+      "label": "Open hand · Black open hand in white square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "action.climbing-figure",
+      "kind": "action",
+      "page": 4,
+      "bounds": [
+        0.113392,
+        0.609937,
+        0.131872,
+        0.624785
+      ],
+      "label": "Climbing figure · Black climbing figure in white square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "action.folded-map",
+      "kind": "action",
+      "page": 4,
+      "bounds": [
+        0.219226,
+        0.39732,
+        0.235186,
+        0.409793
+      ],
+      "label": "Folded map · Folded sheet with arrow in white square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "action.music-notes",
+      "kind": "action",
+      "page": 9,
+      "bounds": [
+        0.077275,
+        0.722184,
+        0.095754,
+        0.735845
+      ],
+      "label": "Music notes · Paired music notes in brown matching-effect square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "action.key",
+      "kind": "action",
+      "page": 13,
+      "bounds": [
+        0.765191,
+        0.484029,
+        0.79039,
+        0.502441
+      ],
+      "label": "Key · Key with round bow and toothed end in brown matching-effect square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "action.target-rings",
+      "kind": "action",
+      "page": 20,
+      "bounds": [
+        0.864304,
+        0.789295,
+        0.883624,
+        0.802956
+      ],
+      "label": "Target rings · Concentric target rings in brown matching-effect square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "action.angled-archery",
+      "kind": "action",
+      "page": 5,
+      "bounds": [
+        0.14783,
+        0.769696,
+        0.17135,
+        0.788702
+      ],
+      "label": "Angled rod · Diagonal rod with short hanging line in brown matching-effect square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "action.plus-cross",
+      "kind": "action",
+      "page": 6,
+      "bounds": [
+        0.549325,
+        0.654479,
+        0.566964,
+        0.667546
+      ],
+      "label": "Plus cross · White plus cross in brown matching-effect square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.action-deck",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.067196,
+        0.137191,
+        0.120112,
+        0.172232
+      ],
+      "label": "Action cards · Blue diamond",
+      "rule_ids": [
+        "rule.setup-and-limits"
+      ]
+    },
+    {
+      "id": "icon.adventure-deck",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.069716,
+        0.173419,
+        0.146151,
+        0.214399
+      ],
+      "label": "Adventure cards · Green or gold diamond",
+      "rule_ids": [
+        "rule.consequences"
+      ]
+    },
+    {
+      "id": "icon.exploration-deck",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.068876,
+        0.213211,
+        0.121792,
+        0.249439
+      ],
+      "label": "Exploration cards · Grey diamond",
+      "rule_ids": [
+        "rule.exploration-and-movement"
+      ]
+    },
+    {
+      "id": "icon.curse",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.078955,
+        0.270819,
+        0.119272,
+        0.303484
+      ],
+      "label": "Curse · Skull",
+      "rule_ids": [
+        "rule.states-and-life-force"
+      ]
+    },
+    {
+      "id": "icon.skill",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.078955,
+        0.303484,
+        0.117593,
+        0.334367
+      ],
+      "label": "Skill · Blue hand",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.state",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.078955,
+        0.334367,
+        0.117593,
+        0.364062
+      ],
+      "label": "State or Character · Orange hand",
+      "rule_ids": [
+        "rule.states-and-life-force"
+      ]
+    },
+    {
+      "id": "icon.bonus",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.078955,
+        0.363468,
+        0.117593,
+        0.396726
+      ],
+      "label": "Bonus · Green hand",
+      "rule_ids": [
+        "rule.setup-and-limits"
+      ]
+    },
+    {
+      "id": "icon.item",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.069716,
+        0.403853,
+        0.123472,
+        0.448396
+      ],
+      "label": "Item · Black die",
+      "rule_ids": [
+        "rule.items-and-crafting"
+      ]
+    },
+    {
+      "id": "icon.quest",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.069716,
+        0.451365,
+        0.124312,
+        0.482842
+      ],
+      "label": "Quest item · Brown book",
+      "rule_ids": [
+        "rule.setup-and-limits"
+      ]
+    },
+    {
+      "id": "icon.temporary",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.074755,
+        0.507786,
+        0.120952,
+        0.545202
+      ],
+      "label": "Temporary event · Hourglass",
+      "rule_ids": [
+        "rule.consequences"
+      ]
+    },
+    {
+      "id": "icon.permanent",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.073915,
+        0.563019,
+        0.118432,
+        0.625973
+      ],
+      "label": "Permanent event · Curved placement arrow",
+      "rule_ids": [
+        "rule.consequences"
+      ]
+    },
+    {
+      "id": "icon.purchase",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.073075,
+        0.706743,
+        0.122632,
+        0.744753
+      ],
+      "label": "Purchasing cost · Grey ornate X",
+      "rule_ids": [
+        "rule.setup-and-limits"
+      ]
+    },
+    {
+      "id": "icon.available",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.065516,
+        0.798204,
+        0.118432,
+        0.835026
+      ],
+      "label": "Available action · White square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.performed",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.061316,
+        0.843341,
+        0.126832,
+        0.910451
+      ],
+      "label": "Performed action · White square in a placement arrow",
+      "rule_ids": [
+        "rule.setup-and-limits"
+      ]
+    },
+    {
+      "id": "icon.mandatory",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.353617,
+        0.108684,
+        0.419973,
+        0.155602
+      ],
+      "label": "Mandatory action · White square with red jagged frame",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.matching-effect",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.362857,
+        0.195988,
+        0.413254,
+        0.230434
+      ],
+      "label": "Matching effect · Brown square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.lock",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.365377,
+        0.265474,
+        0.413254,
+        0.30289
+      ],
+      "label": "Locked cost · Red padlock",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.all-character",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.367057,
+        0.378315,
+        0.414934,
+        0.415137
+      ],
+      "label": "All characters · Red staircase",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.terrain-prohibition",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.367057,
+        0.478685,
+        0.414934,
+        0.514319
+      ],
+      "label": "Terrain restriction · Red barred circle",
+      "rule_ids": [
+        "rule.items-and-crafting"
+      ]
+    },
+    {
+      "id": "icon.cost",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.352778,
+        0.577273,
+        0.415774,
+        0.618846
+      ],
+      "label": "Default cost · Blue diamond X+",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.cost-reduction",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.352778,
+        0.644977,
+        0.415774,
+        0.685363
+      ],
+      "label": "Cost reduction · Blue diamond with minus X",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.difficulty",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.352778,
+        0.747128,
+        0.415774,
+        0.790483
+      ],
+      "label": "Difficulty · Gold star with X",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.success",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.352778,
+        0.83562,
+        0.415774,
+        0.877787
+      ],
+      "label": "Success · Full gold star",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.half-star",
+      "kind": "icon",
+      "page": 13,
+      "bounds": [
+        0.391415,
+        0.521446,
+        0.421653,
+        0.542232
+      ],
+      "label": "Half star · Left or right half of a gold star",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.lucky-seven",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.368737,
+        0.906294,
+        0.419133,
+        0.944304
+      ],
+      "label": "Lucky 7 · Dark stylized 7",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.success-per-seven",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.644239,
+        0.149663,
+        0.706395,
+        0.193612
+      ],
+      "label": "Success per lucky 7 · Gold star over stylized 7",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.success-panel",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.642559,
+        0.248251,
+        0.708915,
+        0.285073
+      ],
+      "label": "Success consequence · White panel",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.failure-panel",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.642559,
+        0.305266,
+        0.708915,
+        0.339712
+      ],
+      "label": "Failure consequence · Dark panel",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "icon.numbox",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.645079,
+        0.399696,
+        0.708915,
+        0.429391
+      ],
+      "label": "Numbox · Dark-green numbered box",
+      "rule_ids": [
+        "rule.consequences"
+      ]
+    },
+    {
+      "id": "icon.explore-replace",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.644239,
+        0.49472,
+        0.706395,
+        0.533918
+      ],
+      "label": "Explore and replace · Grey diamond arrow to green",
+      "rule_ids": [
+        "rule.exploration-and-movement"
+      ]
+    },
+    {
+      "id": "icon.banish-replace",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.645079,
+        0.57074,
+        0.708075,
+        0.609343
+      ],
+      "label": "Banish and replace · Green diamond arrow to gold",
+      "rule_ids": [
+        "rule.consequences"
+      ]
+    },
+    {
+      "id": "icon.move-consequence",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.660198,
+        0.624191,
+        0.707235,
+        0.657449
+      ],
+      "label": "Move consequence · Black four-way arrow",
+      "rule_ids": [
+        "rule.exploration-and-movement"
+      ]
+    },
+    {
+      "id": "icon.banner",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.661038,
+        0.683581,
+        0.709755,
+        0.73525
+      ],
+      "label": "Number banner · Blue or purple flag with pictograph and value",
+      "rule_ids": [
+        "rule.consequences"
+      ]
+    },
+    {
+      "id": "icon.durability-loss",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.657678,
+        0.767915,
+        0.708075,
+        0.798798
+      ],
+      "label": "Durability loss · Minus and black X die",
+      "rule_ids": [
+        "rule.items-and-crafting"
+      ]
+    },
+    {
+      "id": "icon.state-loss",
+      "kind": "icon",
+      "page": 24,
+      "bounds": [
+        0.654318,
+        0.897386,
+        0.708915,
+        0.93302
+      ],
+      "label": "State life-force loss · Crossed cards beside orange hand",
+      "rule_ids": [
+        "rule.states-and-life-force"
+      ]
+    },
+    {
+      "id": "icon.hidden-link",
+      "kind": "icon",
+      "page": 19,
+      "bounds": [
+        0.325059,
+        0.586181,
+        0.384696,
+        0.612313
+      ],
+      "label": "Hidden-number back link · Number with question marks or back-link marker",
+      "rule_ids": [
+        "rule.exploration-and-movement"
+      ]
+    },
+    {
+      "id": "example.action-worked",
+      "kind": "example",
+      "page": 13,
+      "bounds": [
+        0.054597,
+        0.038604,
+        0.93906,
+        0.690114
+      ],
+      "label": "Worked action with item, cost and result steps",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "example.printed-odds",
+      "kind": "example",
+      "page": 13,
+      "bounds": [
+        0.340178,
+        0.700804,
+        0.894543,
+        0.997755
+      ],
+      "label": "Printed success table and its assumptions",
+      "rule_ids": [
+        "rule.action-resolution"
+      ]
+    },
+    {
+      "id": "example.state-acquisition",
+      "kind": "example",
+      "page": 16,
+      "bounds": [
+        0.046197,
+        0.42167,
+        0.957539,
+        0.638444
+      ],
+      "label": "State acquisition and replacement example",
+      "rule_ids": [
+        "rule.states-and-life-force"
+      ]
+    },
+    {
+      "id": "example.movement-reachability",
+      "kind": "example",
+      "page": 19,
+      "bounds": [
+        0.508168,
+        0.097994,
+        0.955859,
+        0.333773
+      ],
+      "label": "Connected terrain and an interrupted route",
+      "rule_ids": [
+        "rule.exploration-and-movement"
+      ]
+    },
+    {
+      "id": "example.item-combination",
+      "kind": "example",
+      "page": 20,
+      "bounds": [
+        0.062156,
+        0.668733,
+        0.93654,
+        0.842153
+      ],
+      "label": "Combining item cards and durability",
+      "rule_ids": [
+        "rule.items-and-crafting"
+      ]
+    },
+    {
+      "id": "example.save-resume",
+      "kind": "example",
+      "page": 21,
+      "bounds": [
+        0.062156,
+        0.383067,
+        0.94074,
+        0.946679
+      ],
+      "label": "Saving and restoring the table",
+      "rule_ids": [
+        "rule.saving-and-endings"
+      ]
+    }
+  ]
+}

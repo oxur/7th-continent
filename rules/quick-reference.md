@@ -2,6 +2,8 @@
 
 Start with the card in front of you. Its text overrides the rulebook. These notes explain the shared procedure and point to printed pages. If a card is unfamiliar, read its actual text together. A number on its own tells us nothing about an unseen card’s contents. The players decide what happens. Use the [index](index.md) for a spoken question, the [icon key](icons.md) for a symbol, and the [glossary](glossary.md) for a term.
 
+For a picture of a rule or symbol, use the [visual guide](visual-guide.md). The printed-page references work without a local build.
+
 ## Getting ready
 
 Choose the curses you want to lift and store their Clues under the shared Satchel & Journal. You must lift all chosen curses to win. Each player chooses a Character and takes its figure and a fire figure. Take four dice in solo play, three each with two players, or two each with three or four. Read the introduction and the chosen Clues on both sides. Optional modes direct you to a card before setup. [Book pp. 3, 7, 9, 22](topics/setup-and-limits.md)

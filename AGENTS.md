@@ -1,9 +1,9 @@
 # Working at the table
 
-Start with the [quick reference](rules/quick-reference.md). Follow the [index](rules/index.md) to a topic, [glossary](rules/glossary.md) or [icon key](rules/icons.md) for conditions and printed-page evidence. See [reference notes](rules/README.md) for the source and its limits.
+Start with the [quick reference](rules/quick-reference.md). Follow the [index](rules/index.md) to a topic, [glossary](rules/glossary.md) or [icon key](rules/icons.md) for conditions and printed-page evidence. For visual confirmation follow the [visual guide](rules/visual-guide.md). See [reference notes](rules/README.md) for the source and its limits.
 
 Answer the immediate question first, then explain the condition that changes the answer. Give the printed page. Physical card text overrides the book. Keep printed rules, card-specific instructions, personal observations and house conventions distinct. Ask for relevant voluntarily supplied card text when needed. Preserve leading zeros and the role of a number. Unseen cards and outcomes remain unknown.
 
-The owner-supplied English Rulebook.pdf can be checked by printed page when visual evidence is needed. No illustrated edition is bundled. Keep PDFs, extracts, images, card faces, photos, personal state and journals outside Git. Do not harvest the adventure deck or reveal solutions. Players make the decisions.
+The owner-supplied English Rulebook.pdf can be checked by printed page when visual evidence is needed. The optional illustrated edition stays private under `.local/rulebook`. Keep PDFs, extracts, images, card faces, photos, personal state and journals outside Git. Do not harvest the adventure deck or reveal solutions. Players make the decisions.
 
 Source work belongs on `project01/arc01-rules` for this increment. Planning lives separately on the `planning` branch in `.worktrees/planning/project01-table-companion/`. Follow the active assignment there before changing scope. Keep planning edits with its owner.
