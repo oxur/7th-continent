@@ -7,9 +7,13 @@
 //! # Ok::<(), seventh_rules::ValidationError>(())
 //! ```
 
+mod build;
 mod data;
 mod edition;
 mod links;
+mod pdf;
+
+pub use build::{build_edition, compare_editions};
 
 use std::path::{Path, PathBuf};
 

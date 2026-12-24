@@ -27,12 +27,6 @@ fn public() -> TempDir {
         fs::copy(source().join(name), temp.path().join(name)).unwrap();
     }
     copy_tree(&source().join("rules"), &temp.path().join("rules"));
-    fs::create_dir_all(temp.path().join("tools")).unwrap();
-    fs::copy(
-        source().join("tools/requirements.txt"),
-        temp.path().join("tools/requirements.txt"),
-    )
-    .unwrap();
     fs::write(temp.path().join("sentinel"), b"preserve").unwrap();
     validate_checkout(temp.path()).unwrap();
     temp
@@ -307,4 +301,118 @@ fn rejects_damaged_editions() {
         );
         assert_sentinel(t.path());
     }
+}
+
+#[test]
+fn shared_policy_resolves_review_findings() {
+    for page in 0..6 {
+        let t = public();
+        mutate(t.path(), "crops.json", |v| {
+            let i = v["crops"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .position(|c| c["kind"] == "example")
+                .unwrap()
+                + page;
+            v["crops"][i]["page"] = json!(1);
+        });
+        let e = validate_checkout(t.path()).unwrap_err();
+        assert!(matches!(e, ValidationError::Invalid { .. }), "{e}");
+        let e = seventh_rules::build_edition(
+            t.path(),
+            Path::new("missing.pdf"),
+            Path::new(".local/new"),
+        )
+        .unwrap_err();
+        assert!(matches!(e, ValidationError::Invalid { .. }), "{e}");
+        assert_sentinel(t.path());
+    }
+    for case in 0..5 {
+        let t = public();
+        match case {
+            0 => mutate(t.path(), "odds.json", |v| {
+                v["percentages"][3][0] = json!(0);
+            }),
+            1 => mutate(t.path(), "odds.json", |v| {
+                v["percentages"][3][0] = json!(2);
+                v["percentages"][3][1] = serde_json::Value::Null;
+            }),
+            2 => mutate(t.path(), "odds.json", |v| {
+                v["drawn_cards"][0] = json!(true);
+            }),
+            3 => mutate(t.path(), "topics.json", |v| {
+                v["records"][0]["source_refs"][0]["printed_page"] = json!(true);
+            }),
+            4 => mutate(t.path(), "crops.json", |v| {
+                v["crops"][0]["page"] = json!(false);
+            }),
+            _ => unreachable!(),
+        }
+        let e = validate_checkout(t.path()).unwrap_err();
+        assert!(
+            matches!(
+                e,
+                ValidationError::Invalid { .. } | ValidationError::Json { .. }
+            ),
+            "{case}: {e}"
+        );
+        let e = seventh_rules::build_edition(
+            t.path(),
+            Path::new("missing.pdf"),
+            Path::new(".local/new"),
+        )
+        .unwrap_err();
+        assert!(
+            matches!(
+                e,
+                ValidationError::Invalid { .. } | ValidationError::Json { .. }
+            ),
+            "{case}: {e}"
+        );
+        assert_sentinel(t.path());
+    }
+    let t = public();
+    mutate(t.path(), "icons.json", |v| {
+        v["records"][0]["conditions"] = json!([]);
+        v["records"][0]["confusions"] = json!([]);
+        v["records"][0]["related_ids"] =
+            json!(["icon.cost", "action.move", "odds.printed-initial-skills"]);
+    });
+    mutate(t.path(), "topics.json", |v| {
+        v["records"][0]["related_ids"] = json!(["icon.cost"]);
+    });
+    validate_checkout(t.path()).unwrap();
+    let e =
+        seventh_rules::build_edition(t.path(), Path::new("missing.pdf"), Path::new(".local/new"))
+            .unwrap_err();
+    assert!(matches!(e, ValidationError::Io { .. }), "{e}");
+    assert_sentinel(t.path());
+}
+
+#[test]
+fn compares_relocated_editions_without_link_repair() {
+    let t = public();
+    populated(t.path());
+    let left = t.path().join(".local/rulebook");
+    let right = t.path().join("relocated");
+    copy_tree(&left, &right);
+    assert_eq!(
+        seventh_rules::compare_editions(t.path(), &left, &right).unwrap(),
+        116
+    );
+    let manifest = right.join("manifest.json");
+    let mut m: Value = serde_json::from_slice(&fs::read(&manifest).unwrap()).unwrap();
+    let file = right.join("README.md");
+    fs::write(&file, b"# Different synthetic content\n").unwrap();
+    let entry = m["files"]
+        .as_array_mut()
+        .unwrap()
+        .iter_mut()
+        .find(|e| e["path"] == "README.md")
+        .unwrap();
+    entry["sha256"] = json!(hash(&fs::read(file).unwrap()));
+    write_json(&manifest, &m);
+    assert!(seventh_rules::compare_editions(t.path(), &left, &right).is_err());
+    assert_sentinel(t.path());
 }

@@ -23,13 +23,13 @@ const TOPICS: [&str; 7] = [
     "items-and-crafting",
     "saving-and-endings",
 ];
-const EXAMPLES: [&str; 6] = [
-    "example.action-worked",
-    "example.printed-odds",
-    "example.state-acquisition",
-    "example.movement-reachability",
-    "example.item-combination",
-    "example.save-resume",
+const EXAMPLES: [(&str, u32); 6] = [
+    ("example.action-worked", 13),
+    ("example.printed-odds", 13),
+    ("example.state-acquisition", 16),
+    ("example.movement-reachability", 19),
+    ("example.item-combination", 20),
+    ("example.save-resume", 21),
 ];
 
 #[derive(Deserialize)]
@@ -60,9 +60,9 @@ fn required_nullable<'de, D: Deserializer<'de>>(d: D) -> Result<Option<u32>, D::
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Reference {
+pub(crate) struct Reference {
     source_id: String,
-    pdf_page: u32,
+    pub(crate) pdf_page: u32,
     #[serde(deserialize_with = "required_nullable")]
     printed_page: Option<u32>,
     locator: String,
@@ -71,10 +71,10 @@ struct Reference {
 #[serde(deny_unknown_fields)]
 pub(crate) struct Topic {
     pub(crate) id: String,
-    title: String,
+    pub(crate) title: String,
     aliases: Vec<String>,
     pub(crate) path: String,
-    source_refs: Vec<Reference>,
+    pub(crate) source_refs: Vec<Reference>,
     related_ids: Vec<String>,
 }
 #[derive(Deserialize)]
@@ -125,7 +125,7 @@ pub(crate) struct Crop {
     pub(crate) id: String,
     pub(crate) kind: String,
     pub(crate) page: u32,
-    bounds: [f64; 4],
+    pub(crate) bounds: [f64; 4],
     pub(crate) label: String,
     pub(crate) rule_ids: Vec<String>,
 }
@@ -235,10 +235,6 @@ pub(crate) fn load(root: &Path) -> Result<Data, ValidationError> {
             || !text(&r.title)
             || !texts(&r.aliases)
             || !references(&r.source_refs)
-            || !r
-                .related_ids
-                .iter()
-                .all(|id| topic_ids.contains(id.as_str()))
         {
             return Err(invalid(
                 &p("topics.json"),
@@ -265,13 +261,9 @@ pub(crate) fn load(root: &Path) -> Result<Data, ValidationError> {
             || !texts(&r.aliases)
             || !text(&r.appearance)
             || !text(&r.meaning)
-            || !texts(&r.conditions)
-            || !texts(&r.confusions)
+            || !r.conditions.iter().all(|s| text(s))
+            || !r.confusions.iter().all(|s| text(s))
             || !references(&r.source_refs)
-            || !r
-                .related_ids
-                .iter()
-                .all(|id| topic_ids.contains(id.as_str()))
         {
             return Err(invalid(&p("icons.json"), format!("invalid icon {}", r.id)));
         }
@@ -302,18 +294,31 @@ pub(crate) fn load(root: &Path) -> Result<Data, ValidationError> {
             .iter()
             .flatten()
             .any(|v| v.is_some_and(|n| n > 100))
-        || odds
-            .percentages
-            .iter()
-            .flatten()
-            .filter(|v| v.is_none())
-            .count()
-            != 8
+        || odds.percentages.iter().enumerate().any(|(row, values)| {
+            values.iter().enumerate().any(|(col, value)| {
+                let blank = match row {
+                    3 => col == 0,
+                    4 | 5 => col < 2,
+                    6 => col < 3,
+                    _ => false,
+                };
+                value.is_none() != blank
+            })
+        })
     {
         return Err(invalid(
             &p("odds.json"),
             "invalid printed odds dimensions or values",
         ));
+    }
+    if topics
+        .records
+        .iter()
+        .flat_map(|r| &r.related_ids)
+        .chain(icons.records.iter().flat_map(|r| &r.related_ids))
+        .any(|id| !ids.contains(id.as_str()))
+    {
+        return Err(invalid(&root.join("rules/data"), "unknown related ID"));
     }
     let mut crop_ids = HashSet::new();
     for c in &crops.crops {
@@ -321,7 +326,9 @@ pub(crate) fn load(root: &Path) -> Result<Data, ValidationError> {
         let kind_ok = match c.kind.as_str() {
             "icon" => c.id.starts_with("icon.") && icons.records.iter().any(|r| r.id == c.id),
             "action" => c.id.starts_with("action.") && actions.records.iter().any(|r| r.id == c.id),
-            "example" => EXAMPLES.contains(&c.id.as_str()),
+            "example" => EXAMPLES
+                .iter()
+                .any(|(id, page)| *id == c.id && *page == c.page),
             _ => false,
         };
         if !identifier(&c.id)
@@ -342,7 +349,7 @@ pub(crate) fn load(root: &Path) -> Result<Data, ValidationError> {
         .iter()
         .map(|r| r.id.as_str())
         .chain(actions.records.iter().map(|r| r.id.as_str()))
-        .chain(EXAMPLES)
+        .chain(EXAMPLES.map(|(id, _)| id))
         .all(|id| crop_ids.contains(id))
     {
         return Err(invalid(&p("crops.json"), "missing required crop"));

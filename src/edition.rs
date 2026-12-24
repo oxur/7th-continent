@@ -3,26 +3,26 @@ use crate::{
     data::{Data, INPUTS, SOURCE_ID, SOURCE_SHA},
     json, links, read,
 };
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
-struct Entry {
-    path: String,
-    sha256: String,
+pub(crate) struct Entry {
+    pub(crate) path: String,
+    pub(crate) sha256: String,
 }
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
-struct Manifest {
-    schema_version: u32,
-    source_id: String,
-    source_sha256: String,
-    page_count: u32,
-    inputs: Vec<Entry>,
-    files: Vec<Entry>,
+pub(crate) struct Manifest {
+    pub(crate) schema_version: u32,
+    pub(crate) source_id: String,
+    pub(crate) source_sha256: String,
+    pub(crate) page_count: u32,
+    pub(crate) inputs: Vec<Entry>,
+    pub(crate) files: Vec<Entry>,
 }
 
 pub(crate) fn digest(bytes: &[u8]) -> String {
@@ -124,6 +124,19 @@ pub(crate) fn check(root: &Path, data: &Data) -> Result<(EditionMode, usize), Va
         }
         Ok(_) => {}
     }
+    Ok((
+        EditionMode::ValidatedLocal,
+        verify_dir(root, &dir, data, true)?,
+    ))
+}
+
+// Integrity is shared by the builder, normal validation, and relocated comparisons.
+pub(crate) fn verify_dir(
+    root: &Path,
+    dir: &Path,
+    data: &Data,
+    check_links: bool,
+) -> Result<usize, ValidationError> {
     let mp = dir.join("manifest.json");
     let manifest: Manifest = json(&mp)?;
     if manifest.schema_version != 1
@@ -158,11 +171,11 @@ pub(crate) fn check(root: &Path, data: &Data) -> Result<(EditionMode, usize), Va
         return Err(fail(&mp, "incorrect manifest file population"));
     }
     let mut found = HashSet::new();
-    inventory(&dir, &dir, &mut found)?;
+    inventory(dir, dir, &mut found)?;
     let mut expected_actual = expected.clone();
     expected_actual.insert("manifest.json".into());
     if found != expected_actual {
-        return Err(fail(&dir, "incorrect on-disk file population"));
+        return Err(fail(dir, "incorrect on-disk file population"));
     }
     let mut md: Vec<PathBuf> = Vec::new();
     for p in &expected {
@@ -179,5 +192,71 @@ pub(crate) fn check(root: &Path, data: &Data) -> Result<(EditionMode, usize), Va
         }
     }
     md.sort();
-    Ok((EditionMode::ValidatedLocal, links::check_files(root, &md)?))
+    if check_links {
+        links::check_files(root, &md)
+    } else {
+        Ok(0)
+    }
+}
+
+pub(crate) fn write_manifest(root: &Path, dir: &Path, data: &Data) -> Result<(), ValidationError> {
+    fn entry(path: &str, file: &Path) -> Result<Entry, ValidationError> {
+        Ok(Entry {
+            path: path.to_owned(),
+            sha256: digest(&read(file)?),
+        })
+    }
+    let inputs = INPUTS
+        .iter()
+        .map(|p| entry(p, &root.join(p)))
+        .collect::<Result<Vec<_>, _>>()?;
+    let mut names: Vec<String> = ["README.md", "topics.md", "icons.md", "examples.md"]
+        .into_iter()
+        .map(str::to_owned)
+        .collect();
+    for n in 1..=24 {
+        names.push(format!("pages/page-{n:02}.md"));
+        names.push(format!("pages/page-{n:02}.png"));
+    }
+    names.extend(data.crops.iter().map(|c| format!("crops/{}.png", c.id)));
+    names.sort();
+    let files = names
+        .iter()
+        .map(|p| entry(p, &dir.join(p)))
+        .collect::<Result<Vec<_>, _>>()?;
+    let manifest = Manifest {
+        schema_version: 1,
+        source_id: SOURCE_ID.into(),
+        source_sha256: SOURCE_SHA.into(),
+        page_count: 24,
+        inputs,
+        files,
+    };
+    let path = dir.join("manifest.json");
+    let mut bytes = serde_json::to_vec_pretty(&manifest).map_err(|e| fail(&path, e.to_string()))?;
+    bytes.push(b'\n');
+    std::fs::write(&path, bytes).map_err(|source| ValidationError::Io { path, source })
+}
+
+pub(crate) fn compare(
+    root: &Path,
+    left: &Path,
+    right: &Path,
+    data: &Data,
+) -> Result<usize, ValidationError> {
+    for dir in [left, right] {
+        let m = metadata(dir)?;
+        if !m.is_dir() || m.is_symlink() {
+            return Err(fail(dir, "edition is not a real directory"));
+        }
+        verify_dir(root, dir, data, false)?;
+    }
+    let mut paths = HashSet::new();
+    inventory(left, left, &mut paths)?;
+    for p in &paths {
+        if read(&left.join(p))? != read(&right.join(p))? {
+            return Err(fail(right, format!("different bytes: {p}")));
+        }
+    }
+    Ok(paths.len())
 }

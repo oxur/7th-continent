@@ -2,7 +2,7 @@
 name = "seventh-rules"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.90"
+rust-version = "1.92"
 publish = false
 description = "Offline validation for the table reference and private illustrated edition"
 
@@ -12,9 +12,10 @@ serde_json = "=1.0.157"
 thiserror = "=2.0.24"
 pulldown-cmark = { version = "=0.13.1", default-features = false }
 sha2 = "=0.10.9"
-
-[dev-dependencies]
 tempfile = "=3.27.0"
+hayro = "=0.10.0"
+lopdf = { version = "=0.48.0", default-features = false }
+clap = { version = "=4.6.1", features = ["derive"] }
 
 [lints.rust]
 unsafe_code = "deny"

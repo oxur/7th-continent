@@ -1,6 +1,6 @@
 # Data contract
 
-These UTF-8 JSON files describe the same rules as the [reference](../README.md). They carry facts and links for later consumers. The offline validation library and private builder check these files at runtime. IDs are stable lowercase dotted names with kebab-case components. Do not derive an ID from an adventure card number.
+These UTF-8 JSON files describe the same rules as the [reference](../README.md). They carry facts and links for later consumers. The offline Rust validation library and private builder check these files at runtime. IDs are stable lowercase dotted names with kebab-case components. Do not derive an ID from an adventure card number.
 
 ## Version and references
 
