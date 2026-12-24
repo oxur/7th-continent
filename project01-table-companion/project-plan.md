@@ -1,0 +1,39 @@
+---
+project: project01-table-companion
+status: active
+depends-on: [owner-supplied English Rulebook.pdf for illustrated builds]
+blocks: []
+related: [oxur/7th-continent, private expedition journals]
+---
+
+# A companion for two explorers
+
+Duncan and Marjorie want to stay at the table. When somebody asks “Does the Curse go in the discard pile?” the first reply should give the move, the condition that changes the answer and a way to see the printed rule. They should be able to resume months later without a chat transcript. This is a local reference for the physical game. The players decide what happens.
+
+## Design and evidence
+
+The 24-page English book interleaves columns, symbols and examples. Extraction alone loses the movement consequence on p.19 and the meaning of several symbols on p.24. The session questions also revealed that one number can refer to a terrain in play or a card an action tells you to take. Preserve role, context, source and ambiguity at each layer.
+
+- Use ordinary searchable Markdown for explanations, stable IDs and aliases for routing, and small versioned JSON tables for repeated facts and links. A relative path and printed page connect each interpretation to local visual evidence. Inspect the book when layers disagree. Keep observations, card-specific text and house conventions distinct from printed rules.
+- Keep the default lookup small. Start with the quick reference, follow one topic or symbol, then open the relevant image if necessary. No service, database or network prerequisite. Consider a disposable search index only if measured misses or cold latency justify it.
+- Originals belong to their owners. Keep the PDF, extracted material, image crops, card faces, photos, personal state and journals private and outside Git. Ship original explanatory prose, metadata, code and synthetic fixtures. Do not harvest the adventure deck, guess unrevealed outcomes or automate play.
+
+## Roadmap and delivery
+
+1. **[Arc 01 · Rules](arc01-rules/arc-plan.md)** — active. From the owner’s book, deliver a spoiler-safe offline reference in the source checkout under `rules/`. The first usable increment answers common questions in plain Markdown. The second adds local visual verification and reproducible checks. Leave tested data contracts for later consumers.
+2. **Arc 02 · Expedition memory** — planned. Consume accepted rule IDs, existing private expedition journals and voluntarily supplied photos. Deliver ignored `expedition/` records plus tracked formats and synthetic examples. Preserve dated Markdown journals and snapshots, observed card identity including variant, terrain coordinates and attachments, hands, inventories, quests, figures and remaining uncertainties. Reconcile discrepancies before changing current state. A photo checkpoint and the printed save procedure have different effects. Demonstrate an offline round trip and a spoiler-safe diff.
+3. **Arc 03 · Rust table assistant** — planned. Read accepted rule files and optionally a validated expedition snapshot. Deliver a stateless `seventh` binary with help, human and JSON responses, source refs and explicit unknowns. Route rules and icon queries, show encountered cards and state, draw a map, check reachable destinations against connections and blocking events, and look up printed odds within their assumptions. Test `rules movement`, `icon mandatory`, `card 007`, `state`, `map`, `reachable 007` and `odds --cards 3 --stars 2`. Separate the terrain graph from rule cross-references. Prefer simple adjacency lists until evidence warrants a library. Measure representative cold queries and correctness on the target machine.
+
+## Definition of done
+
+A fresh session can find and substantiate a ruling offline, resume the private expedition, and use the CLI against the same revision of both inputs. Unknown evidence stays unknown. Test both an empty public checkout and a populated local one. The [project ledger](ledger.md) requires a combined walkthrough, independent evidence and Duncan’s explicit project acceptance.
+
+## Authority and handoffs
+
+Duncan authorized planning and Autonomous Mode through Arc 01 only on 2026-12-24. Sofie owns project design, management and the independent arc composition gate. Two contributors use OpenAI Codex, as requested. CDC is `gpt-6.1-sol` High for technical coordination, assignments, independent slice review, integration and retrospectives. CC is `gpt-6-luna` High for implementation, tests and evidence. “Hight” is read as High. No model substitutions. Record dispatch and any deviation. No CRC. No push, merge, publication, destructive cleanup, or Arc 02 execution. Duncan owns later integration and scope changes. Escalate material design changes, exhausted corrections or genuine permission blocks.
+
+Use the orphan `planning` worktree under `.worktrees/planning/project01-table-companion/`. One writer per worktree. Sofie hands planning to CDC after this opening commit. CDC coordinates CC’s proposed closing report and evidence with explicit handoffs. CC alone edits the source candidate. CDC independently reviews each exact candidate in `cdc-verification.md`. Keep issued prompts immutable and number corrections, up to five per slice. Preserve findings, independent results and bubble-ups. CDC writes separate `cdc-retrospective.md` at each slice and arc close. Sofie verifies the assembled arc separately in its closing report. Status and evidence belong in the owning ledger.
+
+## Version History
+
+- v1.0 · 2026-12-24 · Opened the three-arc roadmap from the table discussion. Only the first arc is authorized for implementation.
