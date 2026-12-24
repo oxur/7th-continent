@@ -23,7 +23,7 @@ Start at AGENTS.md without chat context. Locate movement cost and reachability v
 
 ## Current execution
 
-CDC holds exclusive planning mutation/index ownership following Sofie’s opening handoff. Source mutation/index belongs to CC only. Slice 01 is open with [plan](slice01-table-reference/slice-plan.md), [ledger](slice01-table-reference/ledger.md) and immutable initial [assignment](slice01-table-reference/cc-prompt.md); the initial candidate was returned with changes required; [correction 01](slice01-table-reference/cc-prompt-iteration01.md) is ready for Sofie to dispatch the approved CC context. The Slice 01 report returns via a unique temporary path so CDC preserves it with attribution without overlapping planning edits. Slice 02 detail remains held until Slice 01 acceptance.
+CDC holds exclusive planning mutation/index ownership following Sofie’s opening handoff. Source mutation/index belongs to CC only. Slice 01 is open with [plan](slice01-table-reference/slice-plan.md), [ledger](slice01-table-reference/ledger.md) and immutable initial [assignment](slice01-table-reference/cc-prompt.md); the initial candidate was returned with changes required; [correction 02](slice01-table-reference/cc-prompt-iteration02.md) is ready for Sofie to dispatch the approved CC context. The Slice 01 report returns via a unique temporary path so CDC preserves it with attribution without overlapping planning edits. Slice 02 detail remains held until Slice 01 acceptance.
 
 ## Version History
 
@@ -32,3 +32,5 @@ CDC holds exclusive planning mutation/index ownership following Sofie’s openin
 - v1.1 · 2026-12-24 · CDC opened Slice 01 with a source-grounded recipe, exact file/data contracts, full intake and semantic checks; recorded exclusive ownership and report transport from the first-slice handoff. No scope change.
 
 - v1.2 · 2026-12-24 · Slice 01 independent review reproduced structural/odds/privacy checks and found semantic/evidence defects at `2d13ee4`; opened correction 01 and kept Slice 02 held. No roadmap or acceptance change.
+
+- v1.3 · 2026-12-24 · Slice 01 correction 01 fixed rule conditions and most visual witnesses; S01–S07 accepted at `81fefcd`, but distinguishable brown-picture omissions require correction 02. Complete page-sweep/reusable-location method directed by Sofie; Slice 02 remains held.

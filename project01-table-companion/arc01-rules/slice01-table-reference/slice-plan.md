@@ -1,6 +1,6 @@
 # Slice 01 · Table reference
 
-Status: open; initial candidate reviewed with changes required; iteration 01 ready for CC dispatch. Parent: [Arc 01](../arc-plan.md), increment 1. Plan v1.1, 2026-12-24. Acceptance: [ledger.md](ledger.md), 10 rows.
+Status: open; correction 01 reviewed; S01-S07 accepted, remaining F03 held; iteration 02 ready for CC dispatch. Parent: [Arc 01](../arc-plan.md), increment 1. Plan v1.2, 2026-12-24. Acceptance: [ledger.md](ledger.md), 10 rows.
 
 ## Outcome and boundaries
 
@@ -34,9 +34,13 @@ Artifacts: `artifacts/` only if a concrete verification need arises. Ordinary in
 
 CDC completed the prompt-authoring six-part check: the source is a clean starter; source identity and critical rule representations are verified; consequential schema, privacy and failure policies are resolved; the ordered recipe names every delivery file and its wiring; checks distinguish false-but-plausible readings; and the full manifest is bounded, accessible and leaves implementation/recovery headroom. Applied guidance is recorded in the prompt. No consequential unresolved decision. Rust entrypoint read for the arc; Rust-specific chapters and code are deferred to Slice 02 because this delivery has no Rust surface.
 
+## Correction 02 readiness
+
+CDC inspected the entire correction delta and new pictures against high-zoom original pages. Four remaining distinct brown pictures have concrete witnesses on pp.5/9/13/20. The prescribed complete sweep is rooted in the actual input, with frame/category controls and explicit exclusions; one page/normalized rectangle per final action picture serves independent coverage and the already planned Slice 02 crops. Source changes stay to two existing files. No new product or research assignment; no held design choice. Prior corrected rules/odds/limits/IDs remain protected.
+
 ## Assignment history
 
-Current assignment: `arc01-rules/slice01-table-reference/cc-prompt-iteration01.md`.
+Current assignment: `arc01-rules/slice01-table-reference/cc-prompt-iteration02.md`.
 
 Initial candidate `2d13ee4fdc9ac76e05a08288a4a32610071a4b98` was clean. CDC reproduced structural/odds/privacy checks but found eight semantic/evidence corrections; see [independent review](cdc-verification.md). The original CC [report](closing-report.md) is preserved verbatim. Slice 02 remains held; corrective pass 1 of 5 is ready. No source changes by CDC and no scope change. The correction is a ten-file bounded delta; prior accepted-looking subchecks remain candidate-qualified, not final row acceptance.
 
@@ -45,10 +49,13 @@ Author readiness for iteration 01: CDC read every delivery file and all 24 rende
 | Assignment | Issued | Predecessor | Reason | Disposition |
 |---|---|---|---|---|
 | `cc-prompt.md` | 2026-12-24 | none | Implement the first usable offline rules reference | returned; changes required at `2d13ee4` |
-| `cc-prompt-iteration01.md` | 2026-12-24 | `cc-prompt.md` | Correct F01–F08 from independent review | ready for Sofie dispatch |
+| `cc-prompt-iteration01.md` | 2026-12-24 | `cc-prompt.md` | Correct F01–F08 from independent review | returned; remaining F03 coverage at `81fefcd` |
+| `cc-prompt-iteration02.md` | 2026-12-24 | `cc-prompt-iteration01.md` | Complete visually distinguishable action pictures and reusable witnesses | ready for Sofie dispatch |
 
 ## Version History
 
 - v1.0 · 2026-12-24 · CDC opened the first increment against the pinned source/PDF; fixed file/data contracts and semantic checks before CC implementation.
 
 - v1.1 · 2026-12-24 · CDC preserved CC attempt 1 and recorded independently reproduced checks plus F01–F08; opened correction 01 without reducing scope or advancing Slice 02.
+
+- v1.2 · 2026-12-24 · Accepted S01–S07 and F01/F02/F04–F08 at correction candidate `81fefcd`; retained their exact evidence. Remaining readable brown-picture omissions keep S08–S10 open. Sofie directed one full high-zoom page sweep with unreadable/decorative dispositions and reusable glyph locations; correction 02 has a two-file source delta. CDC acknowledges its first review did not consolidate these brown omissions. No scope or acceptance change.

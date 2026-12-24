@@ -2,7 +2,9 @@
 
 ## Current verdict
 
-**Changes required; Slice 01 remains open.** CDC (assigned independent slice reviewer, OpenAI Codex gpt-6.1-sol High as requested) reviewed CC candidate `2d13ee4fdc9ac76e05a08288a4a32610071a4b98`, parent `191c2bd8964966ac682b2aa1caa48a5402b34127`, against planning `b2904818ee0adf3577ffc4c0e73b0edaee1ff084` and the immutable initial `cc-prompt.md`. This is review attempt 1, 2026-12-24. Source was clean before and after review; CDC made no source changes. Backend identity is not independently attested here.
+**Current: changes required after attempt 2 for remaining F03 only; S01-S07 accepted at `81fefcd`. See the appended attempt-2 record.**
+
+Historical attempt-1 verdict: changes required; Slice 01 remains open. CDC (assigned independent slice reviewer, OpenAI Codex gpt-6.1-sol High as requested) reviewed CC candidate `2d13ee4fdc9ac76e05a08288a4a32610071a4b98`, parent `191c2bd8964966ac682b2aa1caa48a5402b34127`, against planning `b2904818ee0adf3577ffc4c0e73b0edaee1ff084` and the immutable initial `cc-prompt.md`. This is review attempt 1, 2026-12-24. Source was clean before and after review; CDC made no source changes. Backend identity is not independently attested here.
 
 CC's report was copied verbatim from `/private/tmp/seventh-slice01-cc-FslNtv/closing-report.md` to [closing-report.md](closing-report.md), SHA-256 `6dbe25447475653f9c9d1a941c477866df376877b1cb8365737ce9a0b1b87b45`. It remains CC-authored attestation, including its mistaken fist description. It is not edited to match this review. A later report will be preserved as a distinct attributed attempt.
 
@@ -56,3 +58,38 @@ All ten rows remain open pending the coherent correction. Passing subchecks reta
 ## Bubble-up and next action
 
 The first increment is promising and locally usable, but not accepted. No extra arc or source implementation change is required beyond the existing contract. Keep Slice 02 held. The issue is semantic correctness and faithful evidence, not a failure of the Markdown-plus-JSON design. CDC issues `cc-prompt-iteration01.md` for these exact repairs, with accepted values/schema/privacy retained. This is corrective pass 1 of a maximum five; the original prompt and report remain preserved. CDC will independently check the repair and affected cross-surfaces at its exact returned revision. A retrospective belongs at actual closure, not a prefilled success record now.
+
+## Attempt 2 · correction 01 review · 2026-12-24
+
+**Current verdict: changes required solely for remaining F03 action-picture coverage; other seven findings and the specified red-staircase/head repairs are accepted at this candidate.** CDC independently reviewed clean source `81fefcd2aa86c9ed7041c425cb0ba34353787cef`, parent `2d13ee4fdc9ac76e05a08288a4a32610071a4b98`, against planning `2a011bc95a86f588cd857e38750969267c3001f2` and `cc-prompt-iteration01.md`. Read the entire ten-file delta, complete updated prose/data, CC's new report and its temporary regression script. No source changes by CDC.
+
+CC report `/private/tmp/seventh-slice01-cc-BycWsp/closing-report.md`, SHA-256 `683f5bea991b9404f583d5e732aae783e08078fdee49becd64bb055e1120c8b2`, is appended verbatim as a distinct attributed attempt in the canonical closing report. Original report bytes remain intact. Claims of complete coverage in either CC report remain attested and are contradicted by the evidence below.
+
+### Reproduction and accepted corrections
+
+Reran the inspected initial one-off checker against the actual current checkout: exit 0, 5 JSON, 7 topics, 36 icons, 16 actions, 15 Markdown, 150 local links and all 42 probability positions (34 integers/8 null). `git diff --check 2d13ee4 HEAD` passed; status remained clean. A separate CDC direct check confirmed original source/odds bytes unchanged, all previous topic/icon/action IDs preserved, all eight limit rows unchanged and 143 final source references. No product code, private material or unauthorized files were added.
+
+Compared every changed rule against the original rendered pages and performed the contrasting paper cases: one participant's elimination versus an all-character loss (p.22); multi-character/no-panel failure still takes 100 while solo failure does not (pp.12/22); final-use item effects remain through Cost/Result and cards leave at Discard versus direct consequence loss (pp.11–12/17); nonterrain Adventure resolution (p.18); numbered banish from Adventure Deck (p.17); and full item/hand groups underneath each Character with the subsequent shared save groups (p.21). F01/F02/F05/F06/F07/F08 are corrected. The source identity, corrected reference-note page map and full page/locator population were checked against the relevant page context; F04 is corrected within the locator contract (locators may be original subject descriptions, not necessarily exact headings).
+
+For F03, fresh high-resolution witnesses of pp.4/5/7/9/10/13/14/20 plus p.24 confirm the new descriptive head-profile, open-hand, climbing-figure, folded-map, magnifier, letter-mark and hammock labels. Existing IDs are preserved. The all-character symbol is now correctly red stairs, and rest routes to the explanation containing its prohibition. These parts of F03 pass. Readable brown matching-effect pictures remain incomplete, as shown below.
+
+### Remaining F03 finding: actual input population still exceeds inventory
+
+The delivered 16 action records and action-picture table omit four distinct visible matching-effect pictures:
+
+- Two musical notes in the left item example on p.9.
+- A key, separate from a magnifying glass, in the enlarged brown effect strip in the lower half of p.13.
+- Concentric target rings in the combined item's lower effect row on p.20.
+- An angled archery/rod picture, distinct from a shovel and walking legs, on the Bonus example p.5 and lower combined-item effect row p.20.
+
+All are in the assigned book examples. The meaning of a brown frame is already explained; no official action name or unseen gameplay effect should be inferred. Their distinct visible shapes can be catalogued descriptively with genuine witnesses. A count copied from the output cannot establish the population's completeness. This is persistence of F03, not a new scope requirement or four separate workflow failures. CDC's first review identified the missing p.10 head but did not then consolidate these other omissions; that review coverage gap contributed to the extra round and belongs in the closing retrospective.
+
+Sofie concurred that readable brown examples are in scope and directed one high-zoom, page-by-page glyph strip/contact-sheet sweep or equivalent, with explicit dispositions for unreadable/decorative fragments and reusable positions for Slice 02. This is a concrete verification method for the existing coverage requirement, not an adventure-deck investigation. The four figures above were observed directly in independent private crops; those crops remain under `/private/tmp/seventh-cdc-review02/`, excluded from both Git branches.
+
+### Row walk and retained evidence
+
+S01–S07 now meet their claims at `81fefcd`: fresh rule corrections and routes were reproduced; unchanged initial setup, State, movement, limits, odds and ordinary item/Curse behavior retain the attempt-1 independent evidence because source/input/contracts affecting those claims are unchanged. S08 remains open for F03; S09's schemas/IDs/probabilities/references pass but its semantic inventory contract remains open; S10's privacy/self-review/commit checks pass but its complete-evidence claim remains open. The denominator remains 10.
+
+Issue correction 02, touching only `rules/icons.md` and `rules/data/actions.json`, plus private inspection/report evidence. Preserve all accepted repairs. A single complete visual sweep of the pinned book, with readable white/brown glyph identities, one reusable page/normalized rectangle per distinct glyph and explicit exclusion reasons, supplies a falsifiable coverage check and useful Slice 02 crop inputs. No new source evidence registry or checker product. All unmodified accepted row evidence can be retained only after CDC checks the returned delta does not affect it; all schema/link and affected inventory checks rerun. Slice 02 stays held pending acceptance; corrective pass 2 of maximum 5. No architecture/roadmap change.
+
+Planning-record check note: the raw second CC report contains trailing spaces and an extra EOF blank line. Full `git diff --check` therefore flags 61 preserved-report whitespace warnings; all owning CDC documents pass when that exact report path is excluded. The report is kept verbatim under its recorded SHA; no implementation failure or hidden edit is inferred.

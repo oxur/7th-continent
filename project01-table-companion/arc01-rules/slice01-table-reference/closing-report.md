@@ -220,3 +220,275 @@ The candidate delivers the first usable plain offline reference on the dedicated
 Visual extraction loses symbols and misorders the printed odds. The all-character fist and red mandatory frame require separate interpretations, and the movement pictures need visual checking. Those observations support the planned visual QA in Slice 02. No additional arc or scope change is proposed.
 
 Specified versus delivered includes all 21 named source paths, seven topics, the icon and action key, five JSON contracts, original explanatory Markdown and the requested checks. No executable consumer, private edition, campaign data, artwork, or later-arc capability was delivered, as specified. Independent acceptance and the arc composition gate remain pending.
+
+
+---
+
+<!-- CC correction 01 report, preserved verbatim by CDC; source 81fefcd -->
+
+# Slice 01 correction 01 · CC closing report
+
+## Intake
+
+Current assignment `arc01-rules/slice01-table-reference/cc-prompt-iteration01.md`, planning 2a011bc95a86f588cd857e38750969267c3001f2, descending from b2904818ee0adf3577ffc4c0e73b0edaee1ff084. Source `project01/arc01-rules` at 2d13ee4fdc9ac76e05a08288a4a32610071a4b98, clean at intake. Requested CC OpenAI Codex gpt-6-luna High. Backend identity was not independently reported. CDC owns planning and review, Sofie owns dispatch and arc gate. Source and index exclusively assigned to CC. No delegation, external action or later slice.
+
+The current iteration, original assignment, slice plan and ledger, CDC verification and prior closing report were loaded in the preceding live pass. Project and arc plans and ledgers were loaded in the preceding pass. Original source local instructions and all deliverable Markdown and data were inspected. Collaboration-framework SKILL 1–587 and rust-guidelines SKILL 1–611 were loaded before context recovery. Project-management guides README 1–232 and closing-slices 1–122, work-verification row-closure 1–81, engineering-methodology required sections 26–157 and 330–554, prompt-authoring 305–406, canonical-worktree iteration section 302–end and top-down iteration section 202–256 were loaded. Required contracts are being reloaded in bounded ranges following context recovery. Rust work is outside scope.
+
+Source readback. The book controls the rules, and cards override the book. Keep the seven topics and five versioned JSON contracts, all IDs, odds, limits and private material boundaries. Follow the action sequence and preserve card origin on exhaustion. Collective failure takes structural card 100 after the consequence when multiple characters participated, even without a black panel. A group-loss ending requires every character in the game to have participated, while a Curse from the empty-deck discard ends play separately. Final-use item effects survive the Item-step payment through Cost and Result, with discard at Discard. Check actual locators, the red staircase and nested save groups against the pages. Treat unseen content as unknown. Only ten named source files may change. CDC independently accepts rows.
+
+## Intake extent and source review
+
+Planning assignment and all required contracts were loaded in bounded reads. The preceding live pass loaded the original assignment, slice plan and ledger, review and original report, project and arc plans and ledgers, source instructions and deliverables. Following context recovery, the current iteration, original schema and oracle sections, source prose and data, and selected planning evidence were reloaded. The collaboration-framework and Rust entrypoints were reloaded across their 1–587 and 1–611 line ranges. A combined output truncated, so overlapping ranges were read again. The required project-management README 1–232, closing-slices 1–122, row-closure 1–81, methodology 26–157 and 330–554, prompt-authoring 305–406, canonical-worktree iteration section 302–334, and top-down iteration section 202–256 were retained from the preceding live intake. No Rust code or reusable validator is in scope. The previous report records the full original PDF text intake in ranges 1–350, 351–700, 701–1050 and 1051–1268. Its visual assurances are historical evidence.
+
+Fresh PDF identity check matched the pinned SHA-256 and 24 pages. Re-rendered all pages privately with PyMuPDF 1.26.7. Visually revisited rule pages and examples, including pp. 3–8, 10–19, 20–24. Used additional high-resolution private crops for p. 4 terrain, permanent and temporary actions, p. 5 item/Quest/State symbols, p. 10 hand and shared examples, and p. 24 legend. The cover, contents and credits have no additional playable rule. Extraction misses symbol meaning and table ordering. Read every record and field in five JSON files and audited the full source-reference population against the cited sections or examples. Original 130 references, final 143. The appendix records final witnesses and all removed or replaced witnesses per record. No extracted book text, artwork or personal state is included here.
+
+## Finding dispositions
+
+All findings are proposed corrected for independent review.
+
+| Finding | Candidate evidence | Source comparison and discriminating result |
+|---|---|---|
+| F01 | quick-reference.md:64, topics/saving-and-endings.md:15 | p. 22 distinguishes an action involving all characters from an ending applicable to one participant. With two characters and only one involved, eliminate that character. With both involved, the collective ending loses the game. Empty-deck discard Curse remains a separate immediate loss. |
+| F02 | quick-reference.md:24, topics/action-resolution.md:14, icons.md:116, data/icons.json failure-panel | pp. 12, 16, 22. After a failed action with multiple participants, active player must take 100 even when no black panel exists. A solo failure has no general 100 penalty. Normal State acquisition applies. No unseen card effect is asserted. |
+| F03 | data/icons.json all-character, icons.md:75, topics/action-resolution.md:5, quick-reference.md:15, data/actions.json, icons.md action pictures | pp. 10, 11, 24 show the red staircase and its all-character meaning. Board reset is a possible consequence. p. 10 hand-Skill shows a black head profile. p. 5 Quest and p. 10 shared card show an open hand. p. 4 permanent event shows a climbing figure. p. 4 terrain shows walking legs and a distinct folded sheet with arrow. p. 5 item shows brown letter-like marks, magnifier and fire. p. 5 and p. 10 State show a hammock, matching the p. 24 rest restriction. p. 4 and p. 10 Temporary event use the fight picture. pp. 14 and 19 distinguish anchor swim/sail, walking and snowshoes. p. 10 also shows crossed utensils. Added descriptive IDs only for witnessed omissions, with no invented official names or card effects. Rest routes to items-and-crafting, which explains the restriction. |
+| F04 | README.md coverage, data/topics.json, data/icons.json, data/actions.json, appendix | p. 4 Temporary event, p. 6 Exploration cards, p. 15 Permanent event placement note, p. 17 life force and banish, p. 21 item use and save/resume, p. 24 specific legend entries. Removed unsupported p. 20 make-fire and terrain-restriction witnesses. Every final locator names a section or example on its page. |
+| F05 | topics/items-and-crafting.md:13, topics/action-resolution.md:9, quick-reference.md:19, data/icons.json durability-loss | pp. 11–12 and 17. A one-pip item pays at Item, loses its die and can supply selected matching effects at Cost/Result before its cards go to their proper destinations at Discard. Direct loss to zero destroys the item immediately and cannot lower it further. |
+| F06 | quick-reference.md:43, topics/exploration-and-movement.md retained | p. 18 and pp. 14–15. After resolving fog, take the arrow's Adventure card. Fit and add fog only if it is terrain. A hypothetical other type resolves by its own rules. No unseen card is identified. |
+| F07 | topics/consequences.md:17 | p. 17. A numbered banish takes from the Adventure Deck, green if possible without looking. A specified card and green-to-gold replacement remain distinct. No inventory search is implied. |
+| F08 | topics/saving-and-endings.md:7, quick-reference.md:62 | p. 21. Each Character owns its hand and item groups below it. Each item has its oriented Save card above the complete stack. Above character groups come Discard Pile, Action Deck, Satchel/Quest and occupied terrain. |
+
+Manual nested-save oracle, reading each group from the Character downward
+
+```
+Character A
+  A hand
+  A item 1 Save (2 pips) / all A1 cards
+  A item 2 Save (4 pips) / all A2 cards
+Character B
+  B hand
+  B item 1 Save (1 pip) / all B1 cards
+  B item 2 Save (3 pips) / all B2 cards
+```
+
+Each slash separates a Save card from its underlying cards. Reading bottom up reverses the displayed character groups and their contents, then adds the Discard Pile, Action Deck, Satchel/Quest and occupied terrain. The illustrative values identify distinct stacks only. The saved orientation records each value.
+
+## Walkthrough
+
+Every route begins AGENTS → quick reference. The deeper route and result below were checked against the book. Unseen cards remain unknown.
+
+| Question | Deeper route and observed result |
+|---|---|
+| Curse in discard | States/life force, pp. 6, 12, 16–18. An ordinary deck-origin Curse gives zero and goes to discard. A Curse drawn or revealed from the empty-deck discard loses immediately, including State reveals. Track origin across a mixed draw. |
+| Seven steps, Skill and full hand | Action resolution, pp. 11–13, 22. Item, Cost, Result, Skill, Discard, Consequence, Hand limit. At most one eligible Skill across the action. Hand excess is temporary until cleanup. A final-use item can still provide selected effects before Discard. |
+| Locked, mandatory and all-character | Action resolution and icon key, pp. 10–11, 15, 24. Lock prevents the group trade and extra draws, while eligible hand/item reductions remain. Mandatory follow-up waits, then retains the required group. Red staircase requires everyone. Two participants failing without a black panel still require active player to take 100. Solo failure does not. |
+| Half-stars and lucky 7 | Action resolution and icon key, pp. 12–13, 24. Complementary halves require matching card orientation. A 7 needs a matching effect. Left-strip symbols count only when revealed in Result. |
+| Character plus two States | States/life force, p. 16. A loss-marked State costs three before acquisition. A duplicate still pays using the old hand before replacement. Prevention avoids payment. |
+| Move, obstacle, explore and numbox | Exploration/movement and consequences, pp. 14–15, 18–19. One action pays its own cost and moves the involved group to one connected reachable terrain. An event can interrupt. Explore first resolves fog, then takes the indicated Adventure card. A terrain fits neighbors and adds arrows · another type resolves by type. A numbox takes from the deck. |
+| Unseen 007 | Consequences, pp. 14, 16, 19. Preserve leading zeros and distinguish a terrain identifier from a summon. Without the role and card text, contents and variant remain unknown. |
+| Two players and joining | Setup/limits and endings, pp. 7, 15, 22. Two-player limits are 3 Skills/Bonuses, 3 items and 3 cards per item. For 1–4 players, hands are 5/3/3/2, items 4/3/2/2 and cards per item 4/3/3/2. Enforce new limits immediately on joining. |
+| Craft, combine and transfer | Items/crafting, pp. 20–21. Missing resources do not prohibit crafting. Compare new keyword to top card, cap durability at six and respect stack limit. Transfer whole items on the same terrain for two Action cards per gift/swap. Received items cannot be recombined. |
+| Photograph or save | Saving/endings, pp. 21–22. Photo records observations. Formal save requires everyone together, no action or mandatory action pending, nested ownership and durability. Resume restores decks, terrain, figures, shared cards and items. With only one participant in a losing action, eliminate that participant. An all-character losing action ends the game. |
+| Discard, return, banish, green/gold | Consequences, pp. 14–17, 23. Action discard goes to Discard Pile, Adventure/Exploration discard to Past, return to original deck, banish to separate storage. Numbox takes green first · check Past/banished before gold and restore Past if no match. Numbered banish uses Adventure Deck without looking. |
+
+## Visual inventory
+
+The 36 icon records cover 34 p. 24 entries plus the half-star and hidden-link examples. The complete mapping appears in icons.md and data/icons.json. The per-record page and locator appendix below covers each semantic entry and the related half-star/back-link examples. The action picture inventory has 16 entries. Existing IDs for fight, dig, pathfind, move, swim/sail, snowshoes, craft, make-fire, rest and crossed utensils remain. New descriptive entries cover head profile, climbing figure, folded map, open hand, and the two brown-only pictures for magnifier and letter-like marks. Brown-only examples describe matching effects and require the actual card for action context. No unseen action catalogue was built. The p. 24 all-character staircase was traced through JSON, icon key, action topic and quick reference. The red mandatory frame and padlock retain separate meanings.
+
+## Checks and self-review
+
+The original checker at /private/tmp/seventh-slice01-cc-FslNtv/check.py was inspected and rerun against the committed source. SHA-256 842fd9e0698cc3afeda8657667cb901bc25cce070f391dc40a944f3593566dee. It rejects duplicate JSON keys, checks exact shapes, versions, types, ID and reference resolution, paths, page bounds, local links, UTF-8 and all printed odds cells. The 5 JSON files contain 1 source, 7 topics, 36 icons, 16 actions and 1 odds object. All 42 odds positions match p. 13, including 34 integers and 8 nulls. Three cards/two successes gives 75%, one card/four successes is null, and seven cards are outside the table. All 15 Markdown files and 150 local links passed, with no fragment links. Shared aliases are cost, explore and hidden number, disambiguated by record type and context. The quick reference is 1861 words.
+
+The supplemental /private/tmp/seventh-slice01-cc-BycWsp/regression.py has SHA-256 af8227703f57d01a9d7e493720f7934677f88dba3350f677347ef46312186d23. Comparing a read-only archive of the baseline against the candidate preserved all 7 topic, 36 icon and 10 original action IDs. Source and odds objects were identical. All eight limit rows across the two Markdown tables matched pp. 7/15. Cross-surface staircase, 100 and rest routing checks passed. Source and PDF SHA-256 agree. The script is temporary and has no product status.
+
+Commands, with S the source worktree and D the fresh report directory
+
+```bash
+python3 /private/tmp/seventh-slice01-cc-FslNtv/check.py "$S"
+python3 "$D/regression.py" "$D/baseline" "$S"
+git -C "$S" diff --check 2d13ee4fdc9ac76e05a08288a4a32610071a4b98 HEAD
+git -C "$S" diff --name-only 2d13ee4fdc9ac76e05a08288a4a32610071a4b98 HEAD
+git -C "$S" status --porcelain=v1
+git -C "$S" rev-parse HEAD
+git -C "$S" check-ignore -v -- .local/example.md private/example.md expedition/example.md example.pdf rules/example.pdf
+git -C "$S" ls-files
+wc -w "$S/rules/quick-reference.md"
+```
+
+All exited zero. The diff check and clean porcelain produced no output. Five hypothetical privacy paths matched ignore rules. The tracked list remains the original 21 deliverable paths and license. Inspected the full prose delta and compared every source reference against its page, including visual examples. Initial temporary edit script failed on an unmatched replacement, before writing source. Reset the temporary candidate from the clean baseline and corrected the script. The first checker run rejected empty aliases on new action records. Added descriptive aliases and reran successfully. A combined output and one tool dispatch were interrupted or truncated. Bounded reads recovered the necessary content, and source writes were dispatched again after checking the clean baseline. Earlier failed attempt and independent findings remain preserved in planning.
+
+Before commit, git diff --check and git diff --cached --check passed. Explicit git add and git commit --only used the ten paths listed below and the requested message. No identity changes or unrelated index entries. Source commit 81fefcd2aa86c9ed7041c425cb0ba34353787cef, parent 2d13ee4fdc9ac76e05a08288a4a32610071a4b98, branch project01/arc01-rules, clean. No planning edits, publishing, merge, network or later-slice work.
+
+```
+rules/README.md
+rules/data/actions.json
+rules/data/icons.json
+rules/data/topics.json
+rules/icons.md
+rules/quick-reference.md
+rules/topics/action-resolution.md
+rules/topics/consequences.md
+rules/topics/items-and-crafting.md
+rules/topics/saving-and-endings.md
+```
+
+## Proposed row dispositions
+
+All ten rows are proposed done with CC-attested evidence. CDC independently reproduces and accepts. Retained subchecks refer to attempt 1 and CDC's candidate-qualified verification.
+
+| Row | Fresh evidence | Retained evidence |
+|---|---|---|
+| S01 | Quick reference, 1861 words, 150 local links, F01/F02/F06 and walkthrough | Index, glossary and original routing review |
+| S02 | Full limits regression, action and setup route compared to pp. 7, 10–11, 15, 22–24 | Setup sequence and card types unchanged, prior independent review |
+| S03 | F02/F05 action sequence, final-use and no-panel counterexamples, pp. 11–12, 22 | Cost, half-star, Skill and mixed-origin checks retained |
+| S04 | F07 deck source, specified banish and replacement, pp. 14–17 | Number roles, State acquisition and destinations retained |
+| S05 | F06 quick-to-topic conditional placement and nonterrain oracle, p. 18 | Reachability, hidden link, table-space recovery retained |
+| S06 | F05 item payment versus direct loss, pp. 11–12, 17 | Craft, combine, transfer limits retained |
+| S07 | F01/F08 group loss and nested save, pp. 21–22, two-character paper oracle | Resume and joining checks retained |
+| S08 | F02/F03/F04 full legend, action pictures and per-record page audit below | Previously reproduced unaffected symbols retained |
+| S09 | All five JSON shapes, 143 refs, 42 odds cells, unchanged source/odds, IDs and links | Earlier printed odds comparison retained and checker rerun |
+| S10 | Exact ten-file diff, clean status, ignore checks and this report | Original 21-file delivery and prior report preserved |
+
+## Bubble-up
+
+The corrected plain offline reference remains the first usable increment. The review exposed how a plausible visual label or broad page locator can misdirect a player even when the data validates structurally. The correction preserves the seven topics, five JSON contracts, stable IDs and printed values, and adds six source-witnessed descriptive action IDs. No private edition, executable product, campaign state or later arc was delivered. The specified correction is accounted for, with no known silent drop. Independent slice acceptance and arc composition remain pending.
+
+Temporary artifacts include the private PDF renders, crops, text, isolated candidate, baseline archive, edit helpers and one-off checks. They remain outside Git and are not deliverables. The report is the only evidence returned for planning preservation. No unresolved implementation finding is known. The visual labels for unnamed pictures remain descriptive and should be independently checked against the owner’s edition.
+
+## Complete source-witness disposition
+
+Each row gives the final page and locator population. Unchanged entries are retained from the baseline. Removed entries include old locators replaced on the same page. Added entries are the final new or replacement witnesses. All refer to the pinned English edition.
+
+### topics
+
+- `rule.setup-and-limits` — p. 9 Setup · p. 10 Turn sequence. Retained 2. 
+- `rule.action-resolution` — p. 11 Action resolution · p. 12 Result. Retained 2. 
+- `rule.consequences` — p. 14 Consequences of actions and events — terrain and numbox · p. 15 A Permanent event · p. 16 Discard a card · p. 17 Banish a card. Retained 3. Removed/replaced p. 14 Consequences of actions and events. Added/replaced p. 14 Consequences of actions and events — terrain and numbox. 
+- `rule.states-and-life-force` — p. 16 A State · p. 17 Life force – Action Deck and Discard Pile · p. 18 Life force — deck exhaustion example. Retained 2. Removed/replaced p. 18 Life force – Action Deck and Discard Pile. Added/replaced p. 18 Life force — deck exhaustion example. 
+- `rule.exploration-and-movement` — p. 18 Exploring the continent · p. 19 Moving to another Terrain card. Retained 2. 
+- `rule.items-and-crafting` — p. 20 Combining an item · p. 21 Using an item. Retained 2. 
+- `rule.saving-and-endings` — p. 21 Saving the game · p. 22 Win or die!. Retained 2. 
+
+### icons
+
+- `icon.action-deck` — p. 6 Action cards · p. 24 Decks — Action cards. Retained 1. Removed/replaced p. 24 Decks. Added/replaced p. 24 Decks — Action cards. 
+- `icon.adventure-deck` — p. 4 Adventure cards · p. 14 Take a card summoned by a numbox · p. 24 Decks — Adventure cards. Retained 2. Removed/replaced p. 24 Decks. Added/replaced p. 24 Decks — Adventure cards. 
+- `icon.exploration-deck` — p. 6 Exploration cards — card back and area · p. 18 Opening the space occupied by an Exploration card · p. 24 Decks — Exploration cards. Retained 1. Removed/replaced p. 6 Action cards · p. 24 Decks. Added/replaced p. 6 Exploration cards — card back and area · p. 24 Decks — Exploration cards. 
+- `icon.curse` — p. 6 Curse · p. 17 Life force – Action Deck and Discard Pile, empty-deck Curse · p. 24 Card types — Curse. Retained 1. Removed/replaced p. 17 Card types · p. 24 Card types. Added/replaced p. 17 Life force – Action Deck and Discard Pile, empty-deck Curse · p. 24 Card types — Curse. 
+- `icon.skill` — p. 6 Skill · p. 12 Skill step · p. 24 Card types — Skill. Retained 1. Removed/replaced p. 12 Card types · p. 24 Card types. Added/replaced p. 12 Skill step · p. 24 Card types — Skill. 
+- `icon.state` — p. 5 State · p. 7 Character cards · p. 16 A State · p. 24 Card types — State or Character. Retained 3. Removed/replaced p. 24 Card types. Added/replaced p. 24 Card types — State or Character. 
+- `icon.bonus` — p. 5 Bonus · p. 15 Card types · p. 24 Card types — Bonus. Retained 2. Removed/replaced p. 24 Card types. Added/replaced p. 24 Card types — Bonus. 
+- `icon.item` — p. 5 Item · p. 15 An Item · p. 20 Combining an item — die on item · p. 24 Card types — Item. Retained 2. Removed/replaced p. 20 Card types · p. 24 Card types. Added/replaced p. 20 Combining an item — die on item · p. 24 Card types — Item. 
+- `icon.quest` — p. 5 Quest item · p. 7 Clue cards · p. 15 A Quest item · p. 24 Card types — Quest item. Retained 3. Removed/replaced p. 24 Card types. Added/replaced p. 24 Card types — Quest item. 
+- `icon.temporary` — p. 4 Temporary event · p. 15 A Temporary event · p. 24 Card types — Temporary event. Retained 1. Removed/replaced p. 5 Temporary event · p. 24 Card types. Added/replaced p. 4 Temporary event · p. 24 Card types — Temporary event. 
+- `icon.permanent` — p. 4 Permanent event · p. 15 A Permanent event · p. 24 Card types — Permanent event. Retained 1. Removed/replaced p. 15 Card types · p. 24 Card types. Added/replaced p. 15 A Permanent event · p. 24 Card types — Permanent event. 
+- `icon.purchase` — p. 6 Purchasing cost · p. 23 Purchasing cost · p. 24 Card types — Purchasing cost of an Advanced Skill. Retained 2. Removed/replaced p. 24 Purchasing cost. Added/replaced p. 24 Card types — Purchasing cost of an Advanced Skill. 
+- `icon.available` — p. 10 Take an action · p. 11 Action resolution · p. 24 Actions — white square. Retained 2. Removed/replaced p. 24 Actions. Added/replaced p. 24 Actions — white square. 
+- `icon.performed` — p. 10 Take an action — placement-arrow restriction · p. 15 A Permanent event, placement-arrow note · p. 24 Actions — white square in placement arrow. Retained 0. Removed/replaced p. 10 Take an action · p. 15 A Temporary event · p. 24 Actions. Added/replaced p. 10 Take an action — placement-arrow restriction · p. 15 A Permanent event, placement-arrow note · p. 24 Actions — white square in placement arrow. 
+- `icon.mandatory` — p. 10 Take an action — mandatory follow-up · p. 15 A Temporary event, mandatory follow-up · p. 19 Moving to another Terrain card, arrival · p. 24 Actions — red-framed white square. Retained 0. Removed/replaced p. 10 Take an action · p. 15 A Temporary event · p. 19 Moving to another Terrain card · p. 24 Actions. Added/replaced p. 10 Take an action — mandatory follow-up · p. 15 A Temporary event, mandatory follow-up · p. 19 Moving to another Terrain card, arrival · p. 24 Actions — red-framed white square. 
+- `icon.matching-effect` — p. 11 Item step — matching brown-square effects · p. 12 Result — applying effects · p. 21 Using an item · p. 24 Actions — brown square. Retained 1. Removed/replaced p. 11 Action resolution · p. 12 Result · p. 24 Actions. Added/replaced p. 11 Item step — matching brown-square effects · p. 12 Result — applying effects · p. 24 Actions — brown square. 
+- `icon.lock` — p. 11 Action resolution · p. 24 Actions — locked default cost. Retained 1. Removed/replaced p. 24 Actions. Added/replaced p. 24 Actions — locked default cost. 
+- `icon.all-character` — p. 10 Take an action — all-character restriction · p. 11 Action resolution — all-character warning · p. 24 Actions — all-character red staircase. Retained 0. Removed/replaced p. 10 Take an action · p. 11 Action resolution · p. 24 Actions. Added/replaced p. 10 Take an action — all-character restriction · p. 11 Action resolution — all-character warning · p. 24 Actions — all-character red staircase. 
+- `icon.terrain-prohibition` — p. 24 Actions — terrain restriction. Retained 0. Removed/replaced p. 20 Crafting an item · p. 24 Actions. Added/replaced p. 24 Actions — terrain restriction. 
+- `icon.cost` — p. 11 Action resolution · p. 24 Actions — default cost. Retained 1. Removed/replaced p. 24 Actions. Added/replaced p. 24 Actions — default cost. 
+- `icon.cost-reduction` — p. 11 Action resolution · p. 24 Actions — cost reduction. Retained 1. Removed/replaced p. 24 Actions. Added/replaced p. 24 Actions — cost reduction. 
+- `icon.difficulty` — p. 11 Action resolution · p. 24 Actions — difficulty. Retained 1. Removed/replaced p. 24 Actions. Added/replaced p. 24 Actions — difficulty. 
+- `icon.success` — p. 12 Result · p. 24 Actions — full gold star. Retained 1. Removed/replaced p. 24 Actions. Added/replaced p. 24 Actions — full gold star. 
+- `icon.half-star` — p. 12 Result · p. 13 Result. Retained 2. 
+- `icon.lucky-seven` — p. 12 Result · p. 13 Step 3 · p. 24 Actions — lucky 7. Retained 2. Removed/replaced p. 24 Actions. Added/replaced p. 24 Actions — lucky 7. 
+- `icon.success-per-seven` — p. 12 Result · p. 24 Actions — success per lucky 7. Retained 1. Removed/replaced p. 24 Actions. Added/replaced p. 24 Actions — success per lucky 7. 
+- `icon.success-panel` — p. 11 Action resolution · p. 12 Result · p. 24 Actions — success consequence. Retained 2. Removed/replaced p. 24 Actions. Added/replaced p. 24 Actions — success consequence. 
+- `icon.failure-panel` — p. 11 Action resolution · p. 12 Result · p. 24 Actions — failure consequence. Retained 2. Removed/replaced p. 24 Actions. Added/replaced p. 24 Actions — failure consequence. 
+- `icon.numbox` — p. 14 Take a card summoned by a numbox · p. 24 Action consequences and card effects — numbox. Retained 0. Removed/replaced p. 14 Action consequences and card effects · p. 24 Action consequences and card effects. Added/replaced p. 14 Take a card summoned by a numbox · p. 24 Action consequences and card effects — numbox. 
+- `icon.explore-replace` — p. 18 Opening the space occupied by an Exploration card · p. 24 Action consequences and card effects — Exploration replacement. Retained 0. Removed/replaced p. 18 Action consequences and card effects · p. 24 Action consequences and card effects. Added/replaced p. 18 Opening the space occupied by an Exploration card · p. 24 Action consequences and card effects — Exploration replacement. 
+- `icon.banish-replace` — p. 17 Banish and replace — green to gold · p. 24 Action consequences and card effects — green-to-gold replacement. Retained 0. Removed/replaced p. 17 Action consequences and card effects · p. 24 Action consequences and card effects. Added/replaced p. 17 Banish and replace — green to gold · p. 24 Action consequences and card effects — green-to-gold replacement. 
+- `icon.move-consequence` — p. 19 Moving to another Terrain card · p. 24 Action consequences and card effects — move to reachable terrain. Retained 1. Removed/replaced p. 24 Moving to another Terrain card. Added/replaced p. 24 Action consequences and card effects — move to reachable terrain. 
+- `icon.banner` — p. 14 If the numbox is associated with a banner · p. 24 Action consequences and card effects — number banner. Retained 0. Removed/replaced p. 14 Action consequences and card effects · p. 24 Action consequences and card effects. Added/replaced p. 14 If the numbox is associated with a banner · p. 24 Action consequences and card effects — number banner. 
+- `icon.durability-loss` — p. 17 Lower item durability · p. 24 Action consequences and card effects — lower durability. Retained 1. Removed/replaced p. 24 Lower item durability. Added/replaced p. 24 Action consequences and card effects — lower durability. 
+- `icon.state-loss` — p. 16 A State · p. 24 Action consequences and card effects — discard per Character or State. Retained 1. Removed/replaced p. 24 A State. Added/replaced p. 24 Action consequences and card effects — discard per Character or State. 
+- `icon.hidden-link` — p. 16 Spotting a hidden number · p. 19 Spotting a hidden number. Retained 2. 
+
+### actions
+
+- `action.fight` — p. 3 Action overview — fight picture · p. 4 Temporary event — fight picture · p. 10 Take an action — Temporary event. Retained 0. Removed/replaced p. 3 Fight action. Added/replaced p. 3 Action overview — fight picture · p. 4 Temporary event — fight picture · p. 10 Take an action — Temporary event. 
+- `action.dig` — p. 11 Action resolution — dig example · p. 13 Action example — dig · p. 21 Using an item — dig example. Retained 0. Removed/replaced p. 11 Dig action · p. 13 Dig action · p. 21 Dig action. Added/replaced p. 11 Action resolution — dig example · p. 13 Action example — dig · p. 21 Using an item — dig example. 
+- `action.pathfind` — p. 18 Opening the space occupied by an Exploration card. Retained 1. 
+- `action.move` — p. 19 Moving to another Terrain card — walking figure · p. 4 Terrain card example — walking action · p. 18 Opening the space occupied by an Exploration card — move example. Retained 0. Removed/replaced p. 19 Moving to another Terrain card. Added/replaced p. 19 Moving to another Terrain card — walking figure · p. 4 Terrain card example — walking action · p. 18 Opening the space occupied by an Exploration card — move example. 
+- `action.swim-sail` — p. 14 If the numbox is associated with a banner — swim/sail anchor · p. 19 Moving to another Terrain card — anchor. Retained 0. Removed/replaced p. 14 If the numbox is associated with a banner · p. 19 Moving to another Terrain card. Added/replaced p. 14 If the numbox is associated with a banner — swim/sail anchor · p. 19 Moving to another Terrain card — anchor. 
+- `action.snowshoes` — p. 19 Moving to another Terrain card. Retained 1. 
+- `action.craft` — p. 20 Crafting an item · p. 21 Using an item — crafting tool example. Retained 1. Removed/replaced p. 21 Crafting an item. Added/replaced p. 21 Using an item — crafting tool example. 
+- `action.make-fire` — p. 5 Item card example — fire matching-effect picture · p. 21 Using an item — make-fire example · p. 24 Actions — terrain restriction, make fire. Retained 0. Removed/replaced p. 20 Using an item · p. 21 Using an item · p. 24 Using an item. Added/replaced p. 5 Item card example — fire matching-effect picture · p. 21 Using an item — make-fire example · p. 24 Actions — terrain restriction, make fire. 
+- `action.rest` — p. 5 State card example — hammock action · p. 10 Take an action — hand-State example · p. 24 Actions — terrain restriction, rest. Retained 0. Removed/replaced p. 24 Icons. Added/replaced p. 5 State card example — hammock action · p. 10 Take an action — hand-State example · p. 24 Actions — terrain restriction, rest. 
+- `action.crossed-utensils` — p. 10 Take an action. Retained 1. 
+- `action.head-profile` — p. 10 Take an action — hand-Skill example. Retained 0. Added/replaced p. 10 Take an action — hand-Skill example. 
+- `action.magnifying-glass` — p. 5 Item card example — matching-effect pictures. Retained 0. Added/replaced p. 5 Item card example — matching-effect pictures. 
+- `action.letter-marks` — p. 5 Item card example — matching-effect pictures. Retained 0. Added/replaced p. 5 Item card example — matching-effect pictures. 
+- `action.open-hand` — p. 5 Quest item card example — open-hand action · p. 10 Take an action — shared Quest item example. Retained 0. Added/replaced p. 5 Quest item card example — open-hand action · p. 10 Take an action — shared Quest item example. 
+- `action.climbing-figure` — p. 4 Permanent event card example — climbing action · p. 10 Take an action — attached Permanent event example. Retained 0. Added/replaced p. 4 Permanent event card example — climbing action · p. 10 Take an action — attached Permanent event example. 
+- `action.folded-map` — p. 4 Terrain card example — upper-right action. Retained 0. Added/replaced p. 4 Terrain card example — upper-right action. 
+
+### odds
+
+- `odds.printed-initial-skills` — p. 13 Here are your chances of succeeding. Retained 1. 
+
+Totals old 130, final 143, retained 62, removed 68, added 81.
+
+## Visual inventory by record
+
+### icons
+
+- `icon.action-deck` · Blue diamond · pp. 6, 24
+- `icon.adventure-deck` · Green or gold diamond · pp. 4, 14, 24
+- `icon.exploration-deck` · Grey diamond · pp. 6, 18, 24
+- `icon.curse` · Skull · pp. 6, 17, 24
+- `icon.skill` · Blue hand · pp. 6, 12, 24
+- `icon.state` · Orange hand · pp. 5, 7, 16, 24
+- `icon.bonus` · Green hand · pp. 5, 15, 24
+- `icon.item` · Black die · pp. 5, 15, 20, 24
+- `icon.quest` · Brown book · pp. 5, 7, 15, 24
+- `icon.temporary` · Hourglass · pp. 4, 15, 24
+- `icon.permanent` · Curved placement arrow · pp. 4, 15, 24
+- `icon.purchase` · Grey ornate X · pp. 6, 23, 24
+- `icon.available` · White square · pp. 10, 11, 24
+- `icon.performed` · White square in a placement arrow · pp. 10, 15, 24
+- `icon.mandatory` · White square with red jagged frame · pp. 10, 15, 19, 24
+- `icon.matching-effect` · Brown square · pp. 11, 12, 21, 24
+- `icon.lock` · Red padlock · pp. 11, 24
+- `icon.all-character` · Red staircase · pp. 10, 11, 24
+- `icon.terrain-prohibition` · Red barred circle · pp. 24
+- `icon.cost` · Blue diamond X+ · pp. 11, 24
+- `icon.cost-reduction` · Blue diamond with minus X · pp. 11, 24
+- `icon.difficulty` · Gold star with X · pp. 11, 24
+- `icon.success` · Full gold star · pp. 12, 24
+- `icon.half-star` · Left or right half of a gold star · pp. 12, 13
+- `icon.lucky-seven` · Dark stylized 7 · pp. 12, 13, 24
+- `icon.success-per-seven` · Gold star over stylized 7 · pp. 12, 24
+- `icon.success-panel` · White panel · pp. 11, 12, 24
+- `icon.failure-panel` · Dark panel · pp. 11, 12, 24
+- `icon.numbox` · Dark-green numbered box · pp. 14, 24
+- `icon.explore-replace` · Grey diamond arrow to green · pp. 18, 24
+- `icon.banish-replace` · Green diamond arrow to gold · pp. 17, 24
+- `icon.move-consequence` · Black four-way arrow · pp. 19, 24
+- `icon.banner` · Blue or purple flag with pictograph and value · pp. 14, 24
+- `icon.durability-loss` · Minus and black X die · pp. 17, 24
+- `icon.state-loss` · Crossed cards beside orange hand · pp. 16, 24
+- `icon.hidden-link` · Number with question marks or back-link marker · pp. 16, 19
+
+### actions
+
+- `action.fight` · Sword in white square · pp. 3, 4, 10
+- `action.dig` · Shovel in white square · pp. 11, 13, 21
+- `action.pathfind` · Pathfinding sign in white square · pp. 18
+- `action.move` · Walking figure in white square · pp. 19, 4, 18
+- `action.swim-sail` · Anchor in white square · pp. 14, 19
+- `action.snowshoes` · Pair of snowshoes in white square · pp. 19
+- `action.craft` · Crafting tool in white square · pp. 20, 21
+- `action.make-fire` · Flame in white square · pp. 5, 21, 24
+- `action.rest` · Hammock between tree and post in white square · pp. 5, 10, 24
+- `action.crossed-utensils` · Crossed utensils in white square on the item example · pp. 10
+- `action.head-profile` · Black head profile in white square · pp. 10
+- `action.magnifying-glass` · Magnifying glass in brown matching-effect square · pp. 5
+- `action.letter-marks` · Letter-like marks in brown matching-effect square · pp. 5
+- `action.open-hand` · Black open hand in white square · pp. 5, 10
+- `action.climbing-figure` · Black climbing figure in white square · pp. 4, 10
+- `action.folded-map` · Folded sheet with arrow in white square · pp. 4
+
