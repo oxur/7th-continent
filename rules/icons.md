@@ -40,7 +40,7 @@ Read the frame and context as well as the picture. These descriptions identify s
 
 ## Temporary event
 
-**Hourglass.** Resolve immediately and discard unless instructed otherwise. A mandatory action waits for the current action to finish. A Permanent event stays attached. [Book pp. 5, 15, 24](topics/consequences.md) · `icon.temporary`
+**Hourglass.** Resolve immediately and discard unless instructed otherwise. A mandatory action waits for the current action to finish. A Permanent event stays attached. [Book pp. 4, 15, 24](topics/consequences.md) · `icon.temporary`
 
 ## Permanent event
 
@@ -72,12 +72,12 @@ Read the frame and context as well as the picture. These descriptions identify s
 
 ## All characters
 
-**Red stepped fist.** Every character must participate. All characters must join, including when the consequence can reset the board elsewhere. A red mandatory frame controls timing and restricts participation to the currently involved group. [Book pp. 10, 11, 24](topics/action-resolution.md) · `icon.all-character`
+**Red staircase.** Every character in the game must participate. A consequence may reset the board elsewhere. A red mandatory frame controls timing and restricts participation to the currently involved group. [Book pp. 10, 11, 24](topics/action-resolution.md) · `icon.all-character`
 
 
 ## Terrain restriction
 
-**Red barred circle.** On this terrain the indicated fire, craft and rest actions are forbidden. Applies while on the terrain. Missing resources alone do not prohibit crafting. [Book pp. 20, 24](topics/items-and-crafting.md) · `icon.terrain-prohibition`
+**Red barred circle.** On this terrain the indicated fire, craft and rest actions are forbidden. Applies while on the terrain. Missing resources alone do not prohibit crafting. [Book p. 24](topics/items-and-crafting.md) · `icon.terrain-prohibition`
 
 ## Default cost
 
@@ -113,7 +113,7 @@ Read the frame and context as well as the picture. These descriptions identify s
 
 ## Failure consequence
 
-**Dark panel.** Apply this consequence on failure. No failure panel means no failure consequence. A failed collective action also gives the active player paranoia. [Book pp. 11, 12, 24](topics/action-resolution.md) · `icon.failure-panel`
+**Dark panel.** Apply this consequence on failure. No failure panel means no panel consequence. When more than one character participated in a failed action, the active player must take card 100 after the consequence, even with no panel. This general penalty does not apply to solo actions. [Book pp. 11, 12, 24](topics/action-resolution.md) · `icon.failure-panel`
 
 ## Numbox
 
@@ -149,19 +149,25 @@ Read the frame and context as well as the picture. These descriptions identify s
 
 ## Action pictures
 
-These labels describe the pictures and the names used in the book’s examples. The white square offers the action. The same picture in a brown square identifies an effect that matches that action. The action’s actual card supplies its cost, difficulty and consequences. [Book pp. 3, 11, 18–21, 24](topics/action-resolution.md)
+These labels describe the pictures and, where given, the names used in the book’s examples. The white square offers the action. The same picture in a brown square identifies an effect that matches that action. The action’s actual card supplies its cost, difficulty and consequences. [Book pp. 3, 11, 18–21, 24](topics/action-resolution.md)
 
 | Picture | Name or context | Route |
 |---|---|---|
 | Sword | Fight, also combat | [Action resolution](topics/action-resolution.md) |
 | Shovel | Dig, also digging | [Action resolution](topics/action-resolution.md) |
 | Pathfinding sign | Pathfind, to open an Exploration space | [Exploration](topics/exploration-and-movement.md) |
+| Climbing figure | Action pictured on a Permanent event, pp. 4 and 10 | [Action resolution](topics/action-resolution.md) |
+| Open hand | Action pictured on a Quest item, pp. 5 and 10 | [Action resolution](topics/action-resolution.md) |
+| Folded map | Upper-right action on the terrain example, p. 4 | [Action resolution](topics/action-resolution.md) |
 | Walking figure | Move, on connected terrain | [Movement](topics/exploration-and-movement.md) |
 | Anchor | Swim or sail in the banner example | [Consequences](topics/consequences.md) |
 | Snowshoes | Movement picture shown alongside walking and the anchor | [Movement](topics/exploration-and-movement.md) |
+| Head profile | Action pictured on a Skill in hand, p. 10 | [Action resolution](topics/action-resolution.md) |
+| Magnifying glass | Brown matching effect pictured on the item, p. 5 | [Action resolution](topics/action-resolution.md) |
+| Letter-like marks | Brown matching effect pictured on the item, p. 5 | [Action resolution](topics/action-resolution.md) |
 | Crossed utensils | Action pictured on the item example, p. 10 | [Action resolution](topics/action-resolution.md) |
 | Crafting tool | Craft a Skill into an item | [Crafting](topics/items-and-crafting.md) |
 | Flame | Make fire | [Items](topics/items-and-crafting.md) |
-| Bed | Rest, restricted on marked terrain | [Terrain restrictions](topics/items-and-crafting.md) |
+| Hammock | Rest, restricted on marked terrain | [Terrain restrictions](topics/items-and-crafting.md) |
 
-The snowshoe description identifies the pictured symbol on p. 19. Consult the actual card for the action’s name and effects. The book’s illustrations do not establish the contents of unseen cards. See the [action IDs](data/actions.json).
+A brown-only picture identifies an effect match in the example. Look for its white action square on the actual card. The hammock appears on the State example as well as in the terrain restriction. The snowshoe description identifies the pictured symbol on p. 19. Consult the actual card for the action’s name and effects. The book’s illustrations do not establish the contents of unseen cards. See the [action IDs](data/actions.json).

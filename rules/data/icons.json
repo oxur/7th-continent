@@ -26,7 +26,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Decks"
+          "locator": "Decks — Action cards"
         }
       ],
       "related_ids": [
@@ -64,7 +64,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Decks"
+          "locator": "Decks — Adventure cards"
         }
       ],
       "related_ids": [
@@ -90,7 +90,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 6,
           "printed_page": 6,
-          "locator": "Action cards"
+          "locator": "Exploration cards — card back and area"
         },
         {
           "source_id": "rulebook-en-2017",
@@ -102,7 +102,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Decks"
+          "locator": "Decks — Exploration cards"
         }
       ],
       "related_ids": [
@@ -134,13 +134,13 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 17,
           "printed_page": 17,
-          "locator": "Card types"
+          "locator": "Life force – Action Deck and Discard Pile, empty-deck Curse"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Card types"
+          "locator": "Card types — Curse"
         }
       ],
       "related_ids": [
@@ -172,13 +172,13 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 12,
           "printed_page": 12,
-          "locator": "Card types"
+          "locator": "Skill step"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Card types"
+          "locator": "Card types — Skill"
         }
       ],
       "related_ids": [
@@ -223,7 +223,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Card types"
+          "locator": "Card types — State or Character"
         }
       ],
       "related_ids": [
@@ -261,7 +261,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Card types"
+          "locator": "Card types — Bonus"
         }
       ],
       "related_ids": [
@@ -299,13 +299,13 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 20,
           "printed_page": 20,
-          "locator": "Card types"
+          "locator": "Combining an item — die on item"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Card types"
+          "locator": "Card types — Item"
         }
       ],
       "related_ids": [
@@ -350,7 +350,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Card types"
+          "locator": "Card types — Quest item"
         }
       ],
       "related_ids": [
@@ -374,8 +374,8 @@
       "source_refs": [
         {
           "source_id": "rulebook-en-2017",
-          "pdf_page": 5,
-          "printed_page": 5,
+          "pdf_page": 4,
+          "printed_page": 4,
           "locator": "Temporary event"
         },
         {
@@ -388,7 +388,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Card types"
+          "locator": "Card types — Temporary event"
         }
       ],
       "related_ids": [
@@ -420,13 +420,13 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 15,
           "printed_page": 15,
-          "locator": "Card types"
+          "locator": "A Permanent event"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Card types"
+          "locator": "Card types — Permanent event"
         }
       ],
       "related_ids": [
@@ -464,7 +464,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Purchasing cost"
+          "locator": "Card types — Purchasing cost of an Advanced Skill"
         }
       ],
       "related_ids": [
@@ -502,7 +502,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Actions"
+          "locator": "Actions — white square"
         }
       ],
       "related_ids": [
@@ -528,19 +528,19 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 10,
           "printed_page": 10,
-          "locator": "Take an action"
+          "locator": "Take an action — placement-arrow restriction"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 15,
           "printed_page": 15,
-          "locator": "A Temporary event"
+          "locator": "A Permanent event, placement-arrow note"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Actions"
+          "locator": "Actions — white square in placement arrow"
         }
       ],
       "related_ids": [
@@ -566,25 +566,25 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 10,
           "printed_page": 10,
-          "locator": "Take an action"
+          "locator": "Take an action — mandatory follow-up"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 15,
           "printed_page": 15,
-          "locator": "A Temporary event"
+          "locator": "A Temporary event, mandatory follow-up"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 19,
           "printed_page": 19,
-          "locator": "Moving to another Terrain card"
+          "locator": "Moving to another Terrain card, arrival"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Actions"
+          "locator": "Actions — red-framed white square"
         }
       ],
       "related_ids": [
@@ -610,13 +610,13 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 11,
           "printed_page": 11,
-          "locator": "Action resolution"
+          "locator": "Item step — matching brown-square effects"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 12,
           "printed_page": 12,
-          "locator": "Result"
+          "locator": "Result — applying effects"
         },
         {
           "source_id": "rulebook-en-2017",
@@ -628,7 +628,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Actions"
+          "locator": "Actions — brown square"
         }
       ],
       "related_ids": [
@@ -660,7 +660,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Actions"
+          "locator": "Actions — locked default cost"
         }
       ],
       "related_ids": [
@@ -673,32 +673,32 @@
       "aliases": [
         "group required"
       ],
-      "appearance": "Red stepped fist",
+      "appearance": "Red staircase",
       "meaning": "Every character must participate.",
       "conditions": [
-        "All characters must join, including when the consequence can reset the board elsewhere."
+        "Every character in the game must participate."
       ],
       "confusions": [
-        "A red mandatory frame controls timing and restricts participation to the currently involved group."
+        "A consequence may reset the board elsewhere. The red mandatory frame controls follow-up timing."
       ],
       "source_refs": [
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 10,
           "printed_page": 10,
-          "locator": "Take an action"
+          "locator": "Take an action — all-character restriction"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 11,
           "printed_page": 11,
-          "locator": "Action resolution"
+          "locator": "Action resolution — all-character warning"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Actions"
+          "locator": "Actions — all-character red staircase"
         }
       ],
       "related_ids": [
@@ -724,15 +724,9 @@
       "source_refs": [
         {
           "source_id": "rulebook-en-2017",
-          "pdf_page": 20,
-          "printed_page": 20,
-          "locator": "Crafting an item"
-        },
-        {
-          "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Actions"
+          "locator": "Actions — terrain restriction"
         }
       ],
       "related_ids": [
@@ -764,7 +758,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Actions"
+          "locator": "Actions — default cost"
         }
       ],
       "related_ids": [
@@ -796,7 +790,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Actions"
+          "locator": "Actions — cost reduction"
         }
       ],
       "related_ids": [
@@ -828,7 +822,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Actions"
+          "locator": "Actions — difficulty"
         }
       ],
       "related_ids": [
@@ -860,7 +854,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Actions"
+          "locator": "Actions — full gold star"
         }
       ],
       "related_ids": [
@@ -930,7 +924,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Actions"
+          "locator": "Actions — lucky 7"
         }
       ],
       "related_ids": [
@@ -962,7 +956,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Actions"
+          "locator": "Actions — success per lucky 7"
         }
       ],
       "related_ids": [
@@ -1000,7 +994,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Actions"
+          "locator": "Actions — success consequence"
         }
       ],
       "related_ids": [
@@ -1016,10 +1010,10 @@
       "appearance": "Dark panel",
       "meaning": "Apply this consequence on failure.",
       "conditions": [
-        "No failure panel means no failure consequence."
+        "No dark panel means no panel consequence. A failed action with more than one participant still requires the active player to take card 100 after the consequence."
       ],
       "confusions": [
-        "A failed collective action also gives the active player paranoia."
+        "The general collective-failure rule also applies without a panel. It does not apply to solo actions."
       ],
       "source_refs": [
         {
@@ -1038,7 +1032,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Actions"
+          "locator": "Actions — failure consequence"
         }
       ],
       "related_ids": [
@@ -1064,13 +1058,13 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 14,
           "printed_page": 14,
-          "locator": "Action consequences and card effects"
+          "locator": "Take a card summoned by a numbox"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Action consequences and card effects"
+          "locator": "Action consequences and card effects — numbox"
         }
       ],
       "related_ids": [
@@ -1096,13 +1090,13 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 18,
           "printed_page": 18,
-          "locator": "Action consequences and card effects"
+          "locator": "Opening the space occupied by an Exploration card"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Action consequences and card effects"
+          "locator": "Action consequences and card effects — Exploration replacement"
         }
       ],
       "related_ids": [
@@ -1128,13 +1122,13 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 17,
           "printed_page": 17,
-          "locator": "Action consequences and card effects"
+          "locator": "Banish and replace — green to gold"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Action consequences and card effects"
+          "locator": "Action consequences and card effects — green-to-gold replacement"
         }
       ],
       "related_ids": [
@@ -1166,7 +1160,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Moving to another Terrain card"
+          "locator": "Action consequences and card effects — move to reachable terrain"
         }
       ],
       "related_ids": [
@@ -1193,13 +1187,13 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 14,
           "printed_page": 14,
-          "locator": "Action consequences and card effects"
+          "locator": "If the numbox is associated with a banner"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Action consequences and card effects"
+          "locator": "Action consequences and card effects — number banner"
         }
       ],
       "related_ids": [
@@ -1215,10 +1209,10 @@
       "appearance": "Minus and black X die",
       "meaning": "Affected players distribute the indicated pip loss across items unless told otherwise.",
       "conditions": [
-        "Discard an item when its die reaches zero."
+        "Affected players distribute the indicated pip loss across items unless told otherwise. At zero, destroy the item and discard all its cards."
       ],
       "confusions": [
-        "Using an item normally costs one pip."
+        "Item-step payment is separate. Its selected effects still apply before the item cards are discarded at Discard."
       ],
       "source_refs": [
         {
@@ -1231,7 +1225,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Lower item durability"
+          "locator": "Action consequences and card effects — lower durability"
         }
       ],
       "related_ids": [
@@ -1263,7 +1257,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "A State"
+          "locator": "Action consequences and card effects — discard per Character or State"
         }
       ],
       "related_ids": [

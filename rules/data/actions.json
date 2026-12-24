@@ -16,7 +16,19 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 3,
           "printed_page": 3,
-          "locator": "Fight action"
+          "locator": "Action overview — fight picture"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 4,
+          "printed_page": 4,
+          "locator": "Temporary event — fight picture"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 10,
+          "printed_page": 10,
+          "locator": "Take an action — Temporary event"
         }
       ]
     },
@@ -35,19 +47,19 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 11,
           "printed_page": 11,
-          "locator": "Dig action"
+          "locator": "Action resolution — dig example"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 13,
           "printed_page": 13,
-          "locator": "Dig action"
+          "locator": "Action example — dig"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 21,
           "printed_page": 21,
-          "locator": "Dig action"
+          "locator": "Using an item — dig example"
         }
       ]
     },
@@ -85,7 +97,19 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 19,
           "printed_page": 19,
-          "locator": "Moving to another Terrain card"
+          "locator": "Moving to another Terrain card — walking figure"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 4,
+          "printed_page": 4,
+          "locator": "Terrain card example — walking action"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 18,
+          "printed_page": 18,
+          "locator": "Opening the space occupied by an Exploration card — move example"
         }
       ]
     },
@@ -105,13 +129,13 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 14,
           "printed_page": 14,
-          "locator": "If the numbox is associated with a banner"
+          "locator": "If the numbox is associated with a banner — swim/sail anchor"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 19,
           "printed_page": 19,
-          "locator": "Moving to another Terrain card"
+          "locator": "Moving to another Terrain card — anchor"
         }
       ]
     },
@@ -155,7 +179,7 @@
           "source_id": "rulebook-en-2017",
           "pdf_page": 21,
           "printed_page": 21,
-          "locator": "Crafting an item"
+          "locator": "Using an item — crafting tool example"
         }
       ]
     },
@@ -172,21 +196,21 @@
       "source_refs": [
         {
           "source_id": "rulebook-en-2017",
-          "pdf_page": 20,
-          "printed_page": 20,
-          "locator": "Using an item"
+          "pdf_page": 5,
+          "printed_page": 5,
+          "locator": "Item card example — fire matching-effect picture"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 21,
           "printed_page": 21,
-          "locator": "Using an item"
+          "locator": "Using an item — make-fire example"
         },
         {
           "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Using an item"
+          "locator": "Actions — terrain restriction, make fire"
         }
       ]
     },
@@ -196,16 +220,28 @@
       "aliases": [
         "resting"
       ],
-      "appearance": "Bed in white square",
+      "appearance": "Hammock between tree and post in white square",
       "rule_ids": [
-        "rule.states-and-life-force"
+        "rule.items-and-crafting"
       ],
       "source_refs": [
         {
           "source_id": "rulebook-en-2017",
+          "pdf_page": 5,
+          "printed_page": 5,
+          "locator": "State card example — hammock action"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 10,
+          "printed_page": 10,
+          "locator": "Take an action — hand-State example"
+        },
+        {
+          "source_id": "rulebook-en-2017",
           "pdf_page": 24,
           "printed_page": 24,
-          "locator": "Icons"
+          "locator": "Actions — terrain restriction, rest"
         }
       ]
     },
@@ -225,6 +261,132 @@
           "pdf_page": 10,
           "printed_page": 10,
           "locator": "Take an action"
+        }
+      ]
+    },
+    {
+      "id": "action.head-profile",
+      "name": "Head profile",
+      "aliases": [
+        "head symbol"
+      ],
+      "appearance": "Black head profile in white square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 10,
+          "printed_page": 10,
+          "locator": "Take an action — hand-Skill example"
+        }
+      ]
+    },
+    {
+      "id": "action.magnifying-glass",
+      "name": "Magnifying glass",
+      "aliases": [
+        "magnifier"
+      ],
+      "appearance": "Magnifying glass in brown matching-effect square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 5,
+          "printed_page": 5,
+          "locator": "Item card example — matching-effect pictures"
+        }
+      ]
+    },
+    {
+      "id": "action.letter-marks",
+      "name": "Letter-like marks",
+      "aliases": [
+        "letter symbols"
+      ],
+      "appearance": "Letter-like marks in brown matching-effect square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 5,
+          "printed_page": 5,
+          "locator": "Item card example — matching-effect pictures"
+        }
+      ]
+    },
+    {
+      "id": "action.open-hand",
+      "name": "Open hand",
+      "aliases": [
+        "open hand symbol"
+      ],
+      "appearance": "Black open hand in white square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 5,
+          "printed_page": 5,
+          "locator": "Quest item card example — open-hand action"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 10,
+          "printed_page": 10,
+          "locator": "Take an action — shared Quest item example"
+        }
+      ]
+    },
+    {
+      "id": "action.climbing-figure",
+      "name": "Climbing figure",
+      "aliases": [
+        "climbing figure symbol"
+      ],
+      "appearance": "Black climbing figure in white square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 4,
+          "printed_page": 4,
+          "locator": "Permanent event card example — climbing action"
+        },
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 10,
+          "printed_page": 10,
+          "locator": "Take an action — attached Permanent event example"
+        }
+      ]
+    },
+    {
+      "id": "action.folded-map",
+      "name": "Folded map",
+      "aliases": [
+        "map symbol"
+      ],
+      "appearance": "Folded sheet with arrow in white square",
+      "rule_ids": [
+        "rule.action-resolution"
+      ],
+      "source_refs": [
+        {
+          "source_id": "rulebook-en-2017",
+          "pdf_page": 4,
+          "printed_page": 4,
+          "locator": "Terrain card example — upper-right action"
         }
       ]
     }

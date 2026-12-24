@@ -14,6 +14,6 @@ Resolve a Temporary event, then discard it to the Past unless it says to banish.
 
 ## Where cards go
 
-Discard an Action card to the Discard Pile. Discard an Adventure or Exploration card to the Past. Return a card to its original deck and position. Banish a card behind the Banished cards divider until the game ends. When instructed to banish a numbered card, take green if possible without looking. A green-to-gold replacement removes the green card bearing the symbol and immediately puts the matching gold card in its place. [Book pp. 16–17, 23–24]
+Discard an Action card to the Discard Pile. Discard an Adventure or Exploration card to the Past. Return a card to its original deck and position. Banish a card behind the Banished cards divider until the game ends. When instructed to banish a numbered card, take it from the Adventure Deck, green if possible, without looking. A specified card already identified by an effect is banished as instructed. A green-to-gold replacement removes the green card bearing the symbol and immediately puts the matching gold card in its place. [Book pp. 16–17, 23–24]
 
 For a durability loss, affected players distribute the required pips across their items as allowed by the instruction. At zero, remove the die and discard every card forming that item. A movement consequence sends all involved figures to the same reachable terrain. See [movement](exploration-and-movement.md). [Book p. 17]

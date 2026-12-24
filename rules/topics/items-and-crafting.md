@@ -10,7 +10,7 @@ A craft action on a Skill in hand turns that Skill into an item after success. T
 
 When an item is found or crafted, slide the new card beneath the existing item so its effects and keywords remain visible. Respect the card-per-item limit. If it shares a keyword with the top card under the die, add the new card’s initial durability to the die, up to six. Compare with the top card, not any card in the stack. A mismatch can still be combined within the limit without increasing durability. [Book p. 20]
 
-Lower durability by one to use an item for a matching effect or to take an action it offers. Choose some or all relevant effects across its cards, at most once per item during an action. At zero, discard all cards forming the item to their appropriate destinations. A player may relinquish a whole item at any time. Remove its die and discard all its cards. Do not voluntarily dismantle a stack one card at a time unless a card’s effect directs it. [Book pp. 11–12, 20–21]
+Lower durability by one to use an item for a matching effect or to take an action it offers. Choose some or all relevant effects across its cards, at most once per item during an action. If this Item-step payment takes the die from one to zero, remove the die. The selected matching effects still apply during that action’s Cost or Result. At Discard, send all cards forming the item to their appropriate destinations. A direct durability-loss consequence instead destroys the item immediately at zero. It cannot absorb further loss below zero. A player may relinquish a whole item at any time. Remove its die and discard all its cards. Do not voluntarily dismantle a stack one card at a time unless a card’s effect directs it. [Book pp. 11–12, 20–21]
 
 ## Give or swap
 
