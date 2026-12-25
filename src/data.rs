@@ -61,56 +61,56 @@ fn required_nullable<'de, D: Deserializer<'de>>(d: D) -> Result<Option<u32>, D::
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Reference {
-    source_id: String,
+    pub(crate) source_id: String,
     pub(crate) pdf_page: u32,
     #[serde(deserialize_with = "required_nullable")]
-    printed_page: Option<u32>,
-    locator: String,
+    pub(crate) printed_page: Option<u32>,
+    pub(crate) locator: String,
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Topic {
     pub(crate) id: String,
     pub(crate) title: String,
-    aliases: Vec<String>,
+    pub(crate) aliases: Vec<String>,
     pub(crate) path: String,
     pub(crate) source_refs: Vec<Reference>,
-    related_ids: Vec<String>,
+    pub(crate) related_ids: Vec<String>,
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Icon {
-    id: String,
-    name: String,
-    aliases: Vec<String>,
-    appearance: String,
-    meaning: String,
-    conditions: Vec<String>,
-    confusions: Vec<String>,
-    source_refs: Vec<Reference>,
-    related_ids: Vec<String>,
+    pub(crate) id: String,
+    pub(crate) name: String,
+    pub(crate) aliases: Vec<String>,
+    pub(crate) appearance: String,
+    pub(crate) meaning: String,
+    pub(crate) conditions: Vec<String>,
+    pub(crate) confusions: Vec<String>,
+    pub(crate) source_refs: Vec<Reference>,
+    pub(crate) related_ids: Vec<String>,
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Action {
-    id: String,
-    name: String,
-    aliases: Vec<String>,
-    appearance: String,
-    rule_ids: Vec<String>,
-    source_refs: Vec<Reference>,
+    pub(crate) id: String,
+    pub(crate) name: String,
+    pub(crate) aliases: Vec<String>,
+    pub(crate) appearance: String,
+    pub(crate) rule_ids: Vec<String>,
+    pub(crate) source_refs: Vec<Reference>,
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Odds {
+pub(crate) struct Odds {
     schema_version: u32,
-    id: String,
-    source_refs: Vec<Reference>,
-    drawn_cards: [u32; 6],
-    required_successes: [u32; 7],
-    percentages: [[Option<u8>; 6]; 7],
-    assumptions: Vec<String>,
-    limitations: Vec<String>,
+    pub(crate) id: String,
+    pub(crate) source_refs: Vec<Reference>,
+    pub(crate) drawn_cards: [u32; 6],
+    pub(crate) required_successes: [u32; 7],
+    pub(crate) percentages: [[Option<u8>; 6]; 7],
+    pub(crate) assumptions: Vec<String>,
+    pub(crate) limitations: Vec<String>,
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -134,12 +134,13 @@ pub(crate) struct Data {
     pub(crate) icons: Vec<Icon>,
     pub(crate) actions: Vec<Action>,
     pub(crate) crops: Vec<Crop>,
+    pub(crate) odds: Odds,
 }
 
-fn text(s: &str) -> bool {
+pub(crate) fn text(s: &str) -> bool {
     !s.trim().is_empty()
 }
-fn texts(v: &[String]) -> bool {
+pub(crate) fn texts(v: &[String]) -> bool {
     !v.is_empty() && v.iter().all(|s| text(s))
 }
 fn identifier(s: &str) -> bool {
@@ -154,7 +155,7 @@ fn identifier(s: &str) -> bool {
                 })
         })
 }
-fn references(refs: &[Reference]) -> bool {
+pub(crate) fn references(refs: &[Reference]) -> bool {
     !refs.is_empty()
         && refs.iter().all(|r| {
             r.source_id == SOURCE_ID
@@ -359,5 +360,6 @@ pub(crate) fn load(root: &Path) -> Result<Data, ValidationError> {
         icons: icons.records,
         actions: actions.records,
         crops: crops.crops,
+        odds,
     })
 }

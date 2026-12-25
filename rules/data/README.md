@@ -21,3 +21,15 @@ Text fields are nonempty strings. Plural alias, condition, confusion, reference 
 ## Crop locations
 
 `crops.json` has `schema_version`, `source_id` and `crops`. Each crop has `id`, `kind`, `page`, `bounds`, `label` and `rule_ids`. Kinds are icon, action and example. Every icon and action has one crop, alongside six named examples. Bounds are normalized `[x0,y0,x1,y1]` on the displayed page from the top left, with positive area within the unit square. Pages are one-based. Labels describe the pictured context and rule IDs resolve to topics. Images are generated privately by the [visual guide](../visual-guide.md).
+
+## Query presentation
+
+`query-answers.json` has schema_version 1 and seven records with exactly
+`id`, `summary`, `conditions` and `source_refs`. IDs cover the topic
+records exactly once. Text and conditions must be nonblank and references
+follow the same source/page rules as the other records. The query library
+validates these concise briefs when loading a reference. The topic Markdown
+remains the underlying reference.
+
+These presentation records are not among the six rendering inputs. Existing
+private editions remain usable without rebuilding. See [table queries](../../docs/seventh.md).

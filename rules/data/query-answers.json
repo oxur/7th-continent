@@ -1,0 +1,234 @@
+{
+  "records": [
+    {
+      "conditions": [
+        "Agree on the active player, who may repeat. If agreement fails, choose the player left of the previous active player. Joining from the same terrain needs the active player's permission.",
+        "Items per player are 4/3/2/2 and cards per item 4/3/3/2. An action cannot start with unmet prerequisites, during another action, without all required characters, or when its icon is already in an attached Permanent event's placement arrow."
+      ],
+      "id": "rule.setup-and-limits",
+      "source_refs": [
+        {
+          "locator": "Hand and inventory limits",
+          "pdf_page": 7,
+          "printed_page": 7,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Prepare the expedition",
+          "pdf_page": 9,
+          "printed_page": 9,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Choose a turn",
+          "pdf_page": 10,
+          "printed_page": 10,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Action prerequisites",
+          "pdf_page": 11,
+          "printed_page": 11,
+          "source_id": "rulebook-en-2017"
+        }
+      ],
+      "summary": "Skill and Bonus hand limits are 5/3/3/2 for 1/2/3/4 players. States and Characters do not count."
+    },
+    {
+      "conditions": [
+        "Keep at most one eligible revealed Skill. Pair complementary half-stars on cards facing the same way.",
+        "A locked action forbids group trade and extra draws. Eligible hand and used-item effects may still reduce cost.",
+        "After a failed action involving multiple characters, the active player takes card 100 after the consequence, even without a failure panel. Solo actions do not incur this penalty."
+      ],
+      "id": "rule.action-resolution",
+      "source_refs": [
+        {
+          "locator": "Action resolution and cost",
+          "pdf_page": 11,
+          "printed_page": 11,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Result, Skill and consequence",
+          "pdf_page": 12,
+          "printed_page": 12,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Printed chances",
+          "pdf_page": 13,
+          "printed_page": 13,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "State acquisition and endings",
+          "pdf_page": 22,
+          "printed_page": 22,
+          "source_id": "rulebook-en-2017"
+        }
+      ],
+      "summary": "Blue X+ gives the minimum default card cost and gold stars give the required successes. Resolve Item, Cost, Result, Skill, Discard, Consequence, then Hand limit."
+    },
+    {
+      "conditions": [
+        "For a numbox take green before gold. If unavailable, restore the Past before taking the card.",
+        "A terrain identifier or hidden reference is not an instruction or known card content. Check the reverse link for an indirectly found number.",
+        "Attaching a Permanent event does not move figures. Finish the current action before a mandatory Temporary follow-up, keeping the same involved group."
+      ],
+      "id": "rule.consequences",
+      "source_refs": [
+        {
+          "locator": "Take a numbered card",
+          "pdf_page": 14,
+          "printed_page": 14,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Resolve what appears",
+          "pdf_page": 15,
+          "printed_page": 15,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Where cards go",
+          "pdf_page": 16,
+          "printed_page": 16,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Where cards go",
+          "pdf_page": 17,
+          "printed_page": 17,
+          "source_id": "rulebook-en-2017"
+        }
+      ],
+      "summary": "Discard Action cards to the Discard Pile and Adventure or Exploration cards to the Past. Returning and banishing have different destinations."
+    },
+    {
+      "conditions": [
+        "Track each card's origin across exhaustion. When the deck empties, shuffle the discard face down and draw the remainder from it.",
+        "State life-force loss occurs before acquisition or replacement. Preventing acquisition also prevents that loss."
+      ],
+      "id": "rule.states-and-life-force",
+      "source_refs": [
+        {
+          "locator": "Action cards",
+          "pdf_page": 6,
+          "printed_page": 6,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Result and Skill",
+          "pdf_page": 12,
+          "printed_page": 12,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Taking a State",
+          "pdf_page": 16,
+          "printed_page": 16,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Drawing and discarding",
+          "pdf_page": 17,
+          "printed_page": 17,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Deck exhaustion",
+          "pdf_page": 18,
+          "printed_page": 18,
+          "source_id": "rulebook-en-2017"
+        }
+      ],
+      "summary": "An ordinary deck-origin Curse has zero successes, cannot be kept and has no extra penalty. A discard-origin Curse with an empty deck ends play."
+    },
+    {
+      "conditions": [
+        "Reachable means an uninterrupted chain of terrain cards of any length. An intervening event can block it, and an obstacle's movement action may provide a way across.",
+        "Revealing terrain does not move figures. On arrival, take any still-available mandatory action immediately, collectively if required."
+      ],
+      "id": "rule.exploration-and-movement",
+      "source_refs": [
+        {
+          "locator": "Open a space",
+          "pdf_page": 18,
+          "printed_page": 18,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Move to reachable terrain",
+          "pdf_page": 19,
+          "printed_page": 19,
+          "source_id": "rulebook-en-2017"
+        }
+      ],
+      "summary": "Move all involved figures to one reachable Terrain by taking the available movement action and paying its printed cost once."
+    },
+    {
+      "conditions": [
+        "Compare the new card's keyword with the top card and add initial durability up to six. A mismatch can combine within limits without a gain.",
+        "Crafting requires success. Missing resources alone do not prevent it. Give or swap whole items for two Action cards; received items cannot combine."
+      ],
+      "id": "rule.items-and-crafting",
+      "source_refs": [
+        {
+          "locator": "Item step",
+          "pdf_page": 11,
+          "printed_page": 11,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Discard",
+          "pdf_page": 12,
+          "printed_page": 12,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Combine and use",
+          "pdf_page": 20,
+          "printed_page": 20,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Give or swap",
+          "pdf_page": 21,
+          "printed_page": 21,
+          "source_id": "rulebook-en-2017"
+        }
+      ],
+      "summary": "Pay one durability per used item. Its chosen matching effects still apply at zero, with cards discarded at Discard. Direct durability loss destroys the item at zero immediately."
+    },
+    {
+      "conditions": [
+        "Preserve the saved ordering and restore the Past on resume.",
+        "A collective ending requires all characters to be involved; eliminate only the involved subset otherwise. Joining immediately changes everyone's limits.",
+        "Consult the physical setup card for an optional mode. Unseen effects remain unknown."
+      ],
+      "id": "rule.saving-and-endings",
+      "source_refs": [
+        {
+          "locator": "Optional modes",
+          "pdf_page": 9,
+          "printed_page": 9,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Suspend and Resume",
+          "pdf_page": 21,
+          "printed_page": 21,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Win, lose or leave",
+          "pdf_page": 22,
+          "printed_page": 22,
+          "source_id": "rulebook-en-2017"
+        }
+      ],
+      "summary": "Suspend formally only when all figures share terrain and no action or mandatory action is pending. A photo records observations and does not perform the save procedure."
+    }
+  ],
+  "schema_version": 1
+}

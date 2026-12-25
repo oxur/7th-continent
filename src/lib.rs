@@ -14,6 +14,7 @@ pub mod expedition;
 pub mod history;
 mod links;
 mod pdf;
+pub mod query;
 
 pub use build::{build_edition, compare_editions};
 
