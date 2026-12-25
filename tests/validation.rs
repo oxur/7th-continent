@@ -27,6 +27,8 @@ fn public() -> TempDir {
         fs::copy(source().join(name), temp.path().join(name)).unwrap();
     }
     copy_tree(&source().join("rules"), &temp.path().join("rules"));
+    copy_tree(&source().join("docs"), &temp.path().join("docs"));
+    copy_tree(&source().join("examples"), &temp.path().join("examples"));
     fs::write(temp.path().join("sentinel"), b"preserve").unwrap();
     validate_checkout(temp.path()).unwrap();
     temp

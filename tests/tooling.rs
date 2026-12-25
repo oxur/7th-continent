@@ -26,6 +26,8 @@ fn fixture() -> tempfile::TempDir {
         fs::copy(source().join(name), t.path().join(name)).unwrap();
     }
     copy_tree(&source().join("rules"), &t.path().join("rules"));
+    copy_tree(&source().join("docs"), &t.path().join("docs"));
+    copy_tree(&source().join("examples"), &t.path().join("examples"));
     fs::create_dir(t.path().join(".local")).unwrap();
     fs::write(t.path().join(".local/sentinel"), b"preserve").unwrap();
     t

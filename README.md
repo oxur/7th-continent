@@ -3,3 +3,5 @@
 A helper for playing The 7th Continent board game. Start with the [table reference](rules/quick-reference.md) for a quick ruling, or use the [index](rules/index.md) to find a topic. [AGENTS](AGENTS.md) describes the route and privacy boundaries for a fresh session.
 
 The reference works offline in a plain checkout. The players decide what happens. Consult the physical card when its text differs from the rulebook. The owner can consult their English Rulebook PDF by printed page when a symbol needs visual confirmation. The optional Rust [visual guide](rules/visual-guide.md) explains how to build a private illustrated edition.
+
+For a read-only record of a checkpoint, see the [expedition format](docs/expedition-format.md) and its fictional examples. Keep real snapshots in the ignored `expedition/` directory. The maintenance tool validates explicit snapshots and prints counts only.

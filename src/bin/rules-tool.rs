@@ -1,6 +1,11 @@
-//! Build, validate, and compare the private illustrated rulebook.
+//! Maintain the offline reference and validate explicit expedition snapshots.
 use clap::{Parser, Subcommand};
-use std::{path::PathBuf, process::ExitCode};
+use seventh_rules::{ValidationError, expedition::ExpeditionError};
+use std::{
+    io::{self, Write},
+    path::PathBuf,
+    process::ExitCode,
+};
 
 #[derive(Parser)]
 #[command(version, about)]
@@ -33,29 +38,51 @@ enum Command {
         #[arg(long)]
         right: PathBuf,
     },
+    /// Validate an explicit snapshot and print counts only.
+    ValidateSnapshot {
+        /// Path to the snapshot JSON file.
+        #[arg(long)]
+        snapshot: PathBuf,
+    },
 }
-fn run(cli: Cli) -> Result<(), seventh_rules::ValidationError> {
+
+#[derive(Debug, thiserror::Error)]
+enum ToolError {
+    #[error(transparent)]
+    Rules(#[from] ValidationError),
+    #[error(transparent)]
+    Expedition(#[from] ExpeditionError),
+    #[error("output: {0}")]
+    Output(#[from] io::Error),
+}
+
+fn run(cli: Cli, out: &mut impl Write) -> Result<(), ToolError> {
     match cli.command {
         Command::Build { pdf, output } => {
             let path = seventh_rules::build_edition(&cli.root, &pdf, &output)?;
-            println!("Built {}", path.display());
+            writeln!(out, "Built {}", path.display())?;
         }
         Command::Validate => {
             let summary = seventh_rules::validate_checkout(&cli.root)?;
-            println!("{summary:?}");
+            writeln!(out, "{summary:?}")?;
         }
         Command::Compare { left, right } => {
             let count = seventh_rules::compare_editions(&cli.root, &left, &right)?;
-            println!("Identical: {count}/{count} files");
+            writeln!(out, "Identical: {count}/{count} files")?;
+        }
+        Command::ValidateSnapshot { snapshot } => {
+            let snapshot = seventh_rules::expedition::load_snapshot(&snapshot, &cli.root)?;
+            writeln!(out, "{:?}", snapshot.summary())?;
         }
     }
     Ok(())
 }
 fn main() -> ExitCode {
-    match run(Cli::parse()) {
+    match run(Cli::parse(), &mut io::stdout().lock()) {
         Ok(()) => ExitCode::SUCCESS,
+        Err(ToolError::Output(e)) if e.kind() == io::ErrorKind::BrokenPipe => ExitCode::SUCCESS,
         Err(e) => {
-            eprintln!("rules-tool: {e}");
+            let _ = writeln!(io::stderr().lock(), "rules-tool: {e}");
             ExitCode::FAILURE
         }
     }
