@@ -1,6 +1,6 @@
 # Slice 01 · Expedition model
 
-Open, correction01 ready · v1.1 · 2026-12-24. Parent: [Arc02](../arc-plan.md); [seven acceptance rows](ledger.md). Reviewed candidate `3c42d7e4e24d679389cc8dfadfbfceefce981926`: five rows reproduced; M04/M07 remain open. Original baseline clean `e2ad4308637c5da952f38559746b950aa392e7e6`, source worktree `.worktrees/arc02-expedition-memory`, branch `project01/arc02-expedition-memory`. Planning opening baseline `460dbac3bc0e6976585577cf2118c1041769ddb7`. CDC gpt-6.1-sol High owns planning/index and independent review; CC gpt-6-luna High alone implements source. Sofie dispatches existing CC and independently gates the arc. Same approved two-contributor Autonomous Mode, at most five corrections; no agents, pushes, merges, external effects or Arc03 work.
+Accepted · v1.2 · 2026-12-24. Final candidate f802e26ad93e125bc3543965b25e071b50e128fd, seven rows independently disposed; original findings preserved below. Parent: [Arc02](../arc-plan.md); [seven acceptance rows](ledger.md). Initial candidate `3c42d7e4e24d679389cc8dfadfbfceefce981926`: five rows reproduced; M04/M07 required the preserved correction01. Original baseline clean `e2ad4308637c5da952f38559746b950aa392e7e6`, source worktree `.worktrees/arc02-expedition-memory`, branch `project01/arc02-expedition-memory`. Planning opening baseline `460dbac3bc0e6976585577cf2118c1041769ddb7`. CDC gpt-6.1-sol High owns planning/index and independent review; CC gpt-6-luna High alone implements source. Sofie dispatches existing CC and independently gates the arc. Same approved two-contributor Autonomous Mode, at most five corrections; no agents, pushes, merges, external effects or Arc03 work.
 
 Deliver a documented schema1 snapshot, typed Rust read/validate API, complete and partial fictional examples, and a read-only maintenance command. A later curator can record missing/conflicting evidence without inventing empty holdings, positions or unseen card facts. Actual owner-record curation, history persistence, summaries and diffs belong to Slices02/03. Read no owner journals/photos for this slice; no private game facts or owner asset names/paths in source/planning. All tooling/helpers/tests, including one-offs, remain Rust.
 
@@ -62,12 +62,14 @@ Author readiness: inspected actual lib/data/CLI/fixture helpers, existing depend
 
 ## Assignment history
 
-Current: `arc02-expedition-memory/slice01-expedition-model/cc-prompt-iteration01.md`. [CDC findings](cdc-verification.md); interim retrospective is separate. Initial CC report is preserved verbatim under reports/initial/ as well as the current closing-report.md. Report transport remains unique private temp; no overlapping planning edits.
+Final accepted assignment: `arc02-expedition-memory/slice01-expedition-model/cc-prompt-iteration01.md`. [CDC findings/disposition](cdc-verification.md) and [final retrospective](cdc-retrospective.md) are separate. Initial CC report remains verbatim under reports/initial/; closing-report.md now preserves the corrective report verbatim. Both issued prompts remain immutable. Report transport remains unique private temp; no overlapping planning edits.
 
 | Prompt | Date | Predecessor | Reason | Status |
 |---|---|---|---|---|
 | cc-prompt.md |2026-12-24 | accepted Arc01 e2ad430 | Approved expedition-model increment | reviewed3c42d7e, correction01 required |
-| cc-prompt-iteration01.md |2026-12-24 | cc-prompt.md /3c42d7e | Missing AGENTS expedition route; before-edit intake recovery | ready for Sofie dispatch; only AGENTS source change |
+| cc-prompt-iteration01.md |2026-12-24 | cc-prompt.md /3c42d7e | Missing AGENTS expedition route; before-edit intake recovery | accepted f802e26; only AGENTS source change |
 
 - v1.0 · 2026-12-24 · Opened the approved first slice with explicit knowledge/coverage/provenance, typed read-only API, structural checks and synthetic-only proof. Later curation/persistence remains unstarted.
 - v1.1 · 2026-12-24 · CDC reproduced both28-test native matrices, examples and10 additional negative controls at3c42d7e. M04 route absent from AGENTS; M07 intake order failure retained. Issued bounded correction01, five rows retained and Slice02 held. No model/schema/scope change.
+
+- v1.2 · 2026-12-24 · Accepted correction01 at clean f802e26, all7 rows done. AGENTS routes format/examples/read-only counts validation; original late intake remains historical. CDC exact-source native gates plus fresh archive explicit-root/link/example checks reproduced; unchanged original archive/model evidence retained. Opened Slice02 private curation, no persistence implementation yet.
