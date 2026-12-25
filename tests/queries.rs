@@ -679,3 +679,25 @@ fn debug_does_not_disclose_root() {
     let d = format!("{b:?}");
     assert!(d.contains("topics") && !d.contains(root().to_str().unwrap()));
 }
+
+#[test]
+fn setup_leads_with_the_cited_standard_recipe() {
+    let b = RuleBook::load(root()).unwrap();
+    let r = b.rules("setup").unwrap();
+    let Some(Answer::Rule(a)) = &r.answer else {
+        panic!("setup rule")
+    };
+    assert_eq!(a.details.source_refs[0].printed_page, Some(9));
+    let text = query::render_text(&r);
+    for phrase in [
+        "35 common Skills",
+        "five Skills per participating character",
+        "four general death Curses",
+        "one matching Curse per selected Clue",
+        "shared journal",
+        "hand limits",
+        "prerequisites",
+    ] {
+        assert!(text.contains(phrase), "missing {phrase}");
+    }
+}

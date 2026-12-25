@@ -1,5 +1,7 @@
 //! Read-only, grounded table queries over the checked public reference.
 use crate::{ValidationError, data};
+mod deck;
+pub use deck::*;
 mod expedition;
 pub use expedition::*;
 mod map;
@@ -82,6 +84,8 @@ pub enum Command {
     Icon,
     /// A printed odds lookup.
     Odds,
+    /// A standard Action pool count.
+    Deck,
     /// A selected checkpoint projection.
     State,
     /// An observed card or reference lookup.
@@ -281,6 +285,8 @@ pub enum Answer {
     Action(ActionAnswer),
     /// Printed odds.
     Odds(OddsAnswer),
+    /// Action pool count.
+    Deck(Box<DeckAnswer>),
     /// Selected checkpoint state.
     State(Box<StateAnswer>),
     /// Recorded card or number reference.
@@ -426,9 +432,12 @@ impl RuleBook {
                     path: "rules/data/actions.json".into(),
                 }))
                 .collect(),
-            Command::Odds | Command::State | Command::Card | Command::Map | Command::Reachable => {
-                Vec::new()
-            }
+            Command::Odds
+            | Command::Deck
+            | Command::State
+            | Command::Card
+            | Command::Map
+            | Command::Reachable => Vec::new(),
         }
     }
 
@@ -693,6 +702,7 @@ impl RuleBook {
 /// Render a concise answer suitable for the table.
 pub fn render_text(reply: &Reply) -> String {
     match &reply.answer {
+        Some(Answer::Deck(a)) => return deck::render(a),
         Some(Answer::State(a)) => return expedition::render_state(a),
         Some(Answer::Card(a)) => return expedition::render_card(a),
         Some(Answer::Map(a)) => return map::render_map(a),
@@ -716,7 +726,13 @@ pub fn render_text(reply: &Reply) -> String {
     let mut lines = Vec::new();
     let mut extra: Vec<&str> = Vec::new();
     let details = match reply.answer.as_ref() {
-        Some(Answer::State(_) | Answer::Card(_) | Answer::Map(_) | Answer::Reachable(_)) => {
+        Some(
+            Answer::Deck(_)
+            | Answer::State(_)
+            | Answer::Card(_)
+            | Answer::Map(_)
+            | Answer::Reachable(_),
+        ) => {
             unreachable!()
         }
         Some(Answer::Rule(a)) => {

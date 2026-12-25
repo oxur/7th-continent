@@ -34,8 +34,21 @@ data failures exit 1 with a diagnostic on stderr. Queries make no writes.
 
 For the source and limits, see the [quick reference](../rules/quick-reference.md),
 [icon key](../rules/icons.md), [data contract](../rules/data/README.md) and
-[visual guide](../rules/visual-guide.md). Public rule, icon and odds queries never load private history. Players decide
+[visual guide](../rules/visual-guide.md). Public rule, icon, odds and deck queries never load private history. Players decide
 what happens.
+
+## Count the Action pool
+
+```sh
+cargo run --offline --locked --bin seventh -- deck --players 2 --curses 1
+cargo run --offline --locked --bin seventh -- deck --players 2 --curses 1 --draw 37 --discard 10 --held 3 --built 0
+```
+
+Standard setup uses 35 common Skills, five per participating character, four general death Curses and one matching Curse per selected Clue. Keep the Clue itself in the shared journal. Owning an expansion does not select a Clue. The first command gives the opening pool. The second compares all locations at rest.
+
+Count all players' hands and individual Action cards in built items, excluding Adventure items. Use `--pending` for cards currently revealed or set aside, without counting them twice. Use `--added` and `--removed` for known changes to the pool. Omitted pending and adjustments assume zero. Other omitted locations remain unknown. If only draw is missing, the answer labels its expected count inferred and cannot independently verify it. A known excess remains visible even with missing locations.
+
+`--mode` accepts a named mode. Only `standard` has a verified recipe. Other modes return unknown. Use `--json` for count provenance, assumptions and results. Counts cannot verify identities. When sorting, look for the character portrait on a Skill and the grey experience cost on an Advanced Skill. An earned Skill may legitimately change the pool.
 
 ## Recorded state and cards
 

@@ -3,20 +3,20 @@
     {
       "conditions": [
         "Agree on the active player, who may repeat. If agreement fails, choose the player left of the previous active player. Joining from the same terrain needs the active player's permission.",
-        "Items per player are 4/3/2/2 and cards per item 4/3/3/2. An action cannot start with unmet prerequisites, during another action, without all required characters, or when its icon is already in an attached Permanent event's placement arrow."
+        "The Clue stays in the shared journal. Owning an expansion does not select a Clue. Skill and Bonus hand limits are 5/3/3/2 for 1/2/3/4 players. States and Characters do not count. Items per player are 4/3/2/2 and cards per item 4/3/3/2. An action cannot start with unmet prerequisites, during another action, without all required characters, or when its icon is already in an attached Permanent event's placement arrow."
       ],
       "id": "rule.setup-and-limits",
       "source_refs": [
         {
-          "locator": "Hand and inventory limits",
-          "pdf_page": 7,
-          "printed_page": 7,
-          "source_id": "rulebook-en-2017"
-        },
-        {
           "locator": "Prepare the expedition",
           "pdf_page": 9,
           "printed_page": 9,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Hand and inventory limits",
+          "pdf_page": 7,
+          "printed_page": 7,
           "source_id": "rulebook-en-2017"
         },
         {
@@ -32,7 +32,7 @@
           "source_id": "rulebook-en-2017"
         }
       ],
-      "summary": "Skill and Bonus hand limits are 5/3/3/2 for 1/2/3/4 players. States and Characters do not count."
+      "summary": "For standard setup, shuffle 35 common Skills, five Skills per participating character, four general death Curses and one matching Curse per selected Clue into the Action Deck. Use seventh deck to count the pool."
     },
     {
       "conditions": [

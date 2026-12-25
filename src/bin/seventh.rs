@@ -1,6 +1,8 @@
 //! Read-only table queries over the checked reference.
 use clap::{Parser, Subcommand};
-use seventh_rules::query::{self, ExpeditionContext, ExpeditionInput, QueryError, RuleBook};
+use seventh_rules::query::{
+    self, DeckRequest, ExpeditionContext, ExpeditionInput, QueryError, RuleBook,
+};
 use std::{
     io::{self, Write},
     path::PathBuf,
@@ -61,6 +63,39 @@ enum Command {
         #[arg(long)]
         from: Option<String>,
     },
+    /// Count the standard Action pool across table locations.
+    Deck {
+        /// Participating players (1–4).
+        #[arg(long)]
+        players: u32,
+        /// Selected Clues.
+        #[arg(long)]
+        curses: u32,
+        /// Setup mode.
+        #[arg(long, default_value = "standard")]
+        mode: String,
+        /// Action cards in the draw pile.
+        #[arg(long)]
+        draw: Option<u32>,
+        /// Action cards in the discard pile.
+        #[arg(long)]
+        discard: Option<u32>,
+        /// Action cards in all hands.
+        #[arg(long)]
+        held: Option<u32>,
+        /// Individual Action cards in built items.
+        #[arg(long)]
+        built: Option<u32>,
+        /// Temporarily revealed or set-aside Action cards.
+        #[arg(long)]
+        pending: Option<u32>,
+        /// Action cards added to the pool.
+        #[arg(long)]
+        added: Option<u32>,
+        /// Action cards removed from the pool.
+        #[arg(long)]
+        removed: Option<u32>,
+    },
     /// Look up a printed chance.
     Odds {
         /// Number of cards drawn.
@@ -109,6 +144,36 @@ fn run(cli: Cli) -> Result<String, QueryError> {
     {
         return Err(usage("invalid expedition selectors"));
     }
+    let deck_request = if let Command::Deck {
+        players,
+        curses,
+        mode,
+        draw,
+        discard,
+        held,
+        built,
+        pending,
+        added,
+        removed,
+    } = &cli.command
+    {
+        let request = DeckRequest {
+            players: *players,
+            curses: *curses,
+            mode: mode.clone(),
+            draw: *draw,
+            discard: *discard,
+            held: *held,
+            built: *built,
+            pending: *pending,
+            added: *added,
+            removed: *removed,
+        };
+        request.validate()?;
+        Some(request)
+    } else {
+        None
+    };
     if let Command::Card { query } = &cli.command {
         let q = query.join(" ");
         let q = q.trim();
@@ -152,6 +217,9 @@ fn run(cli: Cli) -> Result<String, QueryError> {
             Command::Rules { query } => book.rules(&query.join(" "))?,
             Command::Icon { query } => book.icon(&query.join(" "))?,
             Command::Odds { cards, stars } => book.odds(cards, stars),
+            Command::Deck { .. } => {
+                book.deck(deck_request.as_ref().expect("validated deck request"))?
+            }
             _ => unreachable!(),
         }
     };

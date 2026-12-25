@@ -13,7 +13,7 @@ cards. An event can block the way. Use `seventh map` to see the layout and
 `seventh reachable` to check the recorded connections. The physical card's
 instructions take precedence.
 
-[Quick start](#quick-start) · [Commands](#the-seven-queries) · [Try the demo](#try-a-fictional-expedition) · [Document layout](#where-the-documents-live)
+[Quick start](#quick-start) · [Commands](#the-table-queries) · [Try the demo](#try-a-fictional-expedition) · [Document layout](#where-the-documents-live)
 
 ## Quick start
 
@@ -38,10 +38,10 @@ That's the value in the [printed table on page 13](rules/topics/action-resolutio
 It uses the initial Skills and excludes Lucky 7 and Advanced Skills. It
 doesn't estimate your current deck. A blank cell returns `unknown`.
 
-## The seven queries
+## The table queries
 
-`seventh` is read-only. The first three commands work without a PDF or
-expedition. The other four use the latest checkpoint in
+`seventh` is read-only. Rules, icons, odds and deck counts work without a PDF or
+expedition. State, card, map and reachable use the latest checkpoint in
 `expedition/history.json` by default. Without a history they return
 `unknown`. Try them with the fictional board below.
 The table abbreviates `./target/release/seventh` to `seventh`.
@@ -51,6 +51,7 @@ The table abbreviates `./target/release/seventh` to `seventh`.
 | `seventh rules curse` | Where does a Curse go, and when does drawing one end the game? |
 | `seventh icon mandatory` | What does the red burst mean? How does it differ from a lock? |
 | `seventh odds --cards 3 --stars 2` | What chance does the book give for this draw? |
+| `seventh deck --players 2 --curses 1` | How many Action cards belong in the standard opening pool? |
 | `seventh state` | Where are the explorers, what are they carrying and what decisions remain? |
 | `seventh card 041` | Which physical card did we see, and where was it recorded? |
 | `seventh map` | Where are the terrain, fog, attached events and figures? |

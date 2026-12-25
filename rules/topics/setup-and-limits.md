@@ -8,9 +8,11 @@ Each player holds a Character card, Skills, positive Bonus cards and any States.
 
 ## Prepare the expedition
 
+For standard setup, shuffle 35 common Skills, five Skills for each participating character, four general death Curses and one matching Curse per selected Clue into the Action Deck. The Clue stays under the shared Satchel & Journal. Owning an expansion does not select its Clue. Use `seventh deck` to count the pool. [Book p. 9]
+
 Choose a Character, read the back, and take its figure and a fire figure. Place the Satchel & Journal face up. Each player takes four dice solo, three with two players or two with three or four. Choose the Clues for the curses you intend to lift, return unused Clues and place chosen ones under the shared card. Multiple curses all have to be lifted. Optional modes use the indicated easy or hardcore card before starting. Read the introduction and both sides of each chosen Clue. [Book pp. 7, 9, 22]
 
-Shuffle the 35 common initial Skills, five specific Skills per participating Character, the Curses matching the chosen Clues and the four general death Curses into the Action Deck. Start with an empty Discard Pile and inventory. Sort Exploration cards by area, shuffle each area and store fog side toward you. Sort Adventure cards by ascending number, green before gold, backs facing out. Do not inspect Adventure or Exploration fronts during setup. Take the starting terrain indicated by the chosen Clue, using the lowest indicated number if several Clues were chosen. Read its back, put it down and place all figures there. Add matching-area fog-up Exploration cards in each free adjacent space indicated by an arrow, aligned with the terrain. [Book pp. 8–9]
+Start with an empty Discard Pile and inventory. Sort Exploration cards by area, shuffle each area and store fog side toward you. Sort Adventure cards by ascending number, green before gold, backs facing out. Do not inspect Adventure or Exploration fronts during setup. Take the starting terrain indicated by the chosen Clue, using the lowest indicated number if several Clues were chosen. Read its back, put it down and place all figures there. Add matching-area fog-up Exploration cards in each free adjacent space indicated by an arrow, aligned with the terrain. [Book pp. 8–9]
 
 ## Limits
 
