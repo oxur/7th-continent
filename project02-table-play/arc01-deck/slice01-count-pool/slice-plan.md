@@ -1,6 +1,6 @@
 # Slice01 · Count the pool
 
-Open · v1.1 ·2026-12-25. [Arc](../arc-plan.md), [ledger](ledger.md), immutable [assignment](cc-prompt.md). Source project02/arc01-deck in .worktrees/p02-arc01-deck starts clean046fd987e8a1825aa7e32443837f1644d06ab84b. CDC Sol High owns planning/index and independent review; existing CC Luna High alone implements. Same approved Autonomous team, Arc01 only, no new agents/dependencies/Python, merge/push or later arcs. Sofie owns A08. Category inputs remain Slice02.
+Accepted · v1.2 ·2026-12-25. [Arc](../arc-plan.md), [ledger](ledger.md), immutable [assignment](cc-prompt.md). Source project02/arc01-deck in .worktrees/p02-arc01-deck starts clean046fd987e8a1825aa7e32443837f1644d06ab84b. CDC Sol High owns planning/index and independent review; existing CC Luna High alone implements. Same approved Autonomous team, Arc01 only, no new agents/dependencies/Python, merge/push or later arcs. Sofie owns A08. Category inputs remain Slice02.
 
 Deliver one-command standard recipe and live location comparison, independent of private files. Keep expected pool distinct from remaining draw pile and counts distinct from card identities. Pinned book p.9 visibly specifies35 common initial Skills,5 per participating portrait,4 general death Curses and one matching Action Curse per selected Clue; the Clue stays shared. Owned expansions do not select Clues. Standard requests require1–4 players and at least1 selected curse/Clue. No inventory-based upper Clue limit or optional recipe is asserted.
 
@@ -49,3 +49,5 @@ Inspected actual query/CLI factories, checked references, setup brief/topic/quic
 - v1.0 ·2026-12-25 · Opened the first useful pool-count result. Defaults are labelled assumptions; inference cannot certify itself. Composition remains the second increment.
 
 - v1.1 ·2026-12-25 · Additive consumer emphasis from Sofie during active execution: inspect actual ordinary table-reply length; keep the result first, group assumptions once, and put long sorting/procedure detail in help/guide. D05/A06 retain precise status/provenance. Directly relayed to CC; no numerical length quota, new slice, API or allowlist change. Issued prompt remains immutable.
+
+- v1.2 ·2026-12-25 · CDC accepted clean faa89d22a7704802996be6d5f69d252183fe29f2; six rows done with [independent evidence](cdc-verification.md) and [retrospective](cdc-retrospective.md). CC's two singular-wording follow-ons and intermediate evidence are retained. Composition opens as the planned Slice02; no structural arc change.

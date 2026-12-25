@@ -1,0 +1,22 @@
+# CDC verification · Slice01
+
+Accepted ·2026-12-25 · source `faa89d22a7704802996be6d5f69d252183fe29f2`, branch project02/arc01-deck, clean before/after. CDC independently reviewed all11 source paths against the immutable [assignment](cc-prompt.md), [plan](slice-plan.md) and actual checked book. CC's [report](closing-report.md) is preserved verbatim, SHA256 `d2643af105308725548e3f6b5f17302c5accfc78f5eebaef02c69fafe8a53a97`. Proposed-done is independently accepted here; A08 is reserved to Sofie.
+
+| Row | Independent evidence and disposition |
+|---|---|
+| D01 | Done. Full p.9 visual readback and PDF hash match `4f7f252f3b13e221c2172daef4f4c3228ec80a68dd751875b499852b86c3fd36`.35 common,5 per participating portrait,4 general and one matching Curse per selected Clue; Clue/expansion distinction correct. API/CLI recipe table45/50/55/60/51/62 passes. Setup readback leads with recipe and retains hand/turn/prerequisites; unsupported modes invent no recipe. |
+| D02 | Done. Production JSON/text probes: balanced50,short49,extra51,all0,adjusted0,pending1 and net-cancelling u32::MAX adjustments. Known/expected/counted/difference and provenance agree. Signed arithmetic and checked wide intermediates independently inspected. |
+| D03 | Done. Missing built at known50 stays incomplete; partial51 proves lower-bound excess. Missing draw infers37 or0 without counted_total/difference, and known51 leaves draw unknown. No equation verifies its own missing input. |
+| D04 | Done. Six invalid/selector controls at a missing public root return2 with empty stdout; valid input at missing root returns1. Eight public text/JSON controls ignore corrupt private sentinels and preserve every disposable-tree byte. Existing API/CLI tests retain negative,overflow,literal and private controls. |
+| D05 | Done.16 final-archive count scenarios checked in text+JSON; seven unchanged old questions ×two formats exactly match the immutable046fd98 baseline. Ordinary recipe/balanced replies are6 lines,72/81 words, result first; assumptions are grouped. Literal unsupported mode, typed nulls/status and identity caveat are honest. Help, guide and quick-reference routes are usable. |
+| D06 | Done. Exact source and freshly extracted exact archive pass fmt,locked offline check-all-targets,Clippy-D,current+1.92 tests,rustdoc-D,bins and public reference validation. Per toolchain70 native+1 doctest, retaining all64 native+1 doctest baseline checks. All11 paths allowed; original six edition metadata inputs and Cargo files unchanged. CC intake/self-review and all receipts examined. |
+
+## Review history and limits
+
+CC delivered ff82f76, then self-polished singular forms at672591e andfaa89d2 before final handoff. These are attributable implementation follow-through, not a CDC correction iteration. Intermediate672591e native/archive gates were retained and finalfaa89d2 gates repeated. An early informal denominator of71 was clarified to70 native+1 doctest; both were actually executed on both toolchains in both locations. No CDC source repair or unresolved material finding. CC's disclosed failures/retries remain in the verbatim report. Detailed private scratch contains full logs and Rust production probes; no private game facts were consumed or tracked.
+
+Independent commands: `cargo fmt --all -- --check`; locked offline `cargo check --all-targets`, `cargo clippy --all-targets -- -D warnings`, `cargo test --all-targets`, `cargo test --doc` on current and1.92, `RUSTDOCFLAGS="-D warnings" cargo doc --no-deps`, `cargo build --bins`; `rules-tool validate --root <checkout>`. Unique targets per source/archive path. Final archive was extracted from faa89d2 after removing only CDC's earlier disposable archive. Actual final-archive executable repeated16 probes,14 baseline comparisons,8 broken-private controls and7 precedence controls successfully.
+
+## Bubble-up to the arc
+
+The first increment delivers the assigned count recipe/live comparison. Six opened rows are six done; no deferral or silent drop. No supporting artifacts are added to Git beyond the canonical close set; disposable outputs are intentionally private. Counts alone never certify membership. Composition remains the approved second increment, including simultaneous errors, changed-pool ambiguity and independent-account contradiction. No arc structural/scope change is required; status/history and Slice02 opening are recorded. [Retrospective](cdc-retrospective.md).
