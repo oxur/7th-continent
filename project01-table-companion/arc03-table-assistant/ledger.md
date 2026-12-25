@@ -2,8 +2,8 @@
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
-| A01 | Rule, icon, action and printed odds lookups are useful and grounded | All IDs and cells, spoken aliases, ambiguous and missing controls, visual fallback | serious | Slice 01 | open | [Slice01 assignment](slice01-rule-queries/cc-prompt.md), [ledger](slice01-rule-queries/ledger.md) | Initial636227e review: four rows reproduced; Q02/Q06 correction01 required |
-| A02 | State and cards respect checkpoint scope and knowledge | Selected and latest vs source, partial history, unobserved and ambiguous identities | serious | Slice 02 | open | | |
+| A01 | Rule, icon, action and printed odds lookups are useful and grounded | All IDs and cells, spoken aliases, ambiguous and missing controls, visual fallback | serious | Slice 01 | done | [Slice01 CDC acceptance](slice01-rule-queries/cdc-verification.md#correction01-disposition--accepted), [ledger](slice01-rule-queries/ledger.md) | Six rows closed e890549; original failures preserved |
+| A02 | State and cards respect checkpoint scope and knowledge | Selected and latest vs source, partial history, unobserved and ambiguous identities | serious | Slice 02 | open | [Slice02 assignment](slice02-expedition-queries/cc-prompt.md), [ledger](slice02-expedition-queries/ledger.md) | Open; independent disposition pending |
 | A03 | Map and route answers reflect the observed graph | Inspect map, typed geometry, routes, blocked alternatives and uncertainty cases | serious | Slice 03 | open | | |
 | A04 | Consistent, read-only offline command contract | Actual seven-command release walkthrough, text and JSON, help and failure modes on clean and populated roots | serious | Integration | open | | |
 | A05 | Successive sessions use the same accepted rule and history contracts | Round trip in scratch, run queries, preserve original hashes and inspect tracked boundaries | serious | P04 and P05 | open | | |
