@@ -1,7 +1,7 @@
 ---
 project: project01-table-companion
 status: active
-version: 1.1
+version: 1.2
 depends-on: [owner-supplied English Rulebook.pdf for illustrated builds]
 blocks: []
 related: [oxur/7th-continent, private expedition journals]
@@ -21,7 +21,7 @@ The 24-page English book interleaves columns, symbols and examples. Extraction a
 
 ## Roadmap and delivery
 
-1. **[Arc 01 · Rules](arc01-rules/arc-plan.md)** — active. From the owner’s book, deliver a spoiler-safe offline reference in the source checkout under `rules/`. The first usable increment answers common questions in plain Markdown. The second adds local visual verification and reproducible checks. A third corrective slice replaces the superseded Python delivery with Rust tooling and tests. Leave tested data contracts for later consumers.
+1. **[Arc 01 · Rules](arc01-rules/arc-plan.md)** — [accepted locally](arc01-rules/closing-report.md#sofies-independent-gate) at `e2ad430` on `project01/arc01-rules`. The Markdown reference works independently. A Rust tool builds and checks the optional private illustrated edition from the owner’s pinned PDF. The third slice resolved all transferred obligations under the Rust-only directive.
 2. **Arc 02 · Expedition memory** — planned. Consume accepted rule IDs, existing private expedition journals and voluntarily supplied photos. Deliver ignored `expedition/` records plus tracked formats and synthetic examples. Preserve dated Markdown journals and snapshots, observed card identity including variant, terrain coordinates and attachments, hands, inventories, quests, figures and remaining uncertainties. Reconcile discrepancies before changing current state. A photo checkpoint and the printed save procedure have different effects. Demonstrate an offline round trip and a spoiler-safe diff.
 3. **Arc 03 · Rust table assistant** — planned. Read accepted rule files and optionally a validated expedition snapshot. Deliver a stateless `seventh` binary with help, human and JSON responses, source refs and explicit unknowns. Route rules and icon queries, show encountered cards and state, draw a map, check reachable destinations against connections and blocking events, and look up printed odds within their assumptions. Test `rules movement`, `icon mandatory`, `card 007`, `state`, `map`, `reachable 007` and `odds --cards 3 --stars 2`. Separate the terrain graph from rule cross-references. Prefer simple adjacency lists until evidence warrants a library. Measure representative cold queries and correctness on the target machine.
 
@@ -41,3 +41,4 @@ Use the orphan `planning` worktree under `.worktrees/planning/project01-table-co
 
 - v1.0 · 2026-12-24 · Opened the three-arc roadmap from the table discussion. Only the first arc is authorized for implementation.
 - v1.1 · 2026-12-24 · Duncan required Rust for all tooling/tests. Superseded Python-only acceptance, added Arc 01's third corrective slice and approved Rust 1.92/dependency acquisition. CDC records this as Sofie's delegated scribe; final project status remains Sofie's handoff responsibility.
+- v1.2 · 2026-12-24 · Sofie closed Arc 01 and P01 after the independent review. Apply the source AGENTS.md directive to future work, including one-off helpers. Prefer Rust crates and implement gaps in Rust. No Python. Arcs 02 and 03 remain planned. Integration and project acceptance remain open.

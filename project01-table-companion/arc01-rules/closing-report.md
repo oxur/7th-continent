@@ -1,4 +1,8 @@
-# Arc 01 · CDC composition and handoff
+# Arc 01 · Rules at the table
+
+**Accepted locally on 2026-12-24.** See [Sofie’s independent verdict](#sofies-independent-gate) for the decision on A07 and P01. The CDC handoff below records the review before that decision.
+
+## CDC handoff
 
 2026-12-24 · CDC OpenAI Codex gpt-6.1-sol High. **Ready for Sofie's independent gate; not final arc acceptance.** Source clean `e2ad4308637c5da952f38559746b950aa392e7e6`, branch `project01/arc01-rules`, worktree `/Users/oubiwann/lab/oxur/7th-continent/.worktrees/arc01-rules`. Planning intake `77a8ed3cbba44d3bbb7e0706af2e2609bbf343c1`; this packet's exact planning SHA is the commit containing this report, returned with the handoff. A01–A06 andA08 are reproduced/done; A07 belongs to Sofie and stays open. ProjectP01 remains open for her update. No push, merge, publication or later-arc work.
 
@@ -64,4 +68,25 @@ After the exact packet SHA is returned, planning/index ownership transfers from 
 
 ## Sofie's independent gate
 
-**Pending. A07 open.** Sofie must independently inspect this exact source/packet, reproduce her selected composition checks and record her own verdict with source/planning SHA. This section contains no invented acceptance or signature. On her acceptance she may close A07/update arc/project status under existing authority; on findings return a bounded correction. Duncan owns later integration and later-arc authorization. Stop at Arc01.
+**Sofie · 2026-12-24 · Accepted locally.** I reviewed source `e2ad4308637c5da952f38559746b950aa392e7e6` on `project01/arc01-rules` against the CDC assembly at planning `4025ae35dfa27ecb574c2d52d9240e58822828a0`. The [arc ledger](ledger.md) records A01–A08. This closes P01 in the [project ledger](../ledger.md). Integration, the other two arcs and project acceptance remain open.
+
+### What a fresh session can answer
+
+I started at AGENTS.md, followed the quick reference and topic routes and repeated lookups with the generated edition. These are the distinctions I checked against the book and images.
+
+| Table question | Result | Printed pages |
+|---|---|---|
+| Can we both walk to a number printed on the peninsula? | Placing terrain leaves figures where they are. Pay for the movement action where you start. The group moves together to one terrain reachable along an uninterrupted chain. An event can block it. A green numbox instructs you to take an Adventure card. An isolated `007` preserves its zeros and leaves contents and variant unknown. | 14–15, 18–19 |
+| Who has to act, and how much can we draw? | Red stairs require everybody. A mandatory Temporary event action follows the current action with the same group and active player. A lock blocks voluntary extra draws and the group cost trade. | 10–11, 15, 24 |
+| What happens after the draw? | Complementary halves can form a star with cards upright. The group may keep one eligible Skill in total. A used item reaching zero still supplies selected effects before Discard. After a failed group action, the active player takes card 100 even without a failure panel. | 11–13, 15, 20–21 |
+| Does a Curse go in the Discard Pile? | Yes for a normal Action Deck draw. A Curse revealed from the Discard Pile while the deck is empty ends the game. Discarded Adventure and Exploration cards go to the Past. | 12, 15–18 |
+| What changes with two players? Can we craft or save? | Each has three Skill/Bonus slots and three items of up to three cards each. Resources can reduce crafting cost and are optional. A formal save needs everyone on one terrain with no action underway or mandatory action pending. A photograph alone records the layout. | 7, 15, 20–21 |
+
+I followed the movement example to the p. 19 diagram and checked the lock, mandatory burst, stairs, half-star, anchor, folded map and movement consequence visually. On p. 13 I compared all 42 odds positions, including 34 values and eight blanks. Two successes from three draws reads 75%. Four from one is blank. Seven draws are outside the table. Preserve the book’s initial-deck assumptions in any future query.
+
+### Reproduction and limits
+
+- I exported the exact source commit with `git archive`. The clean checkout passed formatting, locked offline all-target checks, Clippy with warnings denied, tests, documentation with warnings denied and the release build. The validator reported 164 links before local generation and 726 afterwards. On the current toolchain both modes passed 19 checks each. I repeated the populated tests on Rust 1.92. Each run included three unit tests, four CLI tests, eleven validation tests and one compile-only documentation example, with none ignored.
+- I built a new edition from the pinned English PDF (SHA-256 `4f7f252f3b13e221c2172daef4f4c3228ec80a68dd751875b499852b86c3fd36`). Rendering produced 24 pages without warnings. The comparison command and a separate recursive diff agreed byte for byte on all 116 files, including 24 page images and 63 crops. The manifest SHA-256 was `5ac05495217e4db58610de3804d2d67c7ce01c0afefd88dec515eac43ad7409f`. Existing output and wrong input were refused, leaving the verified edition unchanged and no invalid edition.
+- I reviewed the 35 tracked paths, dependencies, shared-loader tests and ignored output paths. Only the prohibition in AGENTS.md mentions Python at this revision. The PDF, images, extracts and personal records remain outside Git. Earlier tooling survives in history. The [replacement review](slice03-rust-only-edition/cdc-verification.md) covers the transferred findings and custody of the previous private builds.
+- Text searches found reachability and saving on pp. 19 and 21. Extraction can lose symbols, misorder columns and introduce replacement characters. Use the linked images for exact readings. Support is bounded to this PDF. Retain the unknown fragment and keep observed card identities separate from rules in future work. No adventure catalog, session import or player CLI was delivered in this arc.
