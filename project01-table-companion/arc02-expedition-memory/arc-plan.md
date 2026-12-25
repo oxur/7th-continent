@@ -1,6 +1,6 @@
 # Arc 02 · Expedition memory
 
-**Active · v1.1 · 2026-12-24.** Resume a physical expedition from an offline, private history. A fresh reader can recover the last known board and belongings, see what changed and distinguish observations, options and unresolved questions without replaying an action or discovering an unseen card.
+**Active · v1.2 · 2026-12-24.** Resume a physical expedition from an offline, private history. A fresh reader can recover the last known board and belongings, see what changed and distinguish observations, options and unresolved questions without replaying an action or discovering an unseen card.
 
 ## Authority and dependencies
 
@@ -26,3 +26,4 @@ From a clean exact archive with cached dependencies, run the native gates, valid
 
 - v1.0 · 2026-12-24 · Opened the approved three-slice arc after integrating the accepted rules reference.
 - v1.1 · 2026-12-24 · CDC opened [Slice01 model](slice01-expedition-model/slice-plan.md), [seven-row ledger](slice01-expedition-model/ledger.md) and immutable [CC assignment](slice01-expedition-model/cc-prompt.md). Explicit typed knowledge/coverage/provenance, read-only API/maintenance command and fictional proof; no owner intake or later-slice execution yet. CDC retains exclusive planning/index ownership; Sofie dispatches existing CC and keeps the final arc gate.
+- v1.2 · 2026-12-24 · Slice01 candidate3c42d7e independently passed model/privacy/native gates;5/7 rows reproduced. Issued [correction01](slice01-expedition-model/cc-prompt-iteration01.md) for missing AGENTS expedition routing and corrective intake; source change limited to AGENTS. Original report/read-order failure preserved. Slice02 remains held; no scope change.
