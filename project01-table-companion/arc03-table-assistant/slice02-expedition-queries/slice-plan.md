@@ -1,6 +1,6 @@
 # Slice02 · Expedition queries
 
-Open · v1.1 · 2026-12-24. [Arc03](../arc-plan.md), [six rows](ledger.md), immutable [assignment](cc-prompt.md). Source project01/arc03-table-assistant at clean e8905491a07e1c5d9f86f8ec190d1c16b987ee7f, same source worktree. CDC gpt-6.1-sol High owns planning/index/review; CC gpt-6-luna High alone implements; Sofie dispatches/final arc gate. Same approved Autonomous two contributors, at most five corrections. No agents, push/merge/publication, dependencies or Python/helpers in another language. No map/graph/routes, release timings or private writes now.
+Accepted · v1.2 · 2026-12-24. [Arc03](../arc-plan.md), [six rows](ledger.md), immutable [assignment](cc-prompt.md). Source project01/arc03-table-assistant at clean e8905491a07e1c5d9f86f8ec190d1c16b987ee7f, same source worktree. CDC gpt-6.1-sol High owns planning/index/review; CC gpt-6-luna High alone implements; Sofie dispatches/final arc gate. Same approved Autonomous two contributors, at most five corrections. No agents, push/merge/publication, dependencies or Python/helpers in another language. No map/graph/routes, release timings or private writes now.
 
 Deliver read-only state and card through the existing seventh text/JSON interface. Reuse validated snapshots/history, preserve selected-time scope and distinguish observed physical identities from three-digit references. Keep rules/icon/odds behavior and all49 existing checks. Owners can recover current decisions without a private snapshot dump or a guessed card.
 
@@ -58,3 +58,5 @@ Author readiness: inspected current query/CLI shapes, Snapshot/History validator
 
 - v1.0 · 2026-12-24 · Opened after accepted Slice01 correction. State/card and checkpoint-scoped observations only; map/routes/release measurements remain Slice03.
 - v1.1 · 2026-12-24 · Recorded Sofie's explicit additive compatibility authorization for tests/queries.rs::id_set only; CC already notified. Immutable assignment retained, no broader old-test change or weakened assertion.
+
+- v1.2 · 2026-12-24 · CDC accepted9450ecb, all6 rows done; full source/fresh-archive current+MSRV55-test matrices, actual scoped readback and133-file custody passed. Preserved CC report/development failures and separate retrospective. Nonblocking natural-label/repeated-unknown polish transfers to Slice03 M04; no factual correction outstanding.

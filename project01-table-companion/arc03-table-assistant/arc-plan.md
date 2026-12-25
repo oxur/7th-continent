@@ -1,6 +1,6 @@
 # Arc 03 · Rust table assistant
 
-**Active · v1.3 · 2026-12-24.** Deliver a stateless, offline `seventh` command that answers a short question with the relevant rule or the current recorded state, its source and any material uncertainty. A player can look up a symbol without a game history and ask about a route without changing the board.
+**Active · v1.4 · 2026-12-24.** Deliver a stateless, offline `seventh` command that answers a short question with the relevant rule or the current recorded state, its source and any material uncertainty. A player can look up a symbol without a game history and ask about a route without changing the board.
 
 ## Authority and starting point
 
@@ -31,3 +31,5 @@ Run the real release from a fresh archive and a populated root. Walk the [roadma
 - v1.2 · 2026-12-24 · Slice01 candidate636227e independently passed64-ID/214-key/42-cell and49-test current/MSRV/custody checks; four rows reproduced. Issued bounded correction01 for a material overgeneralized ending condition (including CDC brief-spec clarification), immediate Curse disposal and late intake recovery. Two source paths only, no API/scope change; Slice02 held.
 
 - v1.3 · 2026-12-24 · Slice01 accepted e890549, all6 rows done with original failures preserved. Opened [Slice02](slice02-expedition-queries/slice-plan.md), [ledger](slice02-expedition-queries/ledger.md), immutable [assignment](slice02-expedition-queries/cc-prompt.md): validated latest/named/standalone state/card, scoped evidence and reference-only unknowns. Same envelope and read-only boundaries; graph/release/timings remain planned Slice03.
+
+- v1.4 · 2026-12-24 · CDC accepted Slice02 at9450ecb, all6 rows done with exact-source/fresh-archive55-test current/MSRV matrices, actual scoped readback and133-file custody. Preserved authorized one-line compatibility exception and failures. Opened final [Slice03](slice03-map-and-routes/slice-plan.md), [ledger](slice03-map-and-routes/ledger.md) and immutable [assignment](slice03-map-and-routes/cc-prompt.md): bounded geometry, recorded terrain routes, F01 human-label polish, usable release and measured process latency. CDC retains planning/index; final A08 remains Sofie's.

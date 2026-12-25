@@ -1,0 +1,35 @@
+# CDC verification · Arc03 Slice02
+
+2026-12-24 · CDC gpt-6.1-sol High independently reviewed clean9450ecbcccca0d4ab280bc392182bec6175e6a80 against opening e890549, immutable assignment and plan v1.1. Exactly8 authorized paths changed: the original7 plus the rejecting Some(_) compatibility arm in tests/queries.rs::id_set. Reviewed the complete1383-line new module,540-line new tests, both query/CLI diffs and docs. Core models/history/maintenance/public data/dependencies stay byte-unchanged. Source remains clean; CDC made no source/private edits.
+
+Sanitized CC report is preserved verbatim as closing-report.md, SHA256895aaf4c6ad640f19fdc4a37b430901e46dcc489532e2dac1a3bc6dcbe3cdc92. Separate private evidence SHA25654182b24fd41876d902b0a2dcf800ef26c39a3024e0f2118574ca0c17f1f26cf stays outside Git. CC's before-edit readback connects six rows to actual selection/model/history/source contracts. Original seven-file intake preceded the later explicit eighth-file authorization; the final report identifies that exception. Required-guide coverage/recovery and development failures remain attributed CC evidence, not independent proof of comprehension.
+
+## E01 · Selection and failures
+
+The validated context canonicalizes public root, rejects unsafe input/default directory, then uses existing history/snapshot validation. Default absence is unknown without creating a directory; malformed existing default, explicit missing input and absent checkpoint fail1. Public commands reject selectors2 before loading input; malformed numeric card syntax2 also precedes root loading. Standalone bypasses default. Current API/binary tests cover another cwd, missing/default/conflicting/empty selectors and symlinks. Independent fresh-archive binary controls reproduced absence, requested/missing selections, bad private data, standalone over malformed default and public-query isolation.
+
+## E02 · Scoped useful state
+
+Independently authored Rust process walker compared both actual checkpoints against selected inputs: all projected current fields and terrain identities,36 physical-ID answers,2 scoped prior questions and2 standalone projections. Verified current/source namespaces and exact source-reference closure, including checkpoint/conflict evidence; earlier metadata never uses later definitions. Actual human readback preserves unknown earlier figure positions, present decisions/holdings and historical questions without certifying a formal save or inferring unseen effects. Private outputs remain private. Separate fictional create/append/select controls proved evolving records, omission versus history, alternative-only source retention and unused-source exclusion. All six piles and Knowledge/coverage semantics remain typed and unchanged.
+
+## E03 · Physical identities and references
+
+ID lookup remains selected-registry only, case-insensitive before number/title matching. Three-digit numbers preserve zeros; alternatives stay conflicted, duplicate instances stay ambiguous and no arbitrary variant is selected. Current typed number_refs retain every role, including ambiguous candidates' additive references; prose numbers are not searched. Existing tests and independent production-binary controls reproduced ambiguous017, reference-only007 in fictional data, unknown/default absence and unchanged files. The actual36-ID walk checks each returned Card and partial/unknown location projection against the selected record; locators are never opened.
+
+## E04 · Replies, evidence and human text
+
+Six-field schema1 and old public shapes survive. New answer variants are boxed, old candidates omit optional observation, private outer Debug/errors redact content and retain causes. Evidence/source metadata remains separate from actual checked book context. Code/tests preserve literal terminal/Markdown safety and raw JSON values. An independent malformed-enum sentinel confirmed no private parser value in stderr; standalone/public commands still work over a malformed default. Typed source closure was checked both on actual outputs and a fictional character alternative supported only by a distinct source. No unused source leaked.
+
+Nonblocking F01: human piles repeat long unknown reasons and several labels use Debug spellings. No factual defect; retain JSON and escaping and perform bounded natural-label/repeated-reason polish in Slice03 M04, as requested by Sofie. No acceptance held for this cosmetic issue.
+
+## E05 · Exact native, archive and custody evidence
+
+Independently ran locked offline fmt/check-all-targets/clippy(-D)/current tests/1.92 tests/rustdoc(-D)/build-bins at the exact source and a freshly exported exact archive, each with its own checkout target. All four test matrices passed55 tests, zero failed/ignored, including49 previous checks. Source target retained only for the same source checkout path. Archive production binaries passed fresh-root absence, scratch maintenance create/append, latest/named state/card, typed ambiguity/reference-only, source filtering and failure/read-only controls. Public archive maintenance validates176 links/PublicOnly; populated source validates738/ValidatedLocal with unchanged7/36/21/63 data counts. No PDF rebuild or performance claim is made here.
+
+Reused the independent public population walker against the newly built binary:64 IDs,214 names/aliases/appearances,42 odds cells including8 blanks, qualified ending/Curse semantics and all133 original private file hashes before/after. Passed again after private readback and validation. New synthetic histories/standalone files were confined to disposable scratch; actual custody is unchanged. CC separately attests twelve public output byte comparisons.
+
+CDC scratch receipts: gates.log SHA2563737483337f9b8f17894e40720581a1a46e53b048b035162abccacce8338ab33; archive-gates.log35d53a7bc88ce2cc0eab1b3b58f5ceef38efbb9f65d8ba2d2352c1f30911904b; walk.logac7721bee6c13e7c26ede7a5a33ebb7f1ec345860451b53661827ead631cf212; negative.loga75ecba97405c001164955a7350c1f6d7dc7958f6723f583aa823da0bdf28e1b; public-custody-walk.log11aa8083fce21669bd0ed806d7c9f235886783a1158b935853851f17a12884ff; maintenance.logb15dc633f2d200e3a261a7960ce271bfc6f481db5107dd888b3a1745fff429a4. Raw receipts/actual outputs remain private. One reviewer helper initially linked an MSRV-built serde_json with the current rustc and failed E0514 before execution; recompilation with matching1.92 succeeded. This was a reviewer harness failure, not a product-gate failure.
+
+## E06 · Disposition and bubble-up
+
+**All6 rows accepted at9450ecb.** The single compatibility exception was explicitly authorized, minimal and rejecting, without weakened assertions. CC's initial exhaustive-match failure, resolved Clippy findings, corrected synthetic expectation and nonapplying draft patch remain preserved in its report. No unresolved material finding or scope/dependency change remains. Optional typed references on ambiguous observations and boxed variants fit the contract. F01 transfers to Slice03 M04; remaining map/route, release/performance and full composition obligations open there. Final arc gate remains Sofie's, not CDC's slice acceptance.

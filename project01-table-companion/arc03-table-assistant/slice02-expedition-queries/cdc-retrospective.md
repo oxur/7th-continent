@@ -1,0 +1,7 @@
+# CDC retrospective · Arc03 Slice02
+
+The selected-context boundary composes the accepted history with public queries without exposing future metadata or opening provenance paths. Independent actual readback and a separate alternative-only source control add evidence beyond green tests:55 checks on both toolchains and both checkouts,36 identity lookups, scoped historical questions and all133 private bytes unchanged. Unknown/reference-only results are useful answers, not failures to invent a card.
+
+CDC's initial old-test exclusion overlooked the exhaustive Answer match. Sofie identified it and authorized a single rejecting arm; the planning history and CC report preserve that additive change and original compile failure. Future enum extensions must inspect external exhaustive consumers before issuing allowlists. The new arm keeps old assertions meaningful and already accommodates the final command variants.
+
+Human readback still has repetitive unknown explanations and technical labels. This is nonblocking presentation debt, explicitly transferred to the final slice without changing JSON or literalization. Keep the next graph separate from coordinate proximity and rule cross-references, preserve source confidence, and test alternate paths and partial evidence rather than merely matching a route's formatted text. No further Slice02 correction or new framework is needed. Arc acceptance remains independent.
