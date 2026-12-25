@@ -9,3 +9,5 @@ The owner-supplied English Rulebook.pdf can be checked by printed page when visu
 Source work belongs on `project01/arc02-expedition-memory` for this increment. Planning lives separately on the `planning` branch in `.worktrees/planning/project01-table-companion/`. Follow the active assignment there before changing scope. Keep planning edits with its owner.
 
 All project tooling, helpers, build and conversion code, validation and tests must use Rust, including one-off development helpers. Prefer existing Rust crates and implement missing functionality in Rust. Do not add Python scripts, wrappers, runtime or dependencies.
+
+For checkpoint context, read the [expedition format](docs/expedition-format.md) and its fictional [complete](examples/expedition/complete.json) and [partial](examples/expedition/partial.json) examples. Keep real state in the ignored `expedition/` directory. The read-only, counts-only check is `cargo run --offline --locked --bin rules-tool -- validate-snapshot --snapshot PATH`.
