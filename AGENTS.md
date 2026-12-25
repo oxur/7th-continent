@@ -14,8 +14,9 @@ For checkpoint context, read the [expedition format](docs/expedition-format.md) 
 
 For a returning table, use the [history guide](docs/expedition-history.md) and its [fictional walkthrough](examples/expedition/history.md). The history commands create or append explicit validated records and export a new private resume. Keep generated histories and reports under ignored `expedition/`. Review current options and earlier unresolved observations separately. Never follow provenance locators or infer hidden contents. Preserve original records and refuse existing report destinations.
 
-For grounded rules, icons, printed odds, checkpoint state and recorded cards,
+For grounded rules, icons, printed odds, checkpoint state, recorded cards,
+board maps and terrain routes,
 start with [table queries](docs/seventh.md). Public queries never load private
-history. State and card queries read only the selected default or explicit
+history. State, card, map and reachable read only the selected default or explicit
 input. The `rules-tool` entrypoint handles maintenance. Keep private inputs
 and query output outside Git.

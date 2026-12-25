@@ -12,5 +12,5 @@ For immediate rulings, use the offline [table queries](docs/seventh.md).
 The `seventh` binary answers rules, symbols and printed odds with optional
 versioned JSON output.
 
-The same [table queries](docs/seventh.md) can show a selected checkpoint or
-find a recorded card. Keep real query output private.
+The same [table queries](docs/seventh.md) can show a selected checkpoint,
+find a recorded card, map the board or check a recorded terrain route. Keep real query output private.

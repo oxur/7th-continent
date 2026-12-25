@@ -51,6 +51,16 @@ enum Command {
         #[arg(required = true, num_args = 1..)]
         query: Vec<String>,
     },
+    /// Show recorded board geometry.
+    Map,
+    /// Check a recorded terrain route.
+    Reachable {
+        /// Placement ID, card ID or three-digit number.
+        target: String,
+        /// Explicit origin placement, card or number.
+        #[arg(long)]
+        from: Option<String>,
+    },
     /// Look up a printed chance.
     Odds {
         /// Number of cards drawn.
@@ -62,6 +72,13 @@ enum Command {
     },
 }
 
+fn valid_route_selector(q: &str) -> bool {
+    let q = q.trim();
+    !q.is_empty()
+        && (!q.chars().all(char::is_numeric)
+            || (q.len() == 3 && q.bytes().all(|b| b.is_ascii_digit())))
+}
+
 fn usage(detail: &str) -> QueryError {
     QueryError::InvalidInput {
         detail: detail.into(),
@@ -70,9 +87,14 @@ fn usage(detail: &str) -> QueryError {
 
 fn run(cli: Cli) -> Result<String, QueryError> {
     let has_selector = cli.history.is_some() || cli.snapshot.is_some() || cli.checkpoint.is_some();
-    let stateful = matches!(&cli.command, Command::State | Command::Card { .. });
+    let stateful = matches!(
+        &cli.command,
+        Command::State | Command::Card { .. } | Command::Map | Command::Reachable { .. }
+    );
     if has_selector && !stateful {
-        return Err(usage("expedition selectors apply only to state and card"));
+        return Err(usage(
+            "expedition selectors apply only to state, card, map and reachable",
+        ));
     }
     if cli
         .history
@@ -97,6 +119,12 @@ fn run(cli: Cli) -> Result<String, QueryError> {
             return Err(usage("enter a card ID, title or three ASCII digits"));
         }
     }
+    if let Command::Reachable { target, from } = &cli.command
+        && (!valid_route_selector(target)
+            || from.as_deref().is_some_and(|v| !valid_route_selector(v)))
+    {
+        return Err(usage("enter a placement ID, card ID or three ASCII digits"));
+    }
     let reply = if stateful {
         let input = if let Some(path) = &cli.snapshot {
             ExpeditionInput::Snapshot { path }
@@ -113,6 +141,8 @@ fn run(cli: Cli) -> Result<String, QueryError> {
         let context = ExpeditionContext::load(&cli.root, input)?;
         match cli.command {
             Command::State => context.state(),
+            Command::Map => context.map(),
+            Command::Reachable { target, from } => context.reachable(&target, from.as_deref())?,
             Command::Card { query } => context.card(&query.join(" "))?,
             _ => unreachable!(),
         }

@@ -2,6 +2,8 @@
 use crate::{ValidationError, data};
 mod expedition;
 pub use expedition::*;
+mod map;
+pub use map::*;
 use serde::{Deserialize, Serialize};
 use std::{
     collections::BTreeSet,
@@ -84,6 +86,10 @@ pub enum Command {
     State,
     /// An observed card or reference lookup.
     Card,
+    /// A board map.
+    Map,
+    /// A recorded terrain route.
+    Reachable,
 }
 
 /// Resolution status.
@@ -110,6 +116,8 @@ pub enum CandidateKind {
     Action,
     /// Recorded physical card.
     Card,
+    /// Recorded board placement.
+    Placement,
 }
 
 /// An exact citation from the checked source data.
@@ -150,12 +158,15 @@ pub struct Candidate {
     /// Scoped observation for a physical-card candidate.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub observation: Option<CardObservation>,
+    /// Scoped observation for a placement candidate.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub placement_observation: Option<PlacementObservation>,
 }
 
 impl fmt::Debug for Candidate {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if self.kind == CandidateKind::Card {
-            f.write_str("Candidate(Card)")
+        if matches!(self.kind, CandidateKind::Card | CandidateKind::Placement) {
+            f.write_str("Candidate(private)")
         } else {
             f.debug_struct("Candidate")
                 .field("id", &self.id)
@@ -274,6 +285,10 @@ pub enum Answer {
     State(Box<StateAnswer>),
     /// Recorded card or number reference.
     Card(Box<CardAnswer>),
+    /// Recorded board geometry.
+    Map(Box<MapAnswer>),
+    /// Recorded terrain route.
+    Reachable(Box<RouteAnswer>),
 }
 
 /// Versioned reply shared by the library and CLI.
@@ -411,7 +426,9 @@ impl RuleBook {
                     path: "rules/data/actions.json".into(),
                 }))
                 .collect(),
-            Command::Odds | Command::State | Command::Card => Vec::new(),
+            Command::Odds | Command::State | Command::Card | Command::Map | Command::Reachable => {
+                Vec::new()
+            }
         }
     }
 
@@ -475,7 +492,7 @@ impl RuleBook {
 
     fn answer(&self, entry: &Entry<'_>) -> Option<Answer> {
         match entry.kind {
-            CandidateKind::Card => None,
+            CandidateKind::Card | CandidateKind::Placement => None,
             CandidateKind::Rule => {
                 let r = self.data.topics.iter().find(|r| r.id == entry.id)?;
                 let b = self.briefs.records.iter().find(|b| b.id == entry.id)?;
@@ -596,6 +613,7 @@ impl RuleBook {
                         label: e.label.into(),
                         reference_path: e.path.clone(),
                         observation: None,
+                        placement_observation: None,
                     })
                     .collect();
             }
@@ -677,6 +695,15 @@ pub fn render_text(reply: &Reply) -> String {
     match &reply.answer {
         Some(Answer::State(a)) => return expedition::render_state(a),
         Some(Answer::Card(a)) => return expedition::render_card(a),
+        Some(Answer::Map(a)) => return map::render_map(a),
+        Some(Answer::Reachable(a)) => return map::render_route(a),
+        _ if reply
+            .candidates
+            .first()
+            .is_some_and(|c| c.kind == CandidateKind::Placement) =>
+        {
+            return map::render_placements(&reply.candidates);
+        }
         _ if reply
             .candidates
             .first()
@@ -689,7 +716,9 @@ pub fn render_text(reply: &Reply) -> String {
     let mut lines = Vec::new();
     let mut extra: Vec<&str> = Vec::new();
     let details = match reply.answer.as_ref() {
-        Some(Answer::State(_) | Answer::Card(_)) => unreachable!(),
+        Some(Answer::State(_) | Answer::Card(_) | Answer::Map(_) | Answer::Reachable(_)) => {
+            unreachable!()
+        }
         Some(Answer::Rule(a)) => {
             extra.extend(a.conditions.iter().map(String::as_str));
             Some(&a.details)

@@ -538,3 +538,33 @@ fn unsafe_default_and_explicit_files_are_refused() {
     );
     assert!(ExpeditionContext::load(root, ExpeditionInput::Snapshot { path: &real }).is_err());
 }
+
+#[test]
+fn human_piles_use_natural_labels_and_explain_repeated_reasons_once() {
+    let t = tempfile::tempdir().unwrap();
+    let mut v = example("partial");
+    for name in [
+        "action_deck",
+        "discard",
+        "past",
+        "banished",
+        "adventure_deck",
+        "exploration_deck",
+    ] {
+        v["piles"][name]["count"] = json!({"status":"unknown","reason":"Shared <reason>"});
+        v["piles"][name]["face"] = json!({"status":"unknown","reason":"Different reason"});
+    }
+    let c = snapshot(&t.path().join("snapshot.json"), &v);
+    let r = c.state();
+    let before = json_reply(&r);
+    let text = query::render_text(&r);
+    assert!(text.contains("action deck"));
+    assert!(text.contains("exploration deck"));
+    assert_eq!(text.matches("Shared &lt;reason&gt;").count(), 1);
+    assert_eq!(text.matches("Different reason").count(), 1);
+    assert_eq!(json_reply(&r), before);
+    assert_eq!(
+        before["answer"]["state"]["piles"]["action_deck"]["count"]["reason"],
+        "Shared <reason>"
+    );
+}

@@ -27,7 +27,7 @@ and optional relative visual routes. Visual routes indicate existing local files
 and carry no query-time integrity guarantee. The text view offers at most one.
 Without a private edition, printed pages and tracked paths remain available.
 
-Use `--root PATH` to select a checkout from another directory. Both global
+Use `--root PATH` to select a checkout from another directory. The global
 options work before or after the command. Help and version exit successfully.
 Answers, ambiguity and unknowns exit 0. Invalid usage exits 2. Root or public
 data failures exit 1 with a diagnostic on stderr. Queries make no writes.
@@ -50,8 +50,8 @@ default. An absent default gives an unknown answer. Use `--history PATH` for
 an explicit history, optionally with `--checkpoint ID` for an exact earlier
 entry. Use `--snapshot PATH` for a standalone snapshot with no earlier
 history. Explicit paths are relative to the working directory. These global
-selectors work before or after the command and are restricted to state and
-card. Snapshot cannot be combined with history or checkpoint.
+selectors work before or after the command and apply to state, card, map and
+reachable. Snapshot cannot be combined with history or checkpoint.
 
 Card queries accept a physical ID, an exact three-ASCII-digit number or a
 recorded title. Multiple physical matches remain ambiguous. A number in a
@@ -66,3 +66,39 @@ Malformed or missing explicit inputs and missing checkpoints exit 1. Invalid
 selectors and numeric query forms exit 2. Unknown and ambiguous answers exit 0.
 Queries do not modify the history. See the [history guide](expedition-history.md)
 for creating and appending records.
+
+
+## Board and routes
+
+```sh
+cargo build --offline --locked --release --bin seventh
+target/release/seventh map
+target/release/seventh reachable 007
+target/release/seventh reachable 007 --from place.a
+target/release/seventh --snapshot examples/expedition/complete.json map
+```
+
+For a checkout-local release at the documented project target, build with
+
+```sh
+CARGO_TARGET_DIR=target/local-arc03 cargo build --offline --locked --release --bin seventh
+target/local-arc03/release/seventh --help
+```
+
+Map shows the selected board, figures and explicit connections. Compact known
+coordinates use a token grid and legend. Large or sparse coordinates use a
+list. Unknown and conflicted positions remain unplotted. Fog and events retain
+their recorded attachments. Nearby cards alone establish no connection.
+
+Reachable accepts a placement ID, physical card ID or exact three-digit
+number. Duplicate or conflicted number matches require an explicit ID. By
+default the origin must be shared by all recorded players on a complete
+figure list. Use `--from` after `reachable` to select a terrain explicitly.
+Split or uncertain figures require that choice. An open recorded chain can
+be followed in either direction. A blocked or unreachable result requires
+complete placement and connection coverage. Incomplete records may leave a
+route unknown. Check the printed movement action and mandatory arrival effects
+on page 19. The players decide what happens.
+
+Map and reachable use the same history, checkpoint and snapshot selectors as
+state and card. All four support `--json`. Keep their real output private.

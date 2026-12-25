@@ -295,13 +295,14 @@ pub struct CardAnswer {
 
 macro_rules! redacted_debug {
     ($($t:ty),+ $(,)?) => {$(
-        impl fmt::Debug for $t {
-            fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        impl std::fmt::Debug for $t {
+            fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
                 f.write_str(stringify!($t))
             }
         }
     )+};
 }
+pub(super) use redacted_debug;
 redacted_debug!(
     Selection,
     TerrainLocation,
@@ -324,6 +325,7 @@ pub struct ExpeditionContext {
     kind: Option<InputKind>,
     state_refs: Vec<SourceRef>,
     card_refs: Vec<SourceRef>,
+    movement_refs: Vec<SourceRef>,
 }
 
 impl fmt::Debug for ExpeditionContext {
@@ -408,8 +410,9 @@ impl ExpeditionContext {
                 })
         };
         let state_refs = refs("rule.saving-and-endings")?;
+        let movement_refs = refs("rule.exploration-and-movement")?;
         let mut card_refs = refs("rule.consequences")?;
-        card_refs.extend(refs("rule.exploration-and-movement")?);
+        card_refs.extend(movement_refs.clone());
         let (selected, prior, kind) = match input {
             ExpeditionInput::Snapshot { path } => {
                 check_file(path, InputKind::Snapshot)?;
@@ -437,6 +440,7 @@ impl ExpeditionContext {
                             kind: None,
                             state_refs,
                             card_refs,
+                            movement_refs,
                         });
                     }
                     Err(e) => {
@@ -457,6 +461,7 @@ impl ExpeditionContext {
                             kind: None,
                             state_refs,
                             card_refs,
+                            movement_refs,
                         });
                     }
                     _ => {}
@@ -473,6 +478,7 @@ impl ExpeditionContext {
             kind,
             state_refs,
             card_refs,
+            movement_refs,
         })
     }
 
@@ -506,7 +512,11 @@ impl ExpeditionContext {
         self.selected.as_ref()
     }
 
-    fn selection(&self, s: &SnapshotData) -> Selection {
+    pub(super) fn movement_refs(&self) -> &[SourceRef] {
+        &self.movement_refs
+    }
+
+    pub(super) fn selection(&self, s: &SnapshotData) -> Selection {
         selection(s, self.kind.unwrap_or(InputKind::Snapshot))
     }
 
@@ -642,7 +652,7 @@ impl ExpeditionContext {
         }
     }
 
-    fn details(
+    pub(super) fn details(
         &self,
         id: &str,
         label: &str,
@@ -747,6 +757,7 @@ impl ExpeditionContext {
                         label: known_title(&o.card).unwrap_or_else(|| o.card.id.0.clone()),
                         reference_path: "docs/expedition-format.md".into(),
                         observation: Some(o),
+                        placement_observation: None,
                     })
                     .collect(),
                 uncertainties: vec!["Several physical records match. Choose a card ID.".into()],
@@ -950,11 +961,11 @@ fn sources_for(s: &SnapshotData, ids: &HashSet<EntityId>) -> Vec<Source> {
         .collect()
 }
 
-fn evidence_sources(e: &Evidence, ids: &mut HashSet<EntityId>) {
+pub(super) fn evidence_sources(e: &Evidence, ids: &mut HashSet<EntityId>) {
     ids.extend(e.source_refs.iter().map(|r| r.source_id.clone()));
 }
 
-fn knowledge_sources<T>(k: &Knowledge<T>, ids: &mut HashSet<EntityId>) {
+pub(super) fn knowledge_sources<T>(k: &Knowledge<T>, ids: &mut HashSet<EntityId>) {
     if let Knowledge::Conflicted { alternatives, .. } = k {
         for a in alternatives {
             evidence_sources(&a.evidence, ids);
@@ -962,7 +973,7 @@ fn knowledge_sources<T>(k: &Knowledge<T>, ids: &mut HashSet<EntityId>) {
     }
 }
 
-fn card_sources(c: &Card, ids: &mut HashSet<EntityId>) {
+pub(super) fn card_sources(c: &Card, ids: &mut HashSet<EntityId>) {
     evidence_sources(&c.evidence, ids);
     knowledge_sources(&c.kind, ids);
     knowledge_sources(&c.printed_number, ids);
@@ -1027,7 +1038,7 @@ fn piles(p: &Piles) -> [(PileName, &Pile); 6] {
 }
 
 // Keep user-supplied text inert in terminals and Markdown.
-fn literal(s: &str) -> String {
+pub(super) fn literal(s: &str) -> String {
     let mut out = String::new();
     for (i, c) in s.char_indices() {
         match c {
@@ -1052,17 +1063,23 @@ fn literal(s: &str) -> String {
     out
 }
 
-fn evidence(e: &Evidence) -> String {
+pub(super) fn evidence(e: &Evidence) -> String {
     let refs = e
         .source_refs
         .iter()
         .map(|r| format!("{} / {}", literal(&r.source_id.0), literal(&r.locator)))
         .collect::<Vec<_>>()
         .join(", ");
-    format!("{:?} · {refs}", e.basis)
+    let basis = match e.basis {
+        Basis::Observed => "observed",
+        Basis::Reported => "reported",
+        Basis::Inferred => "inferred",
+        Basis::HouseConvention => "house convention",
+    };
+    format!("{basis} · {refs}")
 }
 
-fn knowledge<T>(k: &Knowledge<T>, show: impl Fn(&T) -> String) -> String {
+pub(super) fn knowledge<T>(k: &Knowledge<T>, show: impl Fn(&T) -> String) -> String {
     match k {
         Knowledge::Known { value } => show(value),
         Knowledge::Unknown { reason } => format!("unknown ({})", literal(reason)),
@@ -1082,7 +1099,7 @@ fn knowledge<T>(k: &Knowledge<T>, show: impl Fn(&T) -> String) -> String {
     }
 }
 
-fn card_label(c: &Card) -> String {
+pub(super) fn card_label(c: &Card) -> String {
     let title = match &c.title {
         Knowledge::Known { value } => literal(value),
         Knowledge::Conflicted { .. } => knowledge(&c.title, |v| literal(v)),
@@ -1113,16 +1130,21 @@ fn set<T>(s: &ObservedSet<T>, show: impl Fn(&T) -> String) -> String {
     }
 }
 
-fn selection_label(s: &Selection) -> String {
+pub(super) fn selection_label(s: &Selection) -> String {
     format!(
         "{} · {} · reported type {}",
         literal(&s.snapshot_id.0),
         literal(&s.session_date),
-        knowledge(&s.checkpoint, |c| format!("{c:?}"))
+        knowledge(&s.checkpoint, |c| match c {
+            Checkpoint::Photo => "photo",
+            Checkpoint::FormalSave => "formal save",
+            Checkpoint::Other => "other",
+        }
+        .into())
     )
 }
 
-fn rule_context(d: &AnswerDetails) -> String {
+pub(super) fn rule_context(d: &AnswerDetails) -> String {
     let pages = d
         .source_refs
         .iter()
@@ -1133,6 +1155,40 @@ fn rule_context(d: &AnswerDetails) -> String {
         .collect::<Vec<_>>()
         .join(", ");
     format!("Book context pp. {pages} · {}", d.reference_path)
+}
+
+fn pile_label(n: PileName) -> &'static str {
+    match n {
+        PileName::ActionDeck => "action deck",
+        PileName::Discard => "discard",
+        PileName::Past => "past",
+        PileName::Banished => "banished",
+        PileName::AdventureDeck => "adventure deck",
+        PileName::ExplorationDeck => "exploration deck",
+    }
+}
+fn face_label(f: Face) -> &'static str {
+    match f {
+        Face::Up => "face up",
+        Face::Down => "face down",
+    }
+}
+fn pile_knowledge<T>(
+    k: &Knowledge<T>,
+    show: impl Fn(&T) -> String,
+    reasons: &mut Vec<String>,
+) -> String {
+    if let Knowledge::Unknown { reason } = k {
+        let i = if let Some(i) = reasons.iter().position(|r| r == reason) {
+            i
+        } else {
+            reasons.push(reason.clone());
+            reasons.len() - 1
+        };
+        format!("unknown [U{}]", i + 1)
+    } else {
+        knowledge(k, show)
+    }
 }
 
 pub(super) fn render_state(a: &StateAnswer) -> String {
@@ -1213,13 +1269,18 @@ pub(super) fn render_state(a: &StateAnswer) -> String {
         set(&s.shared.cards, |id| label_id(&s.cards, id))
     ));
     lines.push("Piles".into());
+    let mut reasons = Vec::new();
     for (name, p) in piles(&s.piles) {
         lines.push(format!(
-            "- {name:?} · count {} · {} · {}",
-            knowledge(&p.count, u32::to_string),
-            knowledge(&p.face, |v| format!("{v:?}")),
+            "- {} · count {} · {} · {}",
+            pile_label(name),
+            pile_knowledge(&p.count, u32::to_string, &mut reasons),
+            pile_knowledge(&p.face, |v| face_label(*v).into(), &mut reasons),
             set(&p.cards, |id| label_id(&s.cards, id))
         ));
+    }
+    for (i, reason) in reasons.iter().enumerate() {
+        lines.push(format!("[U{}] {}", i + 1, literal(reason)));
     }
     lines.push("Earlier unresolved observations".into());
     if sel.input_kind == InputKind::Snapshot {
@@ -1284,9 +1345,10 @@ fn location_text(l: &CardLocation) -> String {
             face,
             evidence: e,
         } => format!(
-            "{name:?} ({completeness:?}, count {}, {}) [{}]",
+            "{} ({completeness:?}, count {}, {}) [{}]",
+            pile_label(*name),
             knowledge(count, u32::to_string),
-            knowledge(face, |v| format!("{v:?}")),
+            knowledge(face, |v| face_label(*v).into()),
             evidence(e)
         ),
     }
