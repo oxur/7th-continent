@@ -1,6 +1,6 @@
 # Arc 03 · Rust table assistant
 
-**Active · v1.1 · 2026-12-24.** Deliver a stateless, offline `seventh` command that answers a short question with the relevant rule or the current recorded state, its source and any material uncertainty. A player can look up a symbol without a game history and ask about a route without changing the board.
+**Active · v1.2 · 2026-12-24.** Deliver a stateless, offline `seventh` command that answers a short question with the relevant rule or the current recorded state, its source and any material uncertainty. A player can look up a symbol without a game history and ask about a route without changing the board.
 
 ## Authority and starting point
 
@@ -27,3 +27,5 @@ Run the real release from a fresh archive and a populated root. Walk the [roadma
 - v1.0 · 2026-12-24 · Opened the final roadmap arc on the integrated Arc 02 revision. The two input layers remain independently useful.
 
 - v1.1 · 2026-12-24 · CDC opened [Slice01](slice01-rule-queries/slice-plan.md), [six-row ledger](slice01-rule-queries/ledger.md) and immutable [assignment](slice01-rule-queries/cc-prompt.md). Runtime checked public data, typed text/JSON contract and concise answer presentation; existing private edition inputs stay unchanged. Later state/card/map/routes and timing work remain planned. CDC retains planning/index; Sofie dispatches existing CC and keeps the final gate.
+
+- v1.2 · 2026-12-24 · Slice01 candidate636227e independently passed64-ID/214-key/42-cell and49-test current/MSRV/custody checks; four rows reproduced. Issued bounded correction01 for a material overgeneralized ending condition (including CDC brief-spec clarification), immediate Curse disposal and late intake recovery. Two source paths only, no API/scope change; Slice02 held.
