@@ -1,6 +1,6 @@
 # Arc 01 · Check the deck
 
-**Active · v1.2 · 2026-12-25.** [Project](../project-plan.md) · [Design](../design.md#count-without-disturbing-the-game) · [Ledger](ledger.md)
+**CDC ready for A08 · v1.3 · 2026-12-25.** [Project](../project-plan.md) · [Design](../design.md#count-without-disturbing-the-game) · [Ledger](ledger.md)
 
 ## Authority and preflight
 
@@ -26,3 +26,5 @@ Verify the release on a clean checkout and with disposable populated or broken p
 - v1.1 ·2026-12-25 · CDC opened [Slice01 count-pool](slice01-count-pool/slice-plan.md), [six-row ledger](slice01-count-pool/ledger.md) and immutable [assignment](slice01-count-pool/cc-prompt.md). Source/public factory and p.9 recipe inspected. Explicit pending/adjustment defaults, count provenance, lower-bound excess and non-self-verifying draw inference refine the approved design; categories remain Slice02. Same team and sole CDC planning/index ownership.
 
 - v1.2 ·2026-12-25 · [Slice01 accepted](slice01-count-pool/cdc-verification.md) at faa89d2; count capability and six-row evidence complete. No structural change surfaced. Opened final planned [Slice02 composition](slice02-composition/slice-plan.md), [ledger](slice02-composition/ledger.md) and immutable [assignment](slice02-composition/cc-prompt.md). Preserve compact count-only replies, add optional whole-pool categories and honest changed/incomplete/contradictory results. A08 remains Sofie's; no later arc authorized.
+
+- v1.3 ·2026-12-25 · [Slice02 accepted](slice02-composition/cdc-verification.md) at ae8736d; six/six rows complete. [Arc composition packet](closing-report.md) and [retrospective](cdc-retrospective.md) account for both slices,A01–A07,prior failures and technical bubble-up. No structural change or silent drop. Only A08 remains pending; project status and independent verdict are Sofie's. CDC returns sole planning/index and source worktree at handoff; no later arc opened.

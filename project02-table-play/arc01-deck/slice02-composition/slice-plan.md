@@ -1,6 +1,6 @@
 # Slice02 · Check composition
 
-Open · v1.0 ·2026-12-25. [Arc](../arc-plan.md), [ledger](ledger.md), immutable [assignment](cc-prompt.md). Start clean faa89d22a7704802996be6d5f69d252183fe29f2 on project02/arc01-deck in .worktrees/p02-arc01-deck. Same existing CDC Sol High/CC Luna High, sole CDC planning/index and CC source ownership. Arc01 only; no new agents, Python, dependencies, private facts/writes, merge/push or later work. Sofie owns A08.
+Accepted · v1.1 ·2026-12-25. [Arc](../arc-plan.md), [ledger](ledger.md), immutable [assignment](cc-prompt.md). Start clean faa89d22a7704802996be6d5f69d252183fe29f2 on project02/arc01-deck in .worktrees/p02-arc01-deck. Same existing CDC Sol High/CC Luna High, sole CDC planning/index and CC source ownership. Arc01 only; no new agents, Python, dependencies, private facts/writes, merge/push or later work. Sofie owns A08.
 
 Add an optional whole-Action-pool category comparison. Preserve the accepted count query when no categories are supplied. Balanced totals cannot detect replacing a common Skill with an unused portrait, nor establish individual identities. Use only the pinned public book and fictional inputs.
 
@@ -39,3 +39,5 @@ CDC inspected accepted deck calculation/DTOs, CLI parse order, existing tests, s
 - v1.0 ·2026-12-25 · Second and final useful increment. Separate participating slots catch cancelling portrait errors; explicit partial counts and changed-pool baselines avoid invented current membership. No new standalone slice.
 
 Accepted predecessor: [Slice01 verification](../slice01-count-pool/cdc-verification.md). Its singular wording follow-through is already delivered; preserve it.
+
+- v1.1 ·2026-12-25 · CDC accepted ae8736d7c1425355084e08ad3300c9c6586e5f80 after six/six rows and exact native/release consumer review. [Verification](cdc-verification.md), [CC report](closing-report.md), [retrospective](cdc-retrospective.md). Early citation follow-through resolved before commit; no correction prompt or scope change. Final approved slice; arc packet leaves only A08 pending.

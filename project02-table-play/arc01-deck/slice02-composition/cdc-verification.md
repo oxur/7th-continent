@@ -1,0 +1,24 @@
+# CDC verification · Slice02
+
+Accepted ·2026-12-25 · clean source `ae8736d7c1425355084e08ad3300c9c6586e5f80`, branch project02/arc01-deck. CDC inspected the complete seven-file diff against the immutable [assignment](cc-prompt.md) and [plan](slice-plan.md). CC's [report](closing-report.md) is preserved verbatim, SHA256 `da62dddd1ff19537521397256818613ec7a938286e129a547286960d5d22b19d`. No private receipt or real game facts are tracked. Six opened rows are six done.
+
+| Row | Independent evidence and verdict |
+|---|---|
+| C01 | Done. Optional typed request defaults None; absent composition is absent from JSON. Constructor rejects invalid player allocation, API checks slot-vector length and checked sums. Actual CLI accepts per-slot observations and preserves omitted categories versus0.32 count-only text/JSON outputs are byte-identical to accepted Slice01. |
+| C02 | Done. Whole-pool category totals50 expose common34/other1,portraits4/6 and matching0/general5 as simultaneous offsets, despite cancelling totals. Typed differences and human grouped results agree. Actual copyable guide command also shows balanced locations50 plus wrong composition. Matching categories retain identities_checked=false. |
+| C03 | Done. Added1/exceptional1 and net-zero nonzero adjustments are changed_pool, with opening-only offsets and unknown status. Missing categories stay incomplete and known mismatches remain visible. Complete totals and each one-sided lower-bound contradiction are detected; two partial accounts do not contradict by themselves. Inferred draw is excluded from independent corroboration. Unsupported modes have no opening expectations. |
+| C04 | Done. Nine distinct malformed/duplicate/out-of-range/overflow controls return2 before a missing root; existing selector/root/literal checks remain active. All14 composition cases run in text/JSON on clean and corrupt-private roots, with28 output pairs identical. Full disposable-tree bytes remain unchanged. The count walk also retains eight public controls and seven root/selector controls. |
+| C05 | Done. Direct visual checks of pinned pp.6/9/23 confirm purchasing cost, portrait/recipe and earned Advanced Skill distinction. Guide citation was added following CDC's early read during active implementation. Help/guide sort mutually exclusive whole-pool categories, exclude non-Action cards and offer a copyable example. Actual composition replies put findings immediately after the count,7–10 lines81–116 words for sampled cases; detailed sorting stays in help/guide. |
+| C06 | Done. Exact source and fresh exact archive pass fmt,locked offline check-all-targets,Clippy-D,current 1.100.1 / MSRV 1.92 tests,rustdoc-D,bins and reference validation. Each toolchain/location passes 73 native + 1 doctest, retaining all 71 prior checks. Independent final-archive optimized release build and real consumer walks pass. Seven-file boundary and unchanged edition/Cargo inputs confirmed. CC intake/self-review/report reviewed. |
+
+## Reproduction and history
+
+Native commands match [Slice01 evidence](../slice01-count-pool/cdc-verification.md), with current and1.92 native and doctest runs counted separately. Final archive is extracted directly from ae8736d and uses its own Cargo target. The source reuses only CDC's target dedicated to this same source checkout. Independent `cargo build --offline --locked --release --bins` then executes the optimized archive binary against clean and corrupt-private roots.
+
+Final production probes:16 count scenarios in text/JSON;32 byte comparisons against Slice01 plus14 against the original old-command baseline;14 composition scenarios in both formats on both roots; nine distinct category negatives per root; exact guide example in text/JSON. Count and category totals, differences, nulls, status, source and identity limits were asserted independently. Entire corrupt-private trees were compared before/after. No saved state or PDF rebuild was needed.
+
+No numbered correction or unresolved material finding. The early missing sorting citation was fixed within active self-review before the candidate commit. CDC's first private walk-driver compile had an OsString borrow/move error; fixed only the private helper before executing probes. That failure is separate from source verification. CC's own disclosed development attempts remain verbatim in its report. No source edits were made by CDC.
+
+## Bubble-up
+
+Delivered the planned second/final increment: whole-pool composition supplements, rather than changes, the accepted count-only query. No deferred/no-op rows, extra slice, new metadata, dependency or identity catalogue. No tracked supporting artifacts beyond canonical close records; disposable logs/probes stay private by the plan's custody contract. [Retrospective](cdc-retrospective.md). Arc A01–A07 are ready for their composition disposition; A08 and project status stay with Sofie.

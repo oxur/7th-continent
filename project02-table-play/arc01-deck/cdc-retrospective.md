@@ -1,0 +1,11 @@
+# CDC retrospective · Arc01
+
+2026-12-25 · CDC at ae8736d, after two accepted slices and A01–A07 composition; A08 is pending. [Slice01](slice01-count-pool/cdc-retrospective.md) and [Slice02](slice02-composition/cdc-retrospective.md) provide the underlying observations. The result is a usable offline table check, not merely a report packet.
+
+Both increments needed the same distinction: an arithmetic relation is weaker than physical evidence. Slice01 prevented inferred draw from verifying its own equation. Slice02 prevented matching totals from certifying membership and separated changed-pool opening offsets from current expectations. Concrete cancelling-error and unknown/zero fixtures made those limits observable through both the API and actual CLI. Reusing the first increment's byte outputs protected a useful small result as composition grew.
+
+CDC's detailed type/precedence contracts removed ambiguity, and actual source/book/output review found issues that inventory counts alone could not: citation ordering, singular wording and uncited sorting guidance. Sofie's independent matrices supplied additional distance. These observations do not prove that longer prompts or a particular model caused the result; preparation/review effort and comparable task difficulty were not measured.
+
+The recommendation to freeze before final archive handoff was adopted in Slice02, unlike Slice01's preserved wording follow-ons. The recommendation to group assumptions and move sorting detail to help/guide also appears in the consumed output. No material regression was observed. CDC's own scratch compile failure and initial imprecise test-denominator shorthand are disclosed rather than attributed to implementation.
+
+For future approved arcs, retain this separation of explicit observations,computed values and assumptions; preserve prior answer contracts through real byte comparisons where appropriate. Counts cannot supply the future scoring profile, and unsupported modes need verified rules before expansion. These are bounded technical watch items for Sofie's later planning, not authorization to proceed. No new framework rule or separate research task is proposed. Both child retrospectives exist and their follow-through is reconciled; no retrospective duty is dropped. A08 and project status remain Sofie's.
