@@ -6,4 +6,4 @@ The reference works offline in a plain checkout. The players decide what happens
 
 For a read-only record of a checkpoint, see the [expedition format](docs/expedition-format.md) and its fictional examples. Keep real snapshots in the ignored `expedition/` directory. The maintenance tool validates explicit snapshots and prints counts only.
 
-For a manual two-checkpoint walkthrough, follow the [history guide](docs/expedition-history.md) and [fictional history](examples/expedition/history.md). An optional private `expedition/` directory stays outside Git.
+The [history guide](docs/expedition-history.md) explains how to create and append validated histories and export a directly readable private resume. The [fictional walkthrough](examples/expedition/history.md) exercises the same commands without owner data. An optional private `expedition/` directory stays outside Git.

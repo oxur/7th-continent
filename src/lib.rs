@@ -11,6 +11,7 @@ mod build;
 mod data;
 mod edition;
 pub mod expedition;
+pub mod history;
 mod links;
 mod pdf;
 
