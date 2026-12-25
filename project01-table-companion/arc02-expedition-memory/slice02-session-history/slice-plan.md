@@ -1,6 +1,6 @@
 # Slice02 · Session history
 
-Open · v1.0 · 2026-12-24. [Arc02](../arc-plan.md), [six-row ledger](ledger.md), immutable [assignment](cc-prompt.md). Predecessor Slice01 accepted at clean f802e26ad93e125bc3543965b25e071b50e128fd on project01/arc02-expedition-memory. CDC gpt-6.1-sol High owns planning/index and independent review; CC gpt-6-luna High alone edits source and private outputs. Sofie dispatches existing CC/final arc gate. Same authorized Autonomous Mode; at most five corrections. No agents, pushes, merges, external effects or Arc03. All tooling/helpers/tests Rust, including one-offs.
+Correction01 ready · v1.1 · 2026-12-24. [Arc02](../arc-plan.md), [six-row ledger](ledger.md), immutable [assignment](cc-prompt.md). Predecessor Slice01 accepted at clean f802e26ad93e125bc3543965b25e071b50e128fd on project01/arc02-expedition-memory. CDC gpt-6.1-sol High owns planning/index and independent review; CC gpt-6-luna High alone edits source and private outputs. Sofie dispatches existing CC/final arc gate. Same authorized Autonomous Mode; at most five corrections. No agents, pushes, merges, external effects or Arc03. All tooling/helpers/tests Rust, including one-offs.
 
 A returning reader can select either supplied session, read its sources and validated state, and distinguish observation, report, inference, house convention and missing evidence without the chat. Manual transcription plus existing Rust validation is the approved delivery. No model/API/dependency changes or automated photo/prose interpreter. Slice03 owns programmatic persistence, append/select APIs, generated summaries/diff and failure controls.
 
@@ -32,3 +32,5 @@ Author readiness: inspected current validated API/schema and all synthetic recor
 ## History
 
 - v1.0 · 2026-12-24 · Opened after accepted Slice01 correction. Manual private curation and public fictional route only; source/persistence APIs retained unchanged.
+
+- v1.1 · 2026-12-24 · Initial private evidence reviewed at0f915e5; H01/H04/H05 reproduced, H02/H03/H06 open for four private field/provenance corrections. Preserved sanitized report and independent findings/retrospective. Issued immutable [correction01](cc-prompt-iteration01.md); exact private remedies remain outside Git. No source/model/public scope change; Slice03 held.
