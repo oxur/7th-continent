@@ -1,6 +1,6 @@
 # Arc 01 acceptance
 
-CDC assembled source `e2ad4308637c5da952f38559746b950aa392e7e6` for Sofie's independent final gate. Seven rows reproduced/done; **A07 remains open**. The arc is ready for review, not declared closed. [Closing packet](closing-report.md) separates child acceptance, composition evidence and authority.
+Sofie accepted all eight criteria at `e2ad430` after the CDC assembly. See the [independent verdict](closing-report.md#sofies-independent-gate) recorded in planning `b3ecbe8`. Local main integrated that exact source on 2026-12-24.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
