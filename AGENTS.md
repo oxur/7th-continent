@@ -11,3 +11,5 @@ Source work belongs on `project01/arc02-expedition-memory` for this increment. P
 All project tooling, helpers, build and conversion code, validation and tests must use Rust, including one-off development helpers. Prefer existing Rust crates and implement missing functionality in Rust. Do not add Python scripts, wrappers, runtime or dependencies.
 
 For checkpoint context, read the [expedition format](docs/expedition-format.md) and its fictional [complete](examples/expedition/complete.json) and [partial](examples/expedition/partial.json) examples. Keep real state in the ignored `expedition/` directory. The read-only, counts-only check is `cargo run --offline --locked --bin rules-tool -- validate-snapshot --snapshot PATH`.
+
+For the manual history workflow, read the [history guide](docs/expedition-history.md) and follow the [fictional history](examples/expedition/history.md). Keep the optional `expedition/` directory private and validate only the explicitly selected snapshot.
