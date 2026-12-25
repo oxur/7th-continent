@@ -1,6 +1,6 @@
 # Arc 02 · Expedition memory
 
-**Active · v1.4 · 2026-12-24.** Resume a physical expedition from an offline, private history. A fresh reader can recover the last known board and belongings, see what changed and distinguish observations, options and unresolved questions without replaying an action or discovering an unseen card.
+**Active · v1.5 · 2026-12-24.** Resume a physical expedition from an offline, private history. A fresh reader can recover the last known board and belongings, see what changed and distinguish observations, options and unresolved questions without replaying an action or discovering an unseen card.
 
 ## Authority and dependencies
 
@@ -31,3 +31,5 @@ From a clean exact archive with cached dependencies, run the native gates, valid
 - v1.3 · 2026-12-24 · Slice01 accepted at f802e26, seven rows done with original failures and distinct corrective evidence preserved. Opened [Slice02](slice02-session-history/slice-plan.md), [six-row ledger](slice02-session-history/ledger.md) and immutable [assignment](slice02-session-history/cc-prompt.md): manual private curation, original custody and fictional history route using the existing validator. No model/persistence expansion; Slice03 remains planned only.
 
 - v1.4 · 2026-12-24 · Slice02 candidate0f915e5 independently passed custody/manual-route/native checks, but four private field/provenance findings keep H02/H03/H06 open. Issued private-only correction01, preserving first evidence and retaining unchanged gates. No new source/model scope; Slice03 remains held and will supply human resume/change Markdown and safe recovery.
+
+- v1.5 · 2026-12-24 · Slice02 accepted six rows after private correction at unchanged0f915e5; originals and failed evidence preserved. Opened [Slice03](slice03-persistence-recovery/slice-plan.md), [six-row ledger](slice03-persistence-recovery/ledger.md) and immutable [assignment](slice03-persistence-recovery/cc-prompt.md). One typed appendable history file, safe writes and useful directly linked human resume/change report; current curation remains unchanged. Final arc composition and Sofie's A08 remain pending.
