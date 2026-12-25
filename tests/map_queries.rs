@@ -449,3 +449,110 @@ fn conflicted_origins_keep_alternative_only_evidence() {
             .any(|s| s["id"] == "source.alternative")
     );
 }
+
+#[test]
+fn explicit_origins_are_chosen_starting_points_not_figure_locations() {
+    let t = tempfile::tempdir().unwrap();
+    let p = t.path().join("snapshot.json");
+    let mut v = graph();
+    assert!(
+        v["board"]["figures"]["items"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|f| f["terrain_id"] == known(json!("place.a")))
+    );
+    v["board"]["placements"]["items"][1]["evidence"]["source_refs"][0]["locator"] =
+        json!("<script>\n\u{1b}[31m [link](https://example.test)");
+    let c = context(&p, &v);
+    let original = fs::read(&p).unwrap();
+    for (target, from, result, phrase) in [
+        (
+            "place.b",
+            Some("place.b"),
+            "already_here",
+            "chosen starting point and target are the same terrain",
+        ),
+        (
+            "place.a",
+            None,
+            "already_here",
+            "recorded figures are already on this terrain",
+        ),
+        (
+            "place.a",
+            Some("place.b"),
+            "reachable",
+            "chosen starting point",
+        ),
+        (
+            "place.b",
+            Some("missing"),
+            "unobserved",
+            "chosen starting point has no recorded placement",
+        ),
+        (
+            "place.b",
+            Some("place.f"),
+            "non_terrain",
+            "chosen starting point is not terrain",
+        ),
+        (
+            "missing",
+            Some("place.a"),
+            "unobserved",
+            "target has no recorded placement",
+        ),
+        (
+            "place.f",
+            Some("place.a"),
+            "non_terrain",
+            "target is not terrain",
+        ),
+    ] {
+        let reply = c.reachable(target, from).unwrap();
+        let j = value(&reply);
+        let text = query::render_text(&reply);
+        assert_eq!(j["answer"]["result"], result);
+        assert_eq!(
+            j["answer"]["origin_mode"],
+            if from.is_some() { "explicit" } else { "shared" }
+        );
+        let mut args = vec![
+            "--root",
+            root().to_str().unwrap(),
+            "--snapshot",
+            p.to_str().unwrap(),
+            "reachable",
+            target,
+        ];
+        if let Some(from) = from {
+            args.extend(["--from", from]);
+        }
+        let o = cli(&args, t.path());
+        ok(&o);
+        assert_eq!(String::from_utf8(o.stdout).unwrap().trim_end(), text);
+        args.push("--json");
+        assert_eq!(cli_json(&args, t.path()), j);
+        assert!(text.to_lowercase().contains(phrase), "{text}");
+        assert!(!text.contains("<script>"));
+        assert!(!text.contains('\u{1b}'));
+        if from.is_some() {
+            assert!(!text.contains("Already on this terrain."));
+            assert!(!text.to_lowercase().contains("recorded figures are already"));
+            assert!(text.contains("Chosen starting point"));
+        }
+        if from == Some("missing") || from == Some("place.f") {
+            assert!(j["answer"]["target"].is_null());
+            assert!(text.contains("Target was not checked"));
+        }
+        if target == "place.b" && from == Some("place.b") {
+            assert_eq!(j["answer"]["origin"], "place.b");
+            assert_eq!(j["answer"]["target"], "place.b");
+            assert_eq!(j["answer"]["path"], json!(["place.b"]));
+            assert!(text.contains("Chosen starting point evidence"));
+            assert!(text.contains("&lt;script&gt;"));
+        }
+    }
+    assert_eq!(fs::read(&p).unwrap(), original);
+}

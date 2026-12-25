@@ -748,14 +748,27 @@ fn completeness(c: Completeness) -> &'static str {
     }
 }
 pub(super) fn render_route(a: &RouteAnswer) -> String {
+    let explicit = a.origin_mode == OriginMode::Explicit;
     let label = match a.result {
         RouteResult::NoExpedition => "No default expedition history is available.",
         RouteResult::OriginRequired => {
             "A shared origin is unconfirmed. Choose an explicit terrain with --from."
         }
-        RouteResult::Unobserved => "The selected origin or target has no recorded placement.",
-        RouteResult::NonTerrain => "The selected origin or target is not terrain.",
-        RouteResult::AlreadyHere => "Already on this terrain.",
+        RouteResult::Unobserved if a.origin.is_none() => {
+            "The chosen starting point has no recorded placement. Target was not checked."
+        }
+        RouteResult::Unobserved => "The target has no recorded placement.",
+        RouteResult::NonTerrain if a.target.is_none() => {
+            "The chosen starting point is not terrain. Target was not checked."
+        }
+        RouteResult::NonTerrain => "The target is not terrain.",
+        RouteResult::AlreadyHere if explicit => {
+            "The chosen starting point and target are the same terrain."
+        }
+        RouteResult::AlreadyHere => "The recorded figures are already on this terrain.",
+        RouteResult::Reachable if explicit => {
+            "A recorded open terrain chain connects the chosen starting point and target."
+        }
         RouteResult::Reachable => "A recorded open terrain chain connects the endpoints.",
         RouteResult::Blocked => "The complete recorded graph requires a blocked connection.",
         RouteResult::Unreachable => "No terrain chain exists in the complete recorded graph.",
@@ -772,8 +785,13 @@ pub(super) fn render_route(a: &RouteAnswer) -> String {
             .map(|v| literal(&v.0))
             .unwrap_or_else(|| "unknown".into())
     };
+    let origin_label = if explicit {
+        "Chosen starting point"
+    } else {
+        "Origin"
+    };
     lines.push(format!(
-        "Origin {} · target {}",
+        "{origin_label} {} · target {}",
         id(&a.origin),
         id(&a.target)
     ));
@@ -797,7 +815,12 @@ pub(super) fn render_route(a: &RouteAnswer) -> String {
         lines.push("The recorded chain includes inferred connections.".into());
     }
     for e in &a.origin_evidence {
-        lines.push(format!("Origin evidence · {}", evidence(e)));
+        let label = if explicit {
+            "Chosen starting point evidence"
+        } else {
+            "Figure evidence"
+        };
+        lines.push(format!("{label} · {}", evidence(e)));
     }
     if let Some(c) = a.coverage {
         lines.push(format!(
