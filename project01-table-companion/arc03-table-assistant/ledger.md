@@ -2,7 +2,7 @@
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
-| A01 | Rule, icon, action and printed odds lookups are useful and grounded | All IDs and cells, spoken aliases, ambiguous and missing controls, visual fallback | serious | Slice 01 | open | | |
+| A01 | Rule, icon, action and printed odds lookups are useful and grounded | All IDs and cells, spoken aliases, ambiguous and missing controls, visual fallback | serious | Slice 01 | open | [Slice01 assignment](slice01-rule-queries/cc-prompt.md), [ledger](slice01-rule-queries/ledger.md) | Open; proposed close awaits CDC review |
 | A02 | State and cards respect checkpoint scope and knowledge | Selected and latest vs source, partial history, unobserved and ambiguous identities | serious | Slice 02 | open | | |
 | A03 | Map and route answers reflect the observed graph | Inspect map, typed geometry, routes, blocked alternatives and uncertainty cases | serious | Slice 03 | open | | |
 | A04 | Consistent, read-only offline command contract | Actual seven-command release walkthrough, text and JSON, help and failure modes on clean and populated roots | serious | Integration | open | | |
