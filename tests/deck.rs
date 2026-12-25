@@ -95,6 +95,9 @@ fn recipe_and_cli_agree() {
         assert_eq!(j["answer"]["source_refs"][0]["printed_page"], 9);
         assert_eq!(j["answer"]["locations"]["draw"]["basis"], "unknown");
         assert_eq!(j["answer"]["locations"]["pending"]["basis"], "assumed_zero");
+        if players == 1 {
+            assert!(query::render_text(&book.deck(&r).unwrap()).contains("1 character +"));
+        }
         let o = cli_request(&r);
         success(&o);
         assert_eq!(serde_json::from_slice::<Value>(&o.stdout).unwrap(), j);
@@ -114,8 +117,10 @@ fn counts_adjustments_pending_and_inference() {
     let j = answer(&book, &r);
     assert_eq!(j["answer"]["result"], "shortage");
     assert_eq!(j["answer"]["difference"], -1);
+    assert!(query::render_text(&book.deck(&r).unwrap()).contains("1 card is missing."));
     r.draw = Some(38);
     assert_eq!(answer(&book, &r)["answer"]["difference"], 1);
+    assert!(query::render_text(&book.deck(&r).unwrap()).contains("1 extra card."));
     r.draw = Some(0);
     r.discard = Some(0);
     r.held = Some(0);

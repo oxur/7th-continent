@@ -399,23 +399,33 @@ pub(super) fn render(a: &DeckAnswer) -> String {
             a.known_total,
             expected.unwrap()
         ),
-        DeckResult::Shortage => format!(
-            "{} of {} accounted for. {} cards are missing.",
-            a.known_total,
-            expected.unwrap(),
-            -a.difference.unwrap()
-        ),
-        DeckResult::Excess => format!(
-            "{} of {} accounted for. {}{} extra cards.",
-            a.known_total,
-            expected.unwrap(),
-            if a.difference_is_lower_bound {
+        DeckResult::Shortage => {
+            let missing = -a.difference.unwrap();
+            let wording = if missing == 1 {
+                "1 card is missing".into()
+            } else {
+                format!("{missing} cards are missing")
+            };
+            format!(
+                "{} of {} accounted for. {wording}.",
+                a.known_total,
+                expected.unwrap()
+            )
+        }
+        DeckResult::Excess => {
+            let extra = a.difference.unwrap();
+            let qualifier = if a.difference_is_lower_bound {
                 "At least "
             } else {
                 ""
-            },
-            a.difference.unwrap()
-        ),
+            };
+            let noun = if extra == 1 { "card" } else { "cards" };
+            format!(
+                "{} of {} accounted for. {qualifier}{extra} extra {noun}.",
+                a.known_total,
+                expected.unwrap()
+            )
+        }
         DeckResult::Incomplete => format!(
             "{} of {} accounted for. Some locations remain unknown.",
             a.known_total,
@@ -431,13 +441,18 @@ pub(super) fn render(a: &DeckAnswer) -> String {
         ),
     }];
     if let Some(r) = &a.recipe {
+        let characters = if a.players == 1 {
+            "character"
+        } else {
+            "characters"
+        };
         let curses = if r.matching_curses == 1 {
             "Curse"
         } else {
             "Curses"
         };
         lines.push(format!(
-            "Opening · {} common Skills + {} Skills × {} characters + {} general death Curses + {} matching {curses} = {}.",
+            "Opening · {} common Skills + {} Skills × {} {characters} + {} general death Curses + {} matching {curses} = {}.",
             r.common_skills, r.skills_per_player, a.players, r.general_curses,
             r.matching_curses, r.opening_total
         ));
