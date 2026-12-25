@@ -193,6 +193,87 @@ fn tiers_normalization_and_unknowns() {
     );
 }
 
+fn assert_brief_witness(q: &str, text: &str, j: &Value) {
+    let answer = &j["answer"];
+    let conditions = answer["conditions"].as_array().unwrap();
+    let mut structured = answer["summary"].as_str().unwrap().to_owned();
+    for c in conditions {
+        structured.push(' ');
+        structured.push_str(c.as_str().unwrap());
+    }
+    let witnesses: &[&str] = match q {
+        "Curse" => &[
+            "Discard an ordinary deck-origin Curse to the Action Discard Pile",
+            "zero successes, cannot be kept and has no extra penalty",
+            "While the Action Deck has cards, the Discard Pile is face up",
+            "shuffle the discard face down",
+            "deck-origin Curse stays harmless even if revealed after exhaustion",
+            "Curse drawn or revealed from the discard with an empty deck ends play immediately",
+            "State life-force loss occurs before acquisition or replacement",
+            "Preventing acquisition also prevents that loss",
+        ],
+        "saving" => &[
+            "all figures share terrain and no action or mandatory action is pending",
+            "Preserve the saved ordering and restore the Past on resume",
+            "applicable adventure-ending action consequence causes collective loss if every character in the game was involved",
+            "Otherwise eliminate the involved characters",
+            "Independently, a Curse drawn or revealed from the Discard Pile while the Action Deck is empty ends play collectively",
+            "Joining immediately changes everyone's limits",
+            "Unseen effects remain unknown",
+        ],
+        "movement" => &[
+            "Move all involved figures",
+            "cost once",
+            "uninterrupted chain",
+            "does not move figures",
+        ],
+        "craft" => &[
+            "one durability",
+            "Direct durability loss destroys the item at zero immediately",
+            "top card",
+            "Missing resources",
+            "cannot combine",
+        ],
+        _ => panic!("unexpected witness"),
+    };
+    for witness in witnesses {
+        assert!(text.contains(witness), "{q} text missing {witness}");
+        assert!(structured.contains(witness), "{q} JSON missing {witness}");
+    }
+    assert!(!structured.contains("A collective ending requires"));
+    let primary = match q {
+        "Curse" => 17,
+        "saving" => 21,
+        "movement" => 19,
+        _ => 11,
+    };
+    assert_eq!(answer["source_refs"][0]["pdf_page"], primary);
+    let pages: Vec<_> = answer["source_refs"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| r["pdf_page"].as_u64().unwrap())
+        .collect();
+    match q {
+        "saving" => {
+            assert!(pages.contains(&9) && pages.contains(&22));
+        }
+        "Curse" => {
+            assert!(pages.contains(&18) && pages.contains(&16));
+        }
+        "craft" => {
+            assert!(
+                answer["source_refs"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .any(|r| r["pdf_page"] == 17 && r["locator"] == "Lower item durability")
+            );
+        }
+        _ => {}
+    }
+}
+
 #[test]
 fn grounded_short_answers_and_frames() {
     let b = RuleBook::load(root()).unwrap();
@@ -204,16 +285,6 @@ fn grounded_short_answers_and_frames() {
                 "cost once",
                 "uninterrupted chain",
                 "does not move figures",
-            ],
-        ),
-        (
-            "Curse",
-            vec![
-                "deck-origin Curse",
-                "zero successes",
-                "discard-origin Curse",
-                "ends play",
-                "before acquisition",
             ],
         ),
         (
@@ -235,15 +306,6 @@ fn grounded_short_answers_and_frames() {
                 "cannot combine",
             ],
         ),
-        (
-            "saving",
-            vec![
-                "Suspend formally",
-                "no action",
-                "collective ending",
-                "limits",
-            ],
-        ),
     ] {
         let r = b.rules(q).unwrap();
         assert_eq!(r.status, Status::Answered, "{q}");
@@ -261,6 +323,12 @@ fn grounded_short_answers_and_frames() {
         assert_eq!(j["answer"]["kind"], "rule");
         assert!(text.contains(j["answer"]["summary"].as_str().unwrap()));
         assert!(j["answer"]["source_refs"][0]["locator"].is_string());
+    }
+    for q in ["Curse", "saving", "movement", "craft"] {
+        let r = b.rules(q).unwrap();
+        let text = query::render_text(&r);
+        let j: Value = serde_json::from_str(&query::render_json(&r).unwrap()).unwrap();
+        assert_brief_witness(q, &text, &j);
     }
     for (id, phrase) in [
         ("action.fight", "white action square"),
@@ -393,6 +461,29 @@ fn private_files_are_optional_and_never_validated() {
     fs::create_dir_all(root.join(".local/rulebook/crops")).unwrap();
     fs::create_dir_all(root.join(".local/rulebook/pages")).unwrap();
     fs::create_dir_all(root.join("expedition")).unwrap();
+    {
+        let visual_fixture = fixture();
+        let root = visual_fixture.path();
+        fs::create_dir_all(root.join(".local/rulebook/pages")).unwrap();
+        let b = RuleBook::load(root).unwrap();
+        for page in [9, 11, 17, 19, 21, 22] {
+            fs::write(
+                root.join(format!(".local/rulebook/pages/page-{page:02}.png")),
+                b"synthetic",
+            )
+            .unwrap();
+        }
+        for (q, page) in [("Curse", 17), ("saving", 21), ("movement", 19)] {
+            let r = b.rules(q).unwrap();
+            let Some(Answer::Rule(a)) = r.answer else {
+                panic!("expected rule")
+            };
+            assert_eq!(
+                a.details.visual_routes.first(),
+                Some(&format!(".local/rulebook/pages/page-{page:02}.png"))
+            );
+        }
+    }
     fs::write(root.join(".local/rulebook/manifest.json"), b"invalid").unwrap();
     fs::write(root.join("expedition/history.json"), b"invalid").unwrap();
     fs::write(
@@ -501,6 +592,13 @@ fn binary_contract_and_exit_codes() {
             .unwrap()
             .contains("Move all involved figures")
     );
+    for q in ["Curse", "saving", "movement", "craft"] {
+        let plain = run(&["--root", path, "rules", q], t.path());
+        success(&plain);
+        let text = String::from_utf8(plain.stdout).unwrap();
+        let j = output_json(&run(&["--root", path, "--json", "rules", q], t.path()));
+        assert_brief_witness(q, &text, &j);
+    }
     for args in [
         &["--help"][..],
         &["--version"],

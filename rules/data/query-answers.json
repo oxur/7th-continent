@@ -106,11 +106,18 @@
     },
     {
       "conditions": [
-        "Track each card's origin across exhaustion. When the deck empties, shuffle the discard face down and draw the remainder from it.",
+        "While the Action Deck has cards, the Discard Pile is face up. When the deck empties, shuffle the discard face down and draw the remainder from it.",
+        "Track each card's origin. A deck-origin Curse stays harmless even if revealed after exhaustion. A Curse drawn or revealed from the discard with an empty deck ends play immediately.",
         "State life-force loss occurs before acquisition or replacement. Preventing acquisition also prevents that loss."
       ],
       "id": "rule.states-and-life-force",
       "source_refs": [
+        {
+          "locator": "Drawing and discarding",
+          "pdf_page": 17,
+          "printed_page": 17,
+          "source_id": "rulebook-en-2017"
+        },
         {
           "locator": "Action cards",
           "pdf_page": 6,
@@ -130,19 +137,13 @@
           "source_id": "rulebook-en-2017"
         },
         {
-          "locator": "Drawing and discarding",
-          "pdf_page": 17,
-          "printed_page": 17,
-          "source_id": "rulebook-en-2017"
-        },
-        {
           "locator": "Deck exhaustion",
           "pdf_page": 18,
           "printed_page": 18,
           "source_id": "rulebook-en-2017"
         }
       ],
-      "summary": "An ordinary deck-origin Curse has zero successes, cannot be kept and has no extra penalty. A discard-origin Curse with an empty deck ends play."
+      "summary": "Discard an ordinary deck-origin Curse to the Action Discard Pile. It has zero successes, cannot be kept and has no extra penalty."
     },
     {
       "conditions": [
@@ -152,15 +153,15 @@
       "id": "rule.exploration-and-movement",
       "source_refs": [
         {
-          "locator": "Open a space",
-          "pdf_page": 18,
-          "printed_page": 18,
-          "source_id": "rulebook-en-2017"
-        },
-        {
           "locator": "Move to reachable terrain",
           "pdf_page": 19,
           "printed_page": 19,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Open a space",
+          "pdf_page": 18,
+          "printed_page": 18,
           "source_id": "rulebook-en-2017"
         }
       ],
@@ -186,6 +187,12 @@
           "source_id": "rulebook-en-2017"
         },
         {
+          "locator": "Lower item durability",
+          "pdf_page": 17,
+          "printed_page": 17,
+          "source_id": "rulebook-en-2017"
+        },
+        {
           "locator": "Combine and use",
           "pdf_page": 20,
           "printed_page": 20,
@@ -203,21 +210,22 @@
     {
       "conditions": [
         "Preserve the saved ordering and restore the Past on resume.",
-        "A collective ending requires all characters to be involved; eliminate only the involved subset otherwise. Joining immediately changes everyone's limits.",
+        "An applicable adventure-ending action consequence causes collective loss if every character in the game was involved. Otherwise eliminate the involved characters.",
+        "Independently, a Curse drawn or revealed from the Discard Pile while the Action Deck is empty ends play collectively. Joining immediately changes everyone's limits.",
         "Consult the physical setup card for an optional mode. Unseen effects remain unknown."
       ],
       "id": "rule.saving-and-endings",
       "source_refs": [
         {
-          "locator": "Optional modes",
-          "pdf_page": 9,
-          "printed_page": 9,
-          "source_id": "rulebook-en-2017"
-        },
-        {
           "locator": "Suspend and Resume",
           "pdf_page": 21,
           "printed_page": 21,
+          "source_id": "rulebook-en-2017"
+        },
+        {
+          "locator": "Optional modes",
+          "pdf_page": 9,
+          "printed_page": 9,
           "source_id": "rulebook-en-2017"
         },
         {
