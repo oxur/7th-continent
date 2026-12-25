@@ -313,3 +313,137 @@ fn real_cli_status_help_and_private_output() {
     assert_eq!(fs::read(&r).unwrap(), report);
     assert_eq!(files(dir.path()), ["h.json", "resume.md"]);
 }
+
+fn report_pair(a: Value, mut b: Value) -> String {
+    b["snapshot_id"] = json!("snapshot.followup");
+    b["session_date"] = json!("2040-03-02");
+    let first = parse(&a);
+    let second = parse(&b);
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("history.json");
+    history::create_history(&path, &first, root()).unwrap();
+    let history = history::append_snapshot(&path, &second, root()).unwrap();
+    history::render_report(&history, None).unwrap()
+}
+
+fn change_section(report: &str) -> &str {
+    report
+        .split_once("## Changes in recorded knowledge")
+        .unwrap()
+        .1
+        .split_once("## Source catalogue changes")
+        .unwrap()
+        .0
+}
+
+#[test]
+fn provenance_only_updates_do_not_claim_changed_facts() {
+    let a = value("complete");
+    let mut b = a.clone();
+    b["cards"][0]["evidence"]["note"] = json!("A second observation");
+    let report = report_pair(a, b);
+    let changes = change_section(&report);
+    assert!(changes.contains("No factual or coverage differences"));
+    assert!(!changes.contains("knowledge changed"));
+    let evidence = report.split_once("## Evidence updates").unwrap().1;
+    assert!(evidence.contains("Card card.a · evidence updated"));
+    assert!(evidence.contains("A second observation"));
+}
+
+#[test]
+fn same_text_reference_and_link_changes_are_visible() {
+    let a = value("complete");
+    let mut b = a.clone();
+    b["decisions"][0]["number_refs"] = json!([{"number":"008","role":"hidden"}]);
+    let report = report_pair(a.clone(), b);
+    let changes = change_section(&report);
+    assert!(changes.contains("041 (Terrain)") && changes.contains("008 (Hidden)"));
+    assert!(changes.contains("Consider the recorded route"));
+    let mut b = a.clone();
+    b["decisions"][0]["card_ids"] = json!(["card.b"]);
+    b["decisions"][0]["rule_ids"] = json!(["rule.setup-and-limits"]);
+    let report = report_pair(a, b);
+    let changes = change_section(&report);
+    assert!(changes.contains("cards [card.a]") && changes.contains("cards [card.b]"));
+    assert!(changes.contains("rule.setup-and-limits"));
+}
+
+#[test]
+fn pile_counts_faces_and_group_ownership_are_visible() {
+    let mut a = value("complete");
+    a["piles"]["discard"]["cards"]["completeness"] = json!("partial");
+    let mut b = a.clone();
+    b["piles"]["discard"]["count"] = json!({"status":"known","value":2});
+    b["piles"]["discard"]["face"] = json!({"status":"known","value":"down"});
+    let group = b["players"][0]["inventory"]["items"]
+        .as_array_mut()
+        .unwrap()
+        .remove(0);
+    b["players"][1]["inventory"]["items"]
+        .as_array_mut()
+        .unwrap()
+        .push(group);
+    let moved = &mut b["players"][1]["inventory"]["items"][1];
+    moved["cards"]["items"] = json!(["card.j", "card.i"]);
+    moved["top_card"] = json!({"status":"known","value":"card.j"});
+    moved["durability"] = json!({"status":"known","value":4});
+    let report = report_pair(a, b);
+    let changes = change_section(&report);
+    assert!(changes.contains("count 1 · face Up") && changes.contains("count 2 · face Down"));
+    assert!(changes.contains("owner player.p") && changes.contains("owner player.q"));
+    assert!(changes.contains("top card.i") && changes.contains("top card.j"));
+    assert!(changes.contains("durability 3") && changes.contains("durability 4"));
+}
+
+#[test]
+fn overview_resolves_selected_identities_before_evidence() {
+    let mut a = value("complete");
+    for (id, title) in [
+        ("card.a", "Amber shore"),
+        ("card.b", "Cobalt ridge"),
+        ("card.hand", "Compass"),
+        ("card.p", "Pioneer"),
+    ] {
+        let card = a["cards"]
+            .as_array_mut()
+            .unwrap()
+            .iter_mut()
+            .find(|c| c["id"] == id)
+            .unwrap();
+        card["title"] = json!({"status":"known","value":title});
+    }
+    let mut b = a.clone();
+    b["board"]["figures"]["items"][1]["terrain_id"] =
+        json!({"status":"unknown","reason":"Outside the sketch"});
+    b["players"][0]["hand"]["completeness"] = json!("partial");
+    b["decisions"]
+        .as_array_mut()
+        .unwrap()
+        .retain(|d| d["kind"] != "unresolved");
+    let mut house = b["decisions"][0].clone();
+    house["id"] = json!("decision.house");
+    house["kind"] = json!("observation");
+    house["text"] = json!("If alternating, Cobalt decides next");
+    house["evidence"]["basis"] = json!("house_convention");
+    b["decisions"].as_array_mut().unwrap().push(house);
+    let report = report_pair(a, b);
+    let overview = report
+        .split_once("## Detailed records and evidence")
+        .unwrap()
+        .0;
+    assert!(
+        overview.contains("Amber · on Amber shore") && overview.contains("Cobalt · on unknown")
+    );
+    assert!(overview.contains("Pioneer") && overview.contains("Compass (023) (partial)"));
+    assert!(
+        overview.contains("If alternating, Cobalt decides next")
+            && overview.contains("Consider the recorded route")
+    );
+    assert!(overview.contains("1 earlier unresolved"));
+    assert!(
+        !overview.contains("source.demo")
+            && !overview.contains("rule.exploration")
+            && !overview.contains("SHA-256")
+    );
+    assert!(report.contains("A future reference remains hidden"));
+}

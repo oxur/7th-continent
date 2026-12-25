@@ -21,7 +21,7 @@ cargo run --offline --locked --bin rules-tool -- history-append --history expedi
 cargo run --offline --locked --bin rules-tool -- history-report --history expedition/history.json --output expedition/resume.md
 ```
 
-Open the report directly to review the latest checkpoint, current options and earlier unresolved observations. To select an earlier record, pass its exact snapshot ID with `--snapshot ID` and choose a new output path. For a new session, write and validate a new snapshot, then append it. Earlier records remain intact. Dates must be nondecreasing and IDs unique. Same-day records follow append order.
+Open the report directly for the compact table overview, current options and historical unresolved cue. Detailed records, provenance and changes follow. The change section separates factual differences from evidence updates and source catalogue changes. To select an earlier record, pass its exact snapshot ID with `--snapshot ID` and choose a new output path. For a new session, write and validate a new snapshot, then append it. Earlier records remain intact. Dates must be nondecreasing and IDs unique. Same-day records follow append order.
 
 ```sh
 cargo run --offline --locked --bin rules-tool -- validate-snapshot --snapshot expedition/snapshots/session-003.json
