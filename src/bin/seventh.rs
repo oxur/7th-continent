@@ -1,6 +1,6 @@
 //! Read-only table queries over the checked reference.
 use clap::{Parser, Subcommand};
-use seventh_rules::query::{self, QueryError, RuleBook};
+use seventh_rules::query::{self, ExpeditionContext, ExpeditionInput, QueryError, RuleBook};
 use std::{
     io::{self, Write},
     path::PathBuf,
@@ -16,6 +16,15 @@ struct Cli {
     /// Print one versioned JSON reply.
     #[arg(long, global = true)]
     json: bool,
+    /// Read an explicit expedition history.
+    #[arg(long, global = true, conflicts_with = "snapshot")]
+    history: Option<PathBuf>,
+    /// Read a standalone expedition snapshot.
+    #[arg(long, global = true, conflicts_with_all = ["history", "checkpoint"])]
+    snapshot: Option<PathBuf>,
+    /// Select an exact history checkpoint ID.
+    #[arg(long, global = true)]
+    checkpoint: Option<String>,
     #[command(subcommand)]
     command: Command,
 }
@@ -34,6 +43,14 @@ enum Command {
         #[arg(required = true, num_args = 1..)]
         query: Vec<String>,
     },
+    /// Show the selected checkpoint's recorded state.
+    State,
+    /// Find a recorded physical card or numbered reference.
+    Card {
+        /// Physical ID, three-digit number or recorded title.
+        #[arg(required = true, num_args = 1..)]
+        query: Vec<String>,
+    },
     /// Look up a printed chance.
     Odds {
         /// Number of cards drawn.
@@ -45,12 +62,68 @@ enum Command {
     },
 }
 
+fn usage(detail: &str) -> QueryError {
+    QueryError::InvalidInput {
+        detail: detail.into(),
+    }
+}
+
 fn run(cli: Cli) -> Result<String, QueryError> {
-    let book = RuleBook::load(&cli.root)?;
-    let reply = match cli.command {
-        Command::Rules { query } => book.rules(&query.join(" "))?,
-        Command::Icon { query } => book.icon(&query.join(" "))?,
-        Command::Odds { cards, stars } => book.odds(cards, stars),
+    let has_selector = cli.history.is_some() || cli.snapshot.is_some() || cli.checkpoint.is_some();
+    let stateful = matches!(&cli.command, Command::State | Command::Card { .. });
+    if has_selector && !stateful {
+        return Err(usage("expedition selectors apply only to state and card"));
+    }
+    if cli
+        .history
+        .as_ref()
+        .is_some_and(|p| p.as_os_str().is_empty())
+        || cli
+            .snapshot
+            .as_ref()
+            .is_some_and(|p| p.as_os_str().is_empty())
+        || cli.checkpoint.as_ref().is_some_and(|s| s.trim().is_empty())
+        || (cli.snapshot.is_some() && (cli.history.is_some() || cli.checkpoint.is_some()))
+    {
+        return Err(usage("invalid expedition selectors"));
+    }
+    if let Command::Card { query } = &cli.command {
+        let q = query.join(" ");
+        let q = q.trim();
+        if !q.chars().any(char::is_alphanumeric)
+            || (q.chars().all(char::is_numeric)
+                && !(q.len() == 3 && q.bytes().all(|b| b.is_ascii_digit())))
+        {
+            return Err(usage("enter a card ID, title or three ASCII digits"));
+        }
+    }
+    let reply = if stateful {
+        let input = if let Some(path) = &cli.snapshot {
+            ExpeditionInput::Snapshot { path }
+        } else if let Some(path) = &cli.history {
+            ExpeditionInput::History {
+                path,
+                checkpoint: cli.checkpoint.as_deref(),
+            }
+        } else {
+            ExpeditionInput::Default {
+                checkpoint: cli.checkpoint.as_deref(),
+            }
+        };
+        let context = ExpeditionContext::load(&cli.root, input)?;
+        match cli.command {
+            Command::State => context.state(),
+            Command::Card { query } => context.card(&query.join(" "))?,
+            _ => unreachable!(),
+        }
+    } else {
+        let book = RuleBook::load(&cli.root)?;
+        match cli.command {
+            Command::Rules { query } => book.rules(&query.join(" "))?,
+            Command::Icon { query } => book.icon(&query.join(" "))?,
+            Command::Odds { cards, stars } => book.odds(cards, stars),
+            _ => unreachable!(),
+        }
     };
     if cli.json {
         query::render_json(&reply)

@@ -1,5 +1,7 @@
 //! Read-only, grounded table queries over the checked public reference.
 use crate::{ValidationError, data};
+mod expedition;
+pub use expedition::*;
 use serde::{Deserialize, Serialize};
 use std::{
     collections::BTreeSet,
@@ -8,7 +10,7 @@ use std::{
 };
 
 /// Errors loading or querying the public reference.
-#[derive(Debug, thiserror::Error)]
+#[derive(thiserror::Error)]
 #[non_exhaustive]
 pub enum QueryError {
     /// Public reference validation failed.
@@ -33,6 +35,26 @@ pub enum QueryError {
         /// Description without the original input.
         detail: String,
     },
+    /// An explicit or default history could not be validated.
+    #[error("invalid or inaccessible expedition history")]
+    History {
+        /// Underlying private history error.
+        #[source]
+        source: crate::history::HistoryError,
+    },
+    /// An explicit snapshot could not be validated.
+    #[error("invalid or inaccessible expedition snapshot")]
+    Expedition {
+        /// Underlying private snapshot error.
+        #[source]
+        source: crate::expedition::ExpeditionError,
+    },
+    /// The requested selection cannot be used.
+    #[error("invalid expedition selection")]
+    Selection {
+        /// Non-private description of the selection failure.
+        detail: String,
+    },
     /// JSON serialization failed.
     #[error("JSON: {source}")]
     Json {
@@ -40,6 +62,12 @@ pub enum QueryError {
         #[source]
         source: serde_json::Error,
     },
+}
+
+impl fmt::Debug for QueryError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "QueryError({self})")
+    }
 }
 
 /// Operation represented by a reply.
@@ -52,6 +80,10 @@ pub enum Command {
     Icon,
     /// A printed odds lookup.
     Odds,
+    /// A selected checkpoint projection.
+    State,
+    /// An observed card or reference lookup.
+    Card,
 }
 
 /// Resolution status.
@@ -76,6 +108,8 @@ pub enum CandidateKind {
     Icon,
     /// Action picture.
     Action,
+    /// Recorded physical card.
+    Card,
 }
 
 /// An exact citation from the checked source data.
@@ -103,7 +137,7 @@ impl From<&data::Reference> for SourceRef {
 }
 
 /// A possible match when a query is ambiguous.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Clone, PartialEq, Serialize)]
 pub struct Candidate {
     /// Stable record ID.
     pub id: String,
@@ -113,6 +147,24 @@ pub struct Candidate {
     pub label: String,
     /// Checkout-relative reference path.
     pub reference_path: String,
+    /// Scoped observation for a physical-card candidate.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub observation: Option<CardObservation>,
+}
+
+impl fmt::Debug for Candidate {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        if self.kind == CandidateKind::Card {
+            f.write_str("Candidate(Card)")
+        } else {
+            f.debug_struct("Candidate")
+                .field("id", &self.id)
+                .field("kind", &self.kind)
+                .field("label", &self.label)
+                .field("reference_path", &self.reference_path)
+                .finish()
+        }
+    }
 }
 
 /// Shared fields of every answer.
@@ -207,7 +259,7 @@ pub struct OddsAnswer {
 }
 
 /// A typed answer, serialized with a kind tag.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum Answer {
     /// Rule topic.
@@ -218,10 +270,14 @@ pub enum Answer {
     Action(ActionAnswer),
     /// Printed odds.
     Odds(OddsAnswer),
+    /// Selected checkpoint state.
+    State(Box<StateAnswer>),
+    /// Recorded card or number reference.
+    Card(Box<CardAnswer>),
 }
 
 /// Versioned reply shared by the library and CLI.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct Reply {
     /// Wire schema version.
     pub schema_version: u32,
@@ -355,7 +411,7 @@ impl RuleBook {
                     path: "rules/data/actions.json".into(),
                 }))
                 .collect(),
-            Command::Odds => Vec::new(),
+            Command::Odds | Command::State | Command::Card => Vec::new(),
         }
     }
 
@@ -419,6 +475,7 @@ impl RuleBook {
 
     fn answer(&self, entry: &Entry<'_>) -> Option<Answer> {
         match entry.kind {
+            CandidateKind::Card => None,
             CandidateKind::Rule => {
                 let r = self.data.topics.iter().find(|r| r.id == entry.id)?;
                 let b = self.briefs.records.iter().find(|b| b.id == entry.id)?;
@@ -538,6 +595,7 @@ impl RuleBook {
                         kind: e.kind,
                         label: e.label.into(),
                         reference_path: e.path.clone(),
+                        observation: None,
                     })
                     .collect();
             }
@@ -616,9 +674,22 @@ impl RuleBook {
 
 /// Render a concise answer suitable for the table.
 pub fn render_text(reply: &Reply) -> String {
+    match &reply.answer {
+        Some(Answer::State(a)) => return expedition::render_state(a),
+        Some(Answer::Card(a)) => return expedition::render_card(a),
+        _ if reply
+            .candidates
+            .first()
+            .is_some_and(|c| c.kind == CandidateKind::Card) =>
+        {
+            return expedition::render_candidates(&reply.candidates);
+        }
+        _ => {}
+    }
     let mut lines = Vec::new();
     let mut extra: Vec<&str> = Vec::new();
     let details = match reply.answer.as_ref() {
+        Some(Answer::State(_) | Answer::Card(_)) => unreachable!(),
         Some(Answer::Rule(a)) => {
             extra.extend(a.conditions.iter().map(String::as_str));
             Some(&a.details)

@@ -45,6 +45,7 @@ fn id_set(reply: &Reply) -> Vec<String> {
         Some(Answer::Icon(a)) => vec![a.details.id.clone()],
         Some(Answer::Action(a)) => vec![a.details.id.clone()],
         Some(Answer::Odds(a)) => vec![a.details.id.clone()],
+        Some(_) => panic!("unexpected expedition answer for a rule lookup"),
         None => reply.candidates.iter().map(|c| c.id.clone()).collect(),
     }
 }

@@ -34,5 +34,35 @@ data failures exit 1 with a diagnostic on stderr. Queries make no writes.
 
 For the source and limits, see the [quick reference](../rules/quick-reference.md),
 [icon key](../rules/icons.md), [data contract](../rules/data/README.md) and
-[visual guide](../rules/visual-guide.md). Private history is never loaded by
-these queries. Players decide what happens.
+[visual guide](../rules/visual-guide.md). Public rule, icon and odds queries never load private history. Players decide
+what happens.
+
+## Recorded state and cards
+
+```sh
+cargo run --offline --locked --bin seventh -- state
+cargo run --offline --locked --bin seventh -- card 017
+cargo run --offline --locked --bin seventh -- --snapshot examples/expedition/partial.json state
+```
+
+State and card read `expedition/history.json` under the selected root by
+default. An absent default gives an unknown answer. Use `--history PATH` for
+an explicit history, optionally with `--checkpoint ID` for an exact earlier
+entry. Use `--snapshot PATH` for a standalone snapshot with no earlier
+history. Explicit paths are relative to the working directory. These global
+selectors work before or after the command and are restricted to state and
+card. Snapshot cannot be combined with history or checkpoint.
+
+Card queries accept a physical ID, an exact three-ASCII-digit number or a
+recorded title. Multiple physical matches remain ambiguous. A number in a
+decision may be a reference without an observed card. No hidden deck is
+searched. State separates current observations and conventions from earlier
+unresolved questions. Unknown, partial and conflicted records remain so.
+Book citations provide rule context. Recorded evidence has its own source
+metadata, which is never opened as a path.
+
+Use `--json` for typed schema-1 output. Keep real inputs and output private.
+Malformed or missing explicit inputs and missing checkpoints exit 1. Invalid
+selectors and numeric query forms exit 2. Unknown and ambiguous answers exit 0.
+Queries do not modify the history. See the [history guide](expedition-history.md)
+for creating and appending records.
