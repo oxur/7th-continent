@@ -431,10 +431,13 @@ pub(super) fn render(a: &DeckAnswer) -> String {
             a.known_total,
             expected.unwrap()
         ),
-        DeckResult::DrawInferred => format!(
-            "Expected draw pile {} cards, inferred from the other counts. This is not an independent check.",
-            a.locations.draw.value.unwrap()
-        ),
+        DeckResult::DrawInferred => {
+            let draw = a.locations.draw.value.unwrap();
+            let noun = if draw == 1 { "card" } else { "cards" };
+            format!(
+                "Expected draw pile {draw} {noun}, inferred from the other counts. This is not an independent check."
+            )
+        }
         DeckResult::UnsupportedMode => format!(
             "No verified recipe for mode {}. Check the setup instructions before comparing counts.",
             literal(&a.mode)

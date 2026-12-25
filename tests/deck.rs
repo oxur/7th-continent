@@ -146,6 +146,8 @@ fn counts_adjustments_pending_and_inference() {
         json!({"value":37,"basis":"inferred"})
     );
     assert!(j["answer"]["counted_total"].is_null() && j["answer"]["difference"].is_null());
+    r.discard = Some(46);
+    assert!(query::render_text(&book.deck(&r).unwrap()).contains("Expected draw pile 1 card,"));
     r.discard = Some(47);
     assert_eq!(answer(&book, &r)["answer"]["locations"]["draw"]["value"], 0);
     r.draw = Some(0);
