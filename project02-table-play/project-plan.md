@@ -1,7 +1,7 @@
 ---
 project: project02-table-play
-status: proposed
-version: 1.1
+status: active
+version: 1.2
 depends-on: [project01-table-companion]
 blocks: []
 related: [oxur/7th-continent]
@@ -9,7 +9,7 @@ related: [oxur/7th-continent]
 
 # Project 02 · Keep the game moving
 
-**Proposed · v1.1 · 2026-12-25.** [Design](design.md) · [Acceptance ledger](ledger.md) · [Project 01 closeout](../project01-table-companion/closing-report.md)
+**Active · v1.2 · 2026-12-25.** [Design](design.md) · [Acceptance ledger](ledger.md) · [Project 01 closeout](../project01-table-companion/closing-report.md)
 
 The offline companion already makes a session easier to resume. The long interruptions came when we needed to reconcile a real deck, describe a picture without knowing its name, or combine several replies to decide what to do. The next release should answer those questions in the words players use. The most useful answer often ends with one specific thing to check on the table.
 
@@ -30,7 +30,7 @@ The same total could include an Advanced Skill acquired legitimately later. Ask 
 | 03 · Find a ruling by sight | Ask about a drawing or a rule in ordinary language. Distinguish similar symbols and show the condition that changes the ruling. | Existing `rules` and `icon`, reference data, validation and visual guide. Uses checked printed sources and the [example questions](design.md#questions-in-the-players-words). Can proceed independently of deck arithmetic. |
 | 04 · Resume and choose | See where everyone is, what is recorded here, where we can walk and what needs checking. Keep estimates visible beside the figures they qualify. | `state`, `card`, `map`, `reachable` and the exported resume. Uses selected checkpoint evidence and existing terrain links. No new save format assumed. |
 
-Order reflects the proposed priority. Each increment includes help, offline examples, text and JSON, tests and review. No arc is active. Plan each in detail when it comes up. The first deck comparison leads directly to the next question, “What does one more card buy us?” Prioritise that comparison over extra catalogue work. Keep the existing printed lookup intact and make modelled results opt-in.
+Order reflects the proposed priority. Each increment includes help, offline examples, text and JSON, tests and review. [Arc 01](arc01-deck/arc-plan.md) is active. Arcs 02–04 remain proposed. Plan each in detail when it comes up. The first deck comparison leads directly to the next question, “What does one more card buy us?” Prioritise that comparison over extra catalogue work. Keep the existing printed lookup intact and make modelled results opt-in.
 
 ## Definition of done
 
@@ -40,11 +40,12 @@ Keep the accepted seven commands usable, preserve existing saved records and kee
 
 ## Authority and status
 
-Planning only. Source baseline `main` at `046fd98`, planning baseline `628ebad`. Project 01 stays closed. Keep this proposal in the planning worktree and all actual game records, photos and playtest notes private. No staffing, autonomous run, source edits, integration or publication requested.
+Duncan selected the same Autonomous Mode as [Project 01](../project01-table-companion/project-plan.md) and explicitly limited this run to **Arc 01 only** on 2026-12-25. Stop at the independent arc verdict. No later arc, merge, publication or push. Project acceptance stays with Duncan. Preserve the accepted source baseline `046fd98`, the planning base `628ebad` and the private records in main.
 
-If opened under the default two-contributor workflow, CDC owns planning and independent review, CC implements in a separate source worktree, and Duncan decides scope changes and final acceptance. Record the actual assignments before starting. Keep slice reviews in `cdc-verification.md` and project evidence in the ledger and eventual closing report. Revisit any change to compatibility, supported editions or privacy with Duncan before committing to it.
+Sofie leads design, manages scope and independently checks the arc. Resume the same OpenAI Codex contexts and requested settings. CDC (`/root/cdc`, gpt-6.1-sol High) owns technical planning, CC assignments, independent slice review, integration review and retrospectives. CC (`/root/cc`, gpt-6-luna High) implements and tests. No substitutions or CRC. Settings are the recorded team selection, with no separate runtime attestation. Use the [arc preflight](arc01-deck/arc-plan.md) for ownership and gates.
 
 ## Version history
 
 - v1.0 · 2026-12-25 · Proposed four increments from the first live playtest. All acceptance rows remain open.
 - v1.1 · 2026-12-25 · Duncan endorsed expanding the probability table. Proposed moving draw decisions from fourth to second, after the deck check. Added P08–P09 for exact modelling and limits. The model design and order are proposals. Implementation remains unopened.
+- v1.2 · 2026-12-25 · Duncan opened only Arc 01 with the previous team. Local commits and independent checks included. All subsequent arcs held.

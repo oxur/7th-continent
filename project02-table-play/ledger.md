@@ -1,8 +1,8 @@
 # Project 02 · Acceptance
 
-**Proposed · 0 of 9 accepted.** [Project plan](project-plan.md) · [Design](design.md)
+**Active · 0 of 9 accepted.** [Project plan](project-plan.md) · [Design](design.md)
 
-Run the consumer checks against an identified release revision. Use synthetic records and preserve the actual replies, observed misses and corrected attempts. CDC independently reproduces P01–P06 and P08–P09 under the proposed workflow. P07 belongs to Duncan. No implementation evidence has been collected.
+Run the consumer checks against an identified release revision. Use synthetic records and preserve the actual replies, observed misses and corrected attempts. CDC independently reproduces P01–P06 and P08–P09 as each arc is authorised. P07 belongs to Duncan. No implementation evidence has been collected.
 
 | ID | Criterion | How to verify | Significance | Origin | Status | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -20,3 +20,4 @@ Run the consumer checks against an identified release revision. Use synthetic re
 
 - 2026-12-25 · Planning draft only. Priority and command shapes remain proposals.
 - 2026-12-25 · Added P08 and P09 after Duncan endorsed expanded probability modelling. P05 retains the original printed-table and tally obligations. P07 remains the final acceptance decision.
+- 2026-12-25 · Arc 01 opened for P01 and P02 with affected P06 checks. [Arc ledger](arc01-deck/ledger.md). P03–P09 remain open at project scale.
