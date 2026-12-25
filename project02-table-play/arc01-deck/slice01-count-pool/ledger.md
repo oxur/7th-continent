@@ -10,3 +10,5 @@ Six rows open. CC proposed-done requires CDC independent disposition; all inputs
 | D04 | Invalid input and private data are handled safely | Negative/overflow/range/selector/root errors, broken-private sentinels and no writes | serious | A05 | open | Pending |
 | D05 | Consumers preserve old contracts and state count limits | Real text/JSON/help/docs, no identity certification, only intentional setup changes | serious | A06 | open | Pending |
 | D06 | Exact native delivery and attributable review packet | All65 prior checks, current/MSRV/fresh archive, timely intake/self-review and named commit | correctness-grade | A07 | open | Pending |
+
+2026-12-25 · Sofie's additive D05/A06 review emphasis: ordinary output compact and result-first, no repeated assumption/sorting paragraphs; inspect real replies and retain detailed help plus precise status/provenance. Relayed to CC within existing scope; no new row or threshold.
