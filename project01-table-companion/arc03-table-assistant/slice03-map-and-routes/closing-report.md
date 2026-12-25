@@ -1,203 +1,94 @@
-# Arc03 Slice03 CC closing report
+# Arc03 Slice03 Correction01 · CC closing report
 
-## Intake before implementation
+## Corrective intake before source edits
 
-Planning 7940257ec9849506ce67922aa8b92325e0cc3b8e and source
-9450ecbcccca0d4ab280bc392182bec6175e6a80 on
-project01/arc03-table-assistant were checked. Source was clean. The immutable
-prompt, sibling plan/ledger, project and Arc03 plans/ledgers, Slice02 CDC
-verification/retrospective, source instructions, README, query guide,
-expedition format, movement topic and query/CLI modules were read. Core
-expedition definitions and validation, history selection and write APIs,
-and relevant production test helpers were inspected. The two fictional
-snapshots' complete board, player, card and source projections and movement
-topic source rows were inspected separately. The 133-file private inventory
-matched the accepted preceding slice. Actual custody is recorded privately.
+Planning a6391d65e0c8c1dc2002ee2e73006c55254158e4 and clean source 624ce1070bd96a4b66722674b61ede3eabee1057 on the assigned branch were verified. The correction prompt digest is 712afe7f9b459edc13be3f29712138be51e75022a14e3ca92e4adb303491cf65.
 
-The collaboration-framework and Rust entrypoints and project-management
-wayfinder were loaded. Previously completed role/Autonomous/closure and Rust
-TD05/06, EH04/22, DC05/08 and CLI05/26/27/35/37/55/56 coverage is retained from
-the preceding unchanged assignment. The prompt-authoring intake and readiness
-sections and new performance PF01/05/23 sections were loaded for this slice.
-The initially truncated combined guide output was recovered in bounded reads
-for the required sections. No planning writes or new dependency are authorized.
+The correction, current sibling plan/ledger/CDC verification, source AGENTS, complete map module and map tests were read. The original report's intake qualification was read. Current query.rs lines 105–235 and the render_text dispatch were recovered in bounded reads together with their answer/candidate dependencies. The current expedition selected/selection, evidence-source, literal and evidence helpers and expedition test root/example/fixture/parse/known/unknown/conflict helpers and both specified validation tests were read in bounded chunks. Parent arc authority/shared contract and original assignment gates/privacy were read. Original framework and Rust role/Autonomous/closure and TD05/06, EH04/22, DC05/08, CLI05/26/27/35/37/55/56 and PF01/05/23 coverage is retained from the prior assignment. Skill guide modification times were checked against the prior report and no changed guide files were found. No new source edits preceded this corrective readback.
 
-## Contract readback
+F01 — The binding slice Selection and graph behavior says explicit --from selects terrain without asserting figure locations. map.rs reachable resolves origin first and records explicit placement evidence, while shared mode validates all figures. The typed origin_mode, nullable endpoints and already_here path already carry the distinction. render_route currently ignores mode, so an explicit zero-step query can falsely say the figures are there. Qualify all explicit results and evidence, distinguish a failed origin with target unchecked from a failed target, and reserve a figure-location claim for a verified shared origin. Preserve typed JSON, graph traversal, source scoping and old assertions. Sources include map.rs OriginMode/RouteResult/RouteAnswer, reachable and render_route, and the sibling plan and CDC F01.
 
-- M01 — Preserve Board's placement, connection and figure coverage and all
-  position/attachment alternatives, with card and player references scoped to
-  the selected snapshot. A known-position grid is bounded to 80x24 with i64
-  extent arithmetic. Sparse or extreme coordinates use a full coordinate
-  list. Unknown/conflicted records remain listed. Sources are metadata.
-  Sources: slice API/map contract and expedition Placement/Board validation.
-- M02 — Resolve origin first, then target, with explicit placement and card IDs
-  preceding exact three-digit number matches. Duplicate/conflicted matches
-  require an ID. Shared origin needs complete figures and a known common
-  terrain for every player. BFS follows explicit undirected terrain connections
-  only. An open alternate wins; negative conclusions require complete
-  placements and connections. Preserve blocked witnesses and edge evidence.
-  Sources: slice Selection and graph behavior, Connection validation,
-  movement topic p.19.
-- M03 — Reuse validated ExpeditionContext and selected-time facts. Preserve
-  schema1 and omit new optional candidate data for old kinds. Public commands
-  reject selectors before loading; validate target/from syntax first.
-  Never open a source locator. Sources: Slice02 accepted context, slice typed
-  replies and CLI selection contract.
-- M04 — Human text must distinguish observation, inference and convention,
-  use natural labels and show each repeated unknown pile reason once.
-  Literalize supplied text and leave JSON unchanged. Test all seven commands
-  on clean and populated roots and exercise negative controls. Sources:
-  Slice02 F01, slice Human map and practical text.
-- M05 — Run all offline native gates on source and exact fresh archive with
-  distinct targets. Build actual source-local and archive release binaries.
-  Use an untracked Rust process timer with one discarded warm-up and ten
-  successful text launches per command/root. Report median/range and machine
-  context without a cold-cache claim. Preserve all private hashes, and test
-  create/append/reload only in scratch. Sources: slice Gates and return,
-  PF01/05/23, history APIs.
-- M06 — Limit changes to the nine named paths, retain previous checks, inspect
-  all rows and diff, commit those exact paths and return separate sanitized
-  and private receipts. CDC reviews independently and Sofie owns the arc
-  gate. Sources: slice ledger, immutable assignment and Arc03 authority.
+F02 — The original report explicitly records late query.rs and validation-helper recovery after implementation/commit. That historical sequence remains qualified, with its development failures preserved. The current required definitions, helpers and tests have now been read before this correction's edits. This establishes timely corrective intake only. Sources include the original Intake qualification and CDC F02. Only map.rs rendering and map_queries.rs regressions may change. Preserve all previous graph, selection, provenance, privacy and release gates, and keep private inputs read-only. CDC independently reviews; no acceptance is claimed here.
 
-## Intake qualification
+## Corrective implementation and proposed disposition
 
-The combined source read truncated a short part of query.rs. Its unchanged
-shared answer definitions had been read in the preceding slice. The original
-revision's lines 105–235 were recovered in a bounded read after implementation
-and commit. This recovery is late and is recorded here as such. The prior
-snapshot-validation test helpers were also rechecked after commit. No source
-changes resulted from either read.
+Clean source 47eb43ab24cc16b59d3ea9431a0f67ba87567afc on the assigned branch.
+The commit changes only src/query/map.rs and tests/map_queries.rs. The
+renderer identifies an explicit starting point, describes zero steps without
+asserting a figure location, and labels its placement evidence accordingly.
+Shared already-here refers to the recorded figures. A failed origin says the
+target was not checked, while a failed target is named as such. No resolver,
+graph, source projection, storage or JSON changes were made.
 
-## Proposed close
+- M01, M03 and M05 remain the previously independently retained rows.
+- M02 and M04 are proposed done for F01. A rejecting regression first failed
+  on the old explicit zero-step claim. The new test exercises the production
+  API and binary with both fictional figures elsewhere, shared zero-step,
+  explicit positive, missing and non-terrain endpoints, evidence literalization,
+  input immutability and JSON equality between API and CLI.
+- M06 is proposed done for F02 as a timely corrective intake and readback.
+  The original late recovery remains a historical qualification. Independent
+  disposition and the final retrospective remain with CDC. Sofie retains A08.
 
-Source 624ce1070bd96a4b66722674b61ede3eabee1057 is clean on
-project01/arc03-table-assistant. Commit
-`feat(seventh): map recorded terrain and check routes` contains exactly the
-nine authorized paths.
+## Gates and scope
 
-- src/query/map.rs
-- src/query.rs
-- src/query/expedition.rs
-- src/bin/seventh.rs
-- tests/map_queries.rs
-- tests/expedition_queries.rs
-- docs/seventh.md
-- README.md
-- AGENTS.md
+The source and fresh exact archive each passed locked offline formatting,
+all-target check, warning-denied Clippy, current and Rust 1.92 tests,
+warning-denied rustdoc and binary builds. Each of the four test runs passed
+65 tests with zero failures or ignored tests, retaining the prior 64.
+The source-local release and archive releases were built on distinct targets.
+The source release is usable at target/local-arc03/release/seventh.
 
-### M01 · proposed done
+All seven commands were walked in text and JSON on clean and populated roots.
+The 14 JSON outputs matched the previous revision byte for byte. Explicit and
+shared zero-step JSON also matched the previous revision. The unchanged
+resolver and projection boundaries were verified by the two-file diff.
+The existing independent private graph walker passed five map projections
+and 35 terrain pairs, including witness and source checks. Current and earlier
+explicit zero-step text was checked privately. All 133 original file hashes
+matched before and after. Public and populated maintenance validation,
+fictional snapshot validation, scratch history create/append/reload and queries
+passed. No owner inputs, edition or private reports were modified.
 
-Map returns the selected Board unchanged, with only placement cards and
-figure-referenced players. Source metadata is scoped to projected evidence,
-including alternatives. The human map has a labelled grid and complete
-legend for compact coordinates. The 80-column and 24-row bounds use i64
-extents before allocation. Sparse or extreme geometry falls back to a list.
-Unknown and conflicted positions stay explicit, as do attachments, figures
-and separate open or blocked connections. Tests exercise extreme values,
-uncertain positions and source filtering.
+The first targeted test deliberately failed on the old wording. The first
+source-local release build was denied a build lock by the sandbox and passed
+when retried with the authorized write permission. A walkthrough started before
+the archive release finished and was rerun successfully after it completed.
+These attempts are retained in the private receipt. The original assignment's
+development failures also remain historical, including the import/formatting
+compile errors, duplicate fictional coordinate, Clippy conditional, misplaced
+replacement and rejected unmatched scratch replacement. Its original report
+remains unchanged.
 
-### M02 · proposed done
+## Process timing
 
-Routes resolve the origin first, then the target. Shared origin requires a
-complete, nonempty, all-player figure set at one known terrain. Explicit
-origins make no figure-location assertion. Stable BFS uses only validated
-terrain connections. An open alternate wins. A negative verdict requires
-complete placements and connections. Otherwise the answer stays insufficient.
-The all-edge witness retains its blocked subset and evidence. Tests cover
-zero-step, distant edges, adjacent nonedges, blocked paths, partial coverage,
-split or uncertain figures and non-terrain targets. Human output qualifies
-inferred connections and points to the printed movement action.
+The existing untracked Rust timer used one discarded warm-up and ten successful
+new text processes per command per root. It captured stdout and checked empty
+stderr and successful exit. Times include startup, rendering and capture under
+normal OS caching. No flushed-cache result or latency threshold is claimed.
+Host macOS 15.7.9 arm64, rustc and Cargo 1.100.1, MSRV rustc 1.92.0.
 
-### M03 · proposed done
+```text
+clean | rules movement | n=10 | median=2.462 ms | min=2.279 ms | max=2.568 ms
+clean | icon mandatory | n=10 | median=2.602 ms | min=2.466 ms | max=2.995 ms
+clean | card 007 | n=10 | median=2.403 ms | min=2.244 ms | max=2.602 ms
+clean | state | n=10 | median=2.404 ms | min=2.311 ms | max=2.597 ms
+clean | map | n=10 | median=2.398 ms | min=2.173 ms | max=2.763 ms
+clean | reachable 007 | n=10 | median=2.621 ms | min=2.335 ms | max=2.902 ms
+clean | odds 3/2 | n=10 | median=2.613 ms | min=2.463 ms | max=4.741 ms
+populated | rules movement | n=10 | median=2.523 ms | min=2.375 ms | max=2.711 ms
+populated | icon mandatory | n=10 | median=2.694 ms | min=2.533 ms | max=3.098 ms
+populated | card 007 | n=10 | median=4.123 ms | min=3.986 ms | max=4.634 ms
+populated | state | n=10 | median=4.289 ms | min=4.042 ms | max=4.750 ms
+populated | map | n=10 | median=4.215 ms | min=4.129 ms | max=4.353 ms
+populated | reachable 007 | n=10 | median=4.248 ms | min=3.890 ms | max=4.749 ms
+populated | odds 3/2 | n=10 | median=2.629 ms | min=2.331 ms | max=3.255 ms
+```
 
-The accepted context supplies the selected snapshot and cached checked
-movement references. New boxed answers and optional placement candidates
-preserve earlier JSON shapes. ID priority, duplicate and conflicted numbers,
-source closure and time isolation were tested. Alternative-only figure
-evidence is retained for an unresolved origin. Input syntax is checked before
-opening the root or history. Private Debug and errors remain redacted.
+## Handoff
 
-### M04 · proposed done
-
-All seven commands were walked in text and JSON on clean and populated
-roots. Scratch history creation, append, reload and queries passed. Existing
-public and expedition JSON outputs matched the preceding release on the
-canonical queries. Human pile and orientation labels use ordinary words.
-Repeated unknown pile reasons appear once in a literal-safe legend, with
-distinct reasons retained. The focused regression verifies unchanged JSON.
-
-### M05 · proposed done
-
-Source and fresh exact archive passed all offline native gates on separate
-targets, including current and Rust 1.92 tests. Each of the four test runs
-passed 64 tests with zero failures or ignored tests, including all 55 prior
-checks. The source-local release was built at
-`target/local-arc03/release/seventh`. The archive release was also built.
-Maintenance validated public and populated roots and both fictional snapshots.
-All 133 private file hashes matched before and after. Separate private
-readback compared selected, earlier and standalone maps and routes against
-their own records and an independent edge closure. Fourteen additional
-negative, isolation and help controls passed.
-
-The untracked Rust timer used one discarded warm-up and ten successful new
-release processes per command per root. It captured stdout and checked empty
-stderr and successful exit. The measurements include process startup and normal
-OS caching. They do not establish flushed-cache performance or a latency
-threshold. The machine was macOS 15.7.9 arm64 with rustc 1.100.1 and Cargo
-1.100.1. Values below are milliseconds.
-
-| Root | Command | n | Median | Min | Max |
-|---|---|---:|---:|---:|---:|
-| clean | rules movement | 10 | 2.424 | 2.359 | 2.544 |
-| clean | icon mandatory | 10 | 2.526 | 2.372 | 2.967 |
-| clean | card 007 | 10 | 2.345 | 2.243 | 2.783 |
-| clean | state | 10 | 2.194 | 2.119 | 2.441 |
-| clean | map | 10 | 2.705 | 2.353 | 3.037 |
-| clean | reachable 007 | 10 | 2.483 | 2.196 | 3.393 |
-| clean | odds 3/2 | 10 | 2.498 | 2.336 | 2.622 |
-| populated | rules movement | 10 | 2.605 | 2.475 | 2.806 |
-| populated | icon mandatory | 10 | 2.547 | 2.358 | 2.751 |
-| populated | card 007 | 10 | 4.440 | 3.918 | 4.819 |
-| populated | state | 10 | 4.185 | 3.704 | 4.590 |
-| populated | map | 10 | 4.634 | 3.833 | 5.324 |
-| populated | reachable 007 | 10 | 4.323 | 4.034 | 4.716 |
-| populated | odds 3/2 | 10 | 2.832 | 2.655 | 3.140 |
-
-### M06 · proposed done
-
-The source commit and exact archive are verified. All six rows remain proposed
-until CDC independently reviews them. Separate private evidence retains actual
-custody and outputs. Sofie owns the final arc composition gate.
-
-## Checks and development limits
-
-Both checkouts ran `cargo fmt --all -- --check`,
-`cargo check --offline --locked --all-targets`,
-`cargo clippy --offline --locked --all-targets -- -D warnings`,
-`cargo test --offline --locked`, `cargo +1.92 test --offline --locked`,
-`RUSTDOCFLAGS="-D warnings" cargo doc --offline --locked --no-deps`, and
-`cargo build --offline --locked --bins`. Release builds and source diff
-whitespace checks passed. No PDF rebuild or dependency change occurred.
-
-Development failures remain recorded in private receipts. An initial compile
-needed the redaction macro's fully qualified formatting path and the error
-import. A fictional test accidentally placed two cards at one coordinate.
-Its fixture was corrected. Clippy requested a collapsed conditional.
-A later broad text replacement inserted rendering code into source collection.
-The unintended insertion was removed and all gates rerun. Scratch edit helpers
-also rejected an unmatched replacement before writing. These were development
-failures and did not change the committed contract.
-
-## Specified and delivered
-
-The implementation uses only the nine named files and retains the accepted
-storage, public data and dependencies. Route evidence includes the selected
-board and figure alternatives. New graph tests exercise the production API and
-binary. Existing expedition test changes cover only the transferred human
-label and repeated-reason finding. The bounded grid can fall back when its
-token alphabet is exhausted. No map geometry is used to infer an edge or
-permission to act.
-
-The result is ready for independent slice review. The arc composition and
-project acceptance decisions remain with their designated owners.
+The requested two-file correction and gates are delivered. No new dependency,
+Python, planning edit, remote action, merge, publication or later work occurred.
+The original report and private inputs were preserved. This is a CC proposal
+for independent review, with actual inputs, paths, output and custody recorded
+separately.

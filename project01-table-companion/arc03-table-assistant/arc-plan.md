@@ -1,6 +1,6 @@
 # Arc 03 · Rust table assistant
 
-**Active · v1.5 · 2026-12-24.** Deliver a stateless, offline `seventh` command that answers a short question with the relevant rule or the current recorded state, its source and any material uncertainty. A player can look up a symbol without a game history and ask about a route without changing the board.
+**CDC complete · A08 pending · v1.6 · 2026-12-24.** Deliver a stateless, offline `seventh` command that answers a short question with the relevant rule or the current recorded state, its source and any material uncertainty. A player can look up a symbol without a game history and ask about a route without changing the board.
 
 ## Authority and starting point
 
@@ -22,6 +22,10 @@ Use Rust 2024, minimum 1.92, Rust-only helpers and tests, existing crates first.
 
 Run the real release from a fresh archive and a populated root. Walk the [roadmap](../project-plan.md) commands in text and JSON. Verify aliases, ambiguous and missing cases, printed odds boundaries, fresh and selected checkpoints, unsupported unseen numbers, blocked and alternate routes, split origins, incomplete evidence and huge sparse coordinates. Use a small Rust timer around repeated new release processes. Record machine/toolchain, per-command sample counts and observed median/range, separating process startup from any claim of a flushed filesystem cache. No invented target. Compare exact outputs to sources. Demonstrate a maintenance save/reload followed by queries without modifying originals. Verify hashes, ignored files, privacy and no regressions. [Ledger](ledger.md) owns acceptance.
 
+## Technical handoff
+
+All3 slices and18 child rows accepted by CDC; final source47eb43ab24cc16b59d3ea9431a0f67ba87567afc. [Closing report](closing-report.md) reproduces A01–A07 and states measurement/custody limits; [retrospective](cdc-retrospective.md) follows through earlier findings. A08 remains Sofie's separate gate. Project status/P03–P06 are untouched; no integration or later work is authorized by this handoff.
+
 ## Version History
 
 - v1.0 · 2026-12-24 · Opened the final roadmap arc on the integrated Arc 02 revision. The two input layers remain independently useful.
@@ -35,3 +39,5 @@ Run the real release from a fresh archive and a populated root. Walk the [roadma
 - v1.4 · 2026-12-24 · CDC accepted Slice02 at9450ecb, all6 rows done with exact-source/fresh-archive55-test current/MSRV matrices, actual scoped readback and133-file custody. Preserved authorized one-line compatibility exception and failures. Opened final [Slice03](slice03-map-and-routes/slice-plan.md), [ledger](slice03-map-and-routes/ledger.md) and immutable [assignment](slice03-map-and-routes/cc-prompt.md): bounded geometry, recorded terrain routes, F01 human-label polish, usable release and measured process latency. CDC retains planning/index; final A08 remains Sofie's.
 
 - v1.5 · 2026-12-24 · Slice03 initial624ce10 passes independent native64-test source/archive matrices and graph/projection/custody checks, but [Correction01](slice03-map-and-routes/cc-prompt-iteration01.md) is required for explicit-origin human truthfulness and timely corrective intake. Three child rows retained, three open; original failures/reports preserved. No arc closure or project status change; planning/index returned to Sofie pending next review delegation.
+
+- v1.6 · 2026-12-24 · Slice03 Correction01 independently accepted47eb43a; explicit chosen-origin prose and timely corrective intake close its remaining rows, preserving original failures. All3 slices/18 rows accepted; final65-test current/MSRV source/archive and seven-command release/custody composition reproduce A01–A07. Closing report and arc retrospective assembled with project technical bubble-up. A08/project status remain Sofie's; planning/index returns at this handoff, no source integration.
