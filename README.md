@@ -52,6 +52,7 @@ The table abbreviates `./target/release/seventh` to `seventh`.
 | `seventh icon mandatory` | What does the red burst mean? How does it differ from a lock? |
 | `seventh odds --cards 3 --stars 2` | What chance does the book give for this draw? |
 | `seventh deck --players 2 --curses 1` | How many Action cards belong in the standard opening pool? |
+| `seventh deck --players 2 --curses 1 --common 35` | Which opening categories still need counting? |
 | `seventh state` | Where are the explorers, what are they carrying and what decisions remain? |
 | `seventh card 041` | Which physical card did we see, and where was it recorded? |
 | `seventh map` | Where are the terrain, fog, attached events and figures? |

@@ -28,6 +28,8 @@ pub struct DeckRequest {
     pub added: Option<u32>,
     /// Known removals from the pool.
     pub removed: Option<u32>,
+    /// Optional whole-pool category observations.
+    pub composition: Option<DeckCompositionRequest>,
 }
 
 /// Components of the printed standard opening pool.
@@ -114,6 +116,195 @@ pub enum DeckResult {
     UnsupportedMode,
 }
 
+/// Optional mutually exclusive counts across the entire Action pool.
+#[derive(Clone)]
+pub struct DeckCompositionRequest {
+    /// Common initial Skills.
+    pub common: Option<u32>,
+    /// One count per participating portrait, in player-selected slot order.
+    pub portraits: Vec<Option<u32>>,
+    /// Initial Skills for nonparticipating portraits.
+    pub other_portraits: Option<u32>,
+    /// Curses matching selected Clues.
+    pub matching_curses: Option<u32>,
+    /// General death Curses.
+    pub general_curses: Option<u32>,
+    /// Advanced or other unclassified Action cards.
+    pub exceptional: Option<u32>,
+}
+
+impl DeckCompositionRequest {
+    /// Start with every category unknown.
+    ///
+    /// # Errors
+    /// Returns InvalidInput when players is outside 1–4.
+    pub fn unknown(players: u32) -> Result<Self, QueryError> {
+        if !(1..=4).contains(&players) {
+            return Err(invalid());
+        }
+        Ok(Self {
+            common: None,
+            portraits: vec![None; players as usize],
+            other_portraits: None,
+            matching_curses: None,
+            general_curses: None,
+            exceptional: None,
+        })
+    }
+
+    fn counts(&self) -> impl Iterator<Item = Option<u32>> + '_ {
+        std::iter::once(self.common)
+            .chain(self.portraits.iter().copied())
+            .chain([
+                self.other_portraits,
+                self.matching_curses,
+                self.general_curses,
+                self.exceptional,
+            ])
+    }
+
+    fn checked_total(&self, players: u32) -> Result<u32, QueryError> {
+        if self.portraits.len() != players as usize {
+            return Err(invalid());
+        }
+        bounded(self.counts().flatten().map(u64::from).sum())
+    }
+
+    fn compare(
+        &self,
+        request: &DeckRequest,
+        answer: &DeckAnswer,
+    ) -> Result<DeckCompositionAnswer, QueryError> {
+        let known_total = self.checked_total(request.players)?;
+        let complete = self.counts().all(|n| n.is_some());
+        let counted_total = complete.then_some(known_total);
+        let standard = answer.recipe.is_some();
+        let mut categories = Vec::new();
+        let mut add = |id: String, label: String, observed: Option<u32>, expected: u32| {
+            let opening_expected = standard.then_some(expected);
+            let difference = observed
+                .zip(opening_expected)
+                .map(|(a, b)| i64::from(a) - i64::from(b));
+            categories.push(DeckCategory {
+                id,
+                label,
+                observed,
+                opening_expected,
+                difference,
+            });
+        };
+        add("common".into(), "common Skills".into(), self.common, 35);
+        for (i, count) in self.portraits.iter().enumerate() {
+            add(
+                format!("portrait_{}", i + 1),
+                format!("portrait {}", i + 1),
+                *count,
+                5,
+            );
+        }
+        add(
+            "other_portraits".into(),
+            "other portraits".into(),
+            self.other_portraits,
+            0,
+        );
+        add(
+            "matching_curses".into(),
+            "matching Curses".into(),
+            self.matching_curses,
+            request.curses,
+        );
+        add(
+            "general_curses".into(),
+            "general death Curses".into(),
+            self.general_curses,
+            4,
+        );
+        add(
+            "exceptional".into(),
+            "exceptional cards".into(),
+            self.exceptional,
+            0,
+        );
+        // The location lower bound excludes any inferred draw. A complete
+        // location count exists only for independently supplied main locations.
+        let locations_contradict = (complete && known_total < answer.known_total)
+            || answer.counted_total.is_some_and(|n| n < known_total);
+        let pool_changed = request.added.unwrap_or(0) != 0 || request.removed.unwrap_or(0) != 0;
+        let result = if locations_contradict {
+            DeckCompositionResult::Contradictory
+        } else if !standard {
+            DeckCompositionResult::UnsupportedMode
+        } else if pool_changed {
+            DeckCompositionResult::ChangedPool
+        } else if !complete {
+            DeckCompositionResult::Incomplete
+        } else if categories.iter().any(|c| c.difference != Some(0)) {
+            DeckCompositionResult::Mismatch
+        } else {
+            DeckCompositionResult::Matched
+        };
+        Ok(DeckCompositionAnswer {
+            categories,
+            known_total,
+            counted_total,
+            pool_changed,
+            locations_contradict,
+            result,
+        })
+    }
+}
+
+/// One mutually exclusive category compared with the opening recipe.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct DeckCategory {
+    /// Stable category identifier, including the participating portrait slot.
+    pub id: String,
+    /// Human-readable category.
+    pub label: String,
+    /// Supplied count.
+    pub observed: Option<u32>,
+    /// Standard opening expectation when supported.
+    pub opening_expected: Option<u32>,
+    /// Observed minus opening expectation.
+    pub difference: Option<i64>,
+}
+
+/// Outcome of comparing categories and independent locations.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum DeckCompositionResult {
+    /// Independent accounts cannot agree.
+    Contradictory,
+    /// No verified opening recipe exists for this mode.
+    UnsupportedMode,
+    /// Additions or removals may change current categories.
+    ChangedPool,
+    /// Some categories are unknown.
+    Incomplete,
+    /// Complete categories differ from the opening recipe.
+    Mismatch,
+    /// Complete categories match the opening recipe.
+    Matched,
+}
+
+/// Whole-pool category observations and their opening offsets.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct DeckCompositionAnswer {
+    /// Every category, including unknown observations.
+    pub categories: Vec<DeckCategory>,
+    /// Sum of supplied category counts.
+    pub known_total: u32,
+    /// Total only when every category is supplied.
+    pub counted_total: Option<u32>,
+    /// A declared addition or removal is nonzero.
+    pub pool_changed: bool,
+    /// Independent location and category observations cannot agree.
+    pub locations_contradict: bool,
+    /// Comparison outcome.
+    pub result: DeckCompositionResult,
+}
+
 /// A count comparison with its assumptions and source.
 #[derive(Clone, PartialEq, Serialize)]
 pub struct DeckAnswer {
@@ -148,6 +339,9 @@ pub struct DeckAnswer {
     pub identities_checked: bool,
     /// Explicit assumptions used in the comparison.
     pub assumptions: Vec<String>,
+    /// Optional category comparison.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub composition: Option<DeckCompositionAnswer>,
 }
 
 impl fmt::Debug for DeckAnswer {
@@ -180,6 +374,7 @@ impl DeckRequest {
             pending: None,
             added: None,
             removed: None,
+            composition: None,
         }
     }
 
@@ -199,6 +394,9 @@ impl DeckRequest {
         let mode = self.mode();
         if !(1..=4).contains(&self.players) || self.curses == 0 || mode.is_empty() {
             return Err(invalid());
+        }
+        if let Some(c) = &self.composition {
+            c.checked_total(self.players)?;
         }
         let known_total = bounded(
             [self.draw, self.discard, self.held, self.built, self.pending]
@@ -343,7 +541,7 @@ impl RuleBook {
             .expect("loaded setup brief");
         let mut refs: Vec<_> = brief.source_refs.iter().map(Into::into).collect();
         refs.sort_by_key(|r: &super::SourceRef| r.printed_page != Some(9));
-        let answer = DeckAnswer {
+        let mut answer = DeckAnswer {
             details: AnswerDetails {
                 id: "query.deck".into(),
                 label: "Action pool".into(),
@@ -366,7 +564,21 @@ impl RuleBook {
             result,
             identities_checked: false,
             assumptions,
+            composition: None,
         };
+        answer.composition = request
+            .composition
+            .as_ref()
+            .map(|c| c.compare(request, &answer))
+            .transpose()?;
+        let composition_unknown = answer.composition.as_ref().is_some_and(|c| {
+            matches!(
+                c.result,
+                DeckCompositionResult::UnsupportedMode
+                    | DeckCompositionResult::ChangedPool
+                    | DeckCompositionResult::Incomplete
+            )
+        });
         let uncertainties = match result {
             DeckResult::UnsupportedMode => vec!["No verified recipe for this mode.".into()],
             DeckResult::Incomplete => vec!["Some Action card locations are unknown.".into()],
@@ -375,7 +587,9 @@ impl RuleBook {
         Ok(Reply {
             schema_version: 1,
             command: Command::Deck,
-            status: if matches!(result, DeckResult::Incomplete | DeckResult::UnsupportedMode) {
+            status: if composition_unknown
+                || matches!(result, DeckResult::Incomplete | DeckResult::UnsupportedMode)
+            {
                 Status::Unknown
             } else {
                 Status::Answered
@@ -507,5 +721,66 @@ pub(super) fn render(a: &DeckAnswer) -> String {
         lines.push(a.assumptions.join(" "));
     }
     lines.push(format!("Book p. 9 · {}", a.details.reference_path));
+    if let Some(c) = &a.composition {
+        lines.splice(1..1, composition_lines(c, a));
+    }
     lines.join("\n")
+}
+
+fn composition_lines(c: &DeckCompositionAnswer, a: &DeckAnswer) -> Vec<String> {
+    let result = match c.result {
+        DeckCompositionResult::Contradictory => {
+            let category = if c.counted_total.is_some() {
+                "complete"
+            } else {
+                "at least"
+            };
+            let location = if a.counted_total.is_some() {
+                "complete"
+            } else {
+                "at least"
+            };
+            format!(
+                "Category and location counts contradict · categories {category} {}, locations {location} {}.",
+                c.known_total, a.known_total
+            )
+        }
+        DeckCompositionResult::UnsupportedMode => {
+            "No verified opening categories for this mode.".into()
+        }
+        DeckCompositionResult::ChangedPool => {
+            "The pool changed. Category offsets compare with opening only.".into()
+        }
+        DeckCompositionResult::Incomplete => "Category counts are incomplete.".into(),
+        DeckCompositionResult::Mismatch => "Categories differ from the standard opening.".into(),
+        DeckCompositionResult::Matched => {
+            "Categories match the standard opening. Individual identities remain unchecked.".into()
+        }
+    };
+    let mut lines = vec![result];
+    let offsets: Vec<_> = c
+        .categories
+        .iter()
+        .filter_map(|v| {
+            v.difference
+                .filter(|d| *d != 0)
+                .map(|d| format!("{} {d:+}", v.label))
+        })
+        .collect();
+    if !offsets.is_empty() {
+        lines.push(format!("Opening offsets · {}.", offsets.join(", ")));
+    }
+    let missing: Vec<_> = c
+        .categories
+        .iter()
+        .filter(|v| v.observed.is_none())
+        .map(|v| v.label.as_str())
+        .collect();
+    if !missing.is_empty() {
+        lines.push(format!("Unknown categories · {}.", missing.join(", ")));
+    }
+    if c.pool_changed {
+        lines.push("Additions and removals do not identify which categories changed. Earned Skills may be legitimate.".into());
+    }
+    lines
 }

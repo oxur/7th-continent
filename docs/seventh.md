@@ -50,6 +50,29 @@ Count all players' hands and individual Action cards in built items, excluding A
 
 `--mode` accepts a named mode. Only `standard` has a verified recipe. Other modes return unknown. Use `--json` for count provenance, assumptions and results. Counts cannot verify identities. When sorting, look for the character portrait on a Skill and the grey experience cost on an Advanced Skill. An earned Skill may legitimately change the pool.
 
+### Check the whole pool
+
+Count mutually exclusive categories across draw, discard, hands, built items and pending cards. Count each Action card once. Start with Skills that have a printed experience purchasing cost and put them in exceptional. Then separate common initial Skills, each participating character's portrait and other initial portraits. Separate matching Clue Curses from the four general death Curses. Put other or unclassified Action cards in exceptional. Exclude Clues, Adventure items and other non-Action cards. [Book pp. 6, 9, 23](../rules/topics/setup-and-limits.md)
+
+Number participating portraits from 1 in any consistent order. Supply each count with `--portrait SLOT=COUNT`. Omitted categories and slots stay unknown. Use an explicit 0 for a category you checked and found empty.
+
+This fictional pool totals 50, but one common Skill has been replaced by an
+excluded portrait. The count balances and both category offsets appear.
+
+```sh
+cargo run --offline --locked --bin seventh -- deck --players 2 --curses 1 \
+  --draw 37 --discard 10 --held 3 --built 0 \
+  --common 34 --portrait 1=5 --portrait 2=5 --other-portraits 1 \
+  --matching-curses 1 --general-curses 4 --exceptional 0
+```
+
+Category offsets compare with opening, even when additions or removals
+changed the pool. A purchased Advanced Skill may be legitimate. An unexpected
+cost-bearing Skill at unchanged setup merits a check. Aggregate changes cannot
+identify the affected categories. Contradictory location and category totals
+need recounting. An inferred draw is never independent evidence. Matching
+categories cannot certify individual identities or detect duplicates.
+
 ## Recorded state and cards
 
 ```sh

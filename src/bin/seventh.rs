@@ -1,7 +1,8 @@
 //! Read-only table queries over the checked reference.
 use clap::{Parser, Subcommand};
 use seventh_rules::query::{
-    self, DeckRequest, ExpeditionContext, ExpeditionInput, QueryError, RuleBook,
+    self, DeckCompositionRequest, DeckRequest, ExpeditionContext, ExpeditionInput, QueryError,
+    RuleBook,
 };
 use std::{
     io::{self, Write},
@@ -64,6 +65,9 @@ enum Command {
         from: Option<String>,
     },
     /// Count the standard Action pool across table locations.
+    #[command(
+        after_help = "Count mutually exclusive categories across the whole Action pool. Put Skills with a printed experience cost in exceptional first, then sort common and portrait Skills. Separate matching Clue Curses from general death Curses. Exclude Clues and Adventure items. Use --portrait SLOT=COUNT once per participating character. Omitted categories remain unknown."
+    )]
     Deck {
         /// Participating players (1–4).
         #[arg(long)]
@@ -95,6 +99,24 @@ enum Command {
         /// Action cards removed from the pool.
         #[arg(long)]
         removed: Option<u32>,
+        /// Common initial Skills.
+        #[arg(long)]
+        common: Option<u32>,
+        /// Initial Skills for one participating portrait, using a 1-based slot.
+        #[arg(long, value_name = "SLOT=COUNT")]
+        portrait: Vec<String>,
+        /// Initial Skills for other portraits.
+        #[arg(long)]
+        other_portraits: Option<u32>,
+        /// Curses matching selected Clues.
+        #[arg(long)]
+        matching_curses: Option<u32>,
+        /// General death Curses.
+        #[arg(long)]
+        general_curses: Option<u32>,
+        /// Advanced and other unclassified Action cards.
+        #[arg(long)]
+        exceptional: Option<u32>,
     },
     /// Look up a printed chance.
     Odds {
@@ -155,8 +177,51 @@ fn run(cli: Cli) -> Result<String, QueryError> {
         pending,
         added,
         removed,
+        common,
+        portrait,
+        other_portraits,
+        matching_curses,
+        general_curses,
+        exceptional,
     } = &cli.command
     {
+        let composition = if common.is_some()
+            || !portrait.is_empty()
+            || other_portraits.is_some()
+            || matching_curses.is_some()
+            || general_curses.is_some()
+            || exceptional.is_some()
+        {
+            let mut c = DeckCompositionRequest::unknown(*players)?;
+            c.common = *common;
+            c.other_portraits = *other_portraits;
+            c.matching_curses = *matching_curses;
+            c.general_curses = *general_curses;
+            c.exceptional = *exceptional;
+            for entry in portrait {
+                let (slot, count) = entry
+                    .split_once('=')
+                    .ok_or_else(|| usage("portrait must be SLOT=COUNT"))?;
+                let number = |s: &str| -> Result<u32, QueryError> {
+                    if s.is_empty() || !s.bytes().all(|b| b.is_ascii_digit()) {
+                        return Err(usage("portrait must use ASCII numbers"));
+                    }
+                    s.parse().map_err(|_| usage("portrait number is too large"))
+                };
+                let slot = number(slot)?;
+                let count = number(count)?;
+                if slot == 0 || slot > *players {
+                    return Err(usage("portrait slot must be between 1 and players"));
+                }
+                let place = &mut c.portraits[(slot - 1) as usize];
+                if place.replace(count).is_some() {
+                    return Err(usage("duplicate portrait slot"));
+                }
+            }
+            Some(c)
+        } else {
+            None
+        };
         let request = DeckRequest {
             players: *players,
             curses: *curses,
@@ -168,6 +233,7 @@ fn run(cli: Cli) -> Result<String, QueryError> {
             pending: *pending,
             added: *added,
             removed: *removed,
+            composition,
         };
         request.validate()?;
         Some(request)
