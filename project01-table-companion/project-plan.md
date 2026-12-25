@@ -1,13 +1,15 @@
 ---
 project: project01-table-companion
-status: active
-version: 1.7
+status: closed
+version: 1.8
 depends-on: [owner-supplied English Rulebook.pdf for illustrated builds]
 blocks: []
 related: [oxur/7th-continent, private expedition journals]
 ---
 
 # A companion for two explorers
+
+**Closed · 2026-12-25.** Duncan accepted the integrated companion at `046fd98` on `main`. All six [project criteria](ledger.md) are complete. See the [closing report](closing-report.md) and [project retrospective](cdc-retrospective.md).
 
 Duncan and Marjorie want to stay at the table. When somebody asks “Does the Curse go in the discard pile?” the first reply should give the move, the condition that changes the answer and a way to see the printed rule. They should be able to resume months later without a chat transcript. This is a local reference for the physical game. The players decide what happens.
 
@@ -27,13 +29,13 @@ The 24-page English book interleaves columns, symbols and examples. Extraction a
 
 ## Definition of done
 
-Per Duncan's explicit 2026-12-24 direction, all delivered tooling and tests use Rust. No Python runtime, wrapper, scripts or dependency files remain in source. Earlier Python-specific build/test requirements and claims are historical evidence, superseded for current acceptance. Arc 01 now includes Slice 03 to make the same private illustrated edition through pure Rust dependencies, with direct offline build and user-visible validation from a clean checkout. Rust 1.92 is approved for this unpublished tool; dependency acquisition is authorized, followed by pinned/locked offline checks. All three arcs and the expanded README are integrated into local main at `046fd98`. Project acceptance awaits the operator’s decision.
+Per Duncan's explicit 2026-12-24 direction, all delivered tooling and tests use Rust. No Python runtime, wrapper, scripts or dependency files remain in source. Earlier Python-specific build/test requirements and claims are historical evidence, superseded for current acceptance. Arc 01 now includes Slice 03 to make the same private illustrated edition through pure Rust dependencies, with direct offline build and user-visible validation from a clean checkout. Rust 1.92 is approved for this unpublished tool; dependency acquisition is authorized, followed by pinned/locked offline checks. All three arcs and the expanded README were published on `main` at `046fd98`. Duncan accepted that revision on 2026-12-25.
 
-A fresh session can find and substantiate a ruling offline, resume the private expedition, and use the CLI against the same revision of both inputs. Unknown evidence stays unknown. Test both an empty public checkout and a populated local one. The [project ledger](ledger.md) requires a combined walkthrough, independent evidence and Duncan’s explicit project acceptance.
+A fresh session can find and substantiate a ruling offline, resume the private expedition, and use the CLI against the same revision of both inputs. Unknown evidence stays unknown. The [closing report](closing-report.md) records checks on both a clean checkout and a populated local one. The [project ledger](ledger.md) records the independent review and Duncan’s decision.
 
 ## Authority and handoffs
 
-Duncan approved integrating Arcs 01 and 02 into local main and Autonomous Mode through Arc 03 on 2026-12-24, retaining the named roles and settings. Sofie owns project design, management and the independent arc composition gate. Two contributors use OpenAI Codex, as requested. CDC is `gpt-6.1-sol` High for technical coordination, assignments, independent slice review, integration and retrospectives. CC is `gpt-6-luna` High for implementation, tests and evidence. “Hight” is read as High. No model substitutions. Record dispatch and any deviation. No CRC. Duncan authorized the local Arc 03 fast-forward on 2026-12-25. No push, publication or destructive cleanup. Duncan owns later integration and scope changes. Escalate material design changes, exhausted corrections or genuine permission blocks.
+Duncan approved integrating Arcs 01 and 02 into local main and Autonomous Mode through Arc 03 on 2026-12-24, retaining the named roles and settings. Sofie owns project design, management and the independent arc composition gate. Two contributors use OpenAI Codex, as requested. CDC is `gpt-6.1-sol` High for technical coordination, assignments, independent slice review, integration and retrospectives. CC is `gpt-6-luna` High for implementation, tests and evidence. “Hight” is read as High. No model substitutions. Record dispatch and any deviation. No CRC. Duncan authorized the local Arc 03 fast-forward on 2026-12-25. The original local-only scope was extended by Duncan’s instructions to push main and planning to GitHub, then push the planning closeout. No destructive cleanup was authorized. Duncan owns later integration and scope changes. Escalate material design changes, exhausted corrections or genuine permission blocks.
 
 Use the orphan `planning` worktree under `.worktrees/planning/project01-table-companion/`. One writer per worktree. Sofie hands planning to CDC after each arc opening commit. CDC coordinates CC’s proposed closing report and evidence with explicit handoffs. CC alone edits the source candidate. CDC independently reviews each exact candidate in `cdc-verification.md`. Keep issued prompts immutable and number corrections, up to five per slice. Preserve findings, independent results and bubble-ups. CDC writes separate `cdc-retrospective.md` at each slice and arc close. Sofie verifies the assembled arc separately in its closing report. Status and evidence belong in the owning ledger.
 
@@ -47,3 +49,4 @@ Use the orphan `planning` worktree under `.worktrees/planning/project01-table-co
 - v1.5 · 2026-12-24 · Duncan opened Arc 03 and requested a fast-forward of Arc 02 first. Local main advanced from `e2ad430` to `434f529` before implementation. Main holds the active private history. The Arc 03 worktree has a verified read-only test copy. Preserve the independent technical gates and Duncan’s project acceptance.
 - v1.6 · 2026-12-24 · Sofie accepted Arc 03 and P03–P05 after independent release, recovery and privacy checks. The [project ledger](ledger.md) retains P06 for the operator. Main remains at the accepted Arc 02 revision with the authoritative private records.
 - v1.7 · 2026-12-25 · Integrated Arc 03 into local main by fast-forward from `434f529` to `046fd98`. Only the README changed after technical acceptance at `47eb43a`. The [project ledger](ledger.md) records the main checkout checks. P06 remains open.
+- v1.8 · 2026-12-25 · Closed the project after Duncan explicitly accepted P06 for the published Arc 03 integration at `046fd98`. The [closing report](closing-report.md) brings together all three arc verdicts and the final checks. This supersedes v1.7’s pending acceptance.

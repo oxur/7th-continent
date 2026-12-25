@@ -1,40 +1,42 @@
-# Project01 · Table companion closeout
+# Project 01 · Table companion
 
-**CDC assembly · 2026-12-25.** Integrated main is `046fd987e8a1825aa7e32443837f1644d06ab84b`; technical acceptance is `47eb43ab24cc16b59d3ea9431a0f67ba87567afc`. Planning intake was `95f4fdf0f3c3ad05ee84b469e9e8823306777566`. CDC gpt-6.1-sol High assembled this report; CC gpt-6-luna High implemented the increments. The operator explicitly granted P06 on 2026-12-25, as relayed in Sofie's closeout delegation. Sofie retains the independent project composition verdict and plan/ledger updates.
+**Closed on 2026-12-25.** Duncan accepted [`046fd98`](https://github.com/oxur/7th-continent/commit/046fd987e8a1825aa7e32443837f1644d06ab84b) on `main`. All six [acceptance criteria](ledger.md) are complete. The reference, expedition history and offline CLI work together without a chat transcript.
 
 ## Roadmap delivered
 
-| Arc | Accepted result | Evidence |
+CC implemented the three increments. CDC assembled the project evidence at planning `9bab085` after reviewing the three arc decisions and the final README change. Sofie reviewed the assembled result and independently [tested the published revision](#independent-project-review).
+
+| Arc | What players can do | Evidence |
 |---|---|---|
-| 01 · Rules | `e2ad430`: searchable reference, checked symbols/odds and optional private illustrated edition built and validated entirely in Rust | [Independent acceptance](arc01-rules/closing-report.md#sofies-independent-gate) |
-| 02 · Expedition memory | `434f529`: typed snapshots/history, uncertainty and provenance, safe persistence and readable recovery/change reports | [Independent acceptance](arc02-expedition-memory/closing-report.md#independent-arc-verdict) |
-| 03 · Table assistant | `47eb43a`: seven read-only text/JSON queries, selected checkpoint scope, bounded maps and evidence-qualified terrain routes | [Independent acceptance](arc03-table-assistant/closing-report.md#independent-arc-verdict) |
+| 01 · Rules | Find a ruling, identify a symbol, check the printed odds or build a private illustrated reference from the pinned English PDF. | [Rules verdict at `e2ad430`](arc01-rules/closing-report.md#sofies-independent-gate) |
+| 02 · Expedition memory | Record observations with sources, retain uncertainty, compare sessions and export a readable resume. | [Expedition verdict at `434f529`](arc02-expedition-memory/closing-report.md#independent-arc-verdict) |
+| 03 · Table assistant | Use seven read-only queries in text or JSON to check the rules, a selected board and its recorded routes. | [CLI verdict at `47eb43a`](arc03-table-assistant/closing-report.md#independent-arc-verdict) |
 
-All three roadmap capabilities landed; none is dropped or deferred. Arc01's original conversion method was superseded by the explicit Rust-only amendment and its third slice discharged the transferred obligations. That history remains preserved, not represented as current tooling. The integrated follow-up changes only README; CDC verified this local Git delta during assembly.
+## Acceptance decisions
 
-## P01–P06 walk
-
-| Row | Disposition and evidence |
+| Criterion | Evidence for closure |
 |---|---|
-| P01 | Done in the [project ledger](ledger.md): Arc01's independent gate covers the pinned book, full symbol/odds population, Rust replacement and 116-file edition comparison. |
-| P02 | Done: [Arc02 reproduction](arc02-expedition-memory/closing-report.md#independent-reproduction) proves history roundtrip, informative changes, refusal controls and preservation of private records. |
-| P03 | Done: [Arc03 reproduction](arc03-table-assistant/closing-report.md#independent-reproduction) and [new-process measurements](arc03-table-assistant/closing-report.md#new-process-timings) cover the CLI on clean/populated roots. |
-| P04 | Done: the independently reproduced [offline session](arc03-table-assistant/closing-report.md#offline-session-walkthrough) joins cited rules, printed odds, board queries and scratch recovery, including checkpoint isolation and unknown references. |
-| P05 | Done: [cross-arc reconciliation](arc03-table-assistant/closing-report.md#cross-arc-findings-and-limits) and integration evidence below preserve source distinctions, corrected semantics and the Git/private boundary. |
-| P06 | Done by explicit operator judgment: acceptance of the integrated project was granted on 2026-12-25 through Sofie's explicit closeout instruction. Intake ledger still says open; Sofie will record the grant and final status without requesting approval again. |
+| P01 · Rules | The [rules review](arc01-rules/closing-report.md#sofies-independent-gate) verified the symbols and odds, the Rust-only replacement and the 116-file edition comparison. |
+| P02 · Expedition memory | The [recovery checks](arc02-expedition-memory/closing-report.md#independent-reproduction) verified the history round trip, change reports, refusal of unsafe writes and preservation of private records. |
+| P03 · CLI | The [query checks](arc03-table-assistant/closing-report.md#independent-reproduction) and [timings](arc03-table-assistant/closing-report.md#new-process-timings) cover both clean and populated checkouts. |
+| P04 · Combined workflow | The [offline walkthrough](arc03-table-assistant/closing-report.md#offline-session-walkthrough) joins cited rules, printed odds, board queries and recovery. Earlier checkpoints withhold later discoveries. |
+| P05 · Findings and privacy | The [cross-arc review](arc03-table-assistant/closing-report.md#cross-arc-findings-and-limits) and final checks cover the corrections and separation of private records from tracked files. |
+| P06 · Operator acceptance | [Duncan accepted the integrated project](ledger.md#operator-decision) on 2026-12-25 and requested project closure and the planning push. |
 
-## Retained integrated evidence
+## Evidence retained at integration
 
-The ledger's 2026-12-25 main-integration record covers both locked offline release builds, all 65 tests, formatting and warning-denied all-target Clippy; 752 validated links with the private edition; all seven queries byte-identical to the accepted release in text and JSON; regenerated resume equality; and unchanged paths/hashes for all 133 private files. Earlier exact-archive/current/MSRV, visual, graph and failure-control evidence remains attributed to its arc revision. Only README changed after technical acceptance, so runtime/data checks remain applicable; documentation-dependent link counts use the newer main record.
+The [decision history](ledger.md#decision-history) at planning `95f4fdf` records the local fast-forward, locked offline release builds, tests, formatting and Clippy with warnings denied. All seven commands matched the accepted release byte for byte in text and JSON. Earlier visual checks, minimum Rust version tests and failure cases remain attributed to their original revisions.
 
-This closeout retains those checks rather than presenting them as fresh CDC execution. CDC inspected the current plans, ledger, arc verdicts/retrospectives and README-only delta. Sofie's forthcoming independent scratch replay and project judgment remain separate from this assembly.
+## Findings and limits
 
-## Findings, boundaries and follow-through
+Arc 01 replaced the original conversion method with Rust and corrected the symbol inventory. Arc 02 corrected evidence references and separated changes in sources from changes at the table. Arc 03 clarified how a Curse can end play and how to ask about a hypothetical starting point without claiming the explorers are there. The [plan history](project-plan.md#version-history) preserves the scope changes. The [CDC retrospective](cdc-retrospective.md) covers the failed checks, corrections and lessons for future work.
 
-All accepted arc findings are dispositioned in their linked reports. Important repairs include symbol/condition accuracy and validator drift in Arc01, field/frame provenance and facts-versus-evidence differences in Arc02, and conditional endings, compatibility and hypothetical-origin prose in Arc03. Late reading, failed controls, harness failures and corrected attempts remain historical. No unresolved technical finding or silent capability drop is carried forward. The [project version history](project-plan.md#version-history) records authorized changes; the [project retrospective](cdc-retrospective.md) evaluates their follow-through.
+The verified edition is the pinned English rulebook. Offline builds require cached dependencies. Physical card instructions take precedence. Players must check transcribed observations, perform the formal save procedure and decide whether an action is available. A recorded route alone cannot establish permission. Keep original media, private records and generated reports backed up separately from Git.
 
-Support remains bounded to the pinned English book and tested host/toolchains. Offline builds require cached pinned Rust dependencies. Physical cards take precedence; extraction and manual transcription can be incomplete. A photograph is not a certified formal save, and a recorded route is not permission to perform an action. Unknown contents stay unknown. No game automation, hidden-card catalogue, database or service was promised. Original media, state and generated private outputs stay outside Git and require separate preservation during worktree maintenance.
+## Independent project review
 
-## Independent project verdict — pending
+**Accepted and closed · Sofie · 2026-12-25.** I verified the integrated result at [`046fd98`](https://github.com/oxur/7th-continent/commit/046fd987e8a1825aa7e32443837f1644d06ab84b) against the [project plan](project-plan.md) and the three independent arc verdicts. All three accepted source commits are ancestors of that revision. The only change after the Arc 03 verdict was the expanded README. All 24 arc rows and 63 slice rows were complete. Duncan’s [explicit acceptance](ledger.md#operator-decision) closes P06.
 
-Sofie will independently exercise the integrated result, record the attributed project verdict and update project-plan.md/ledger.md. CDC commits only this report and the retrospective, then returns planning/index ownership. The requested planning publication remains with Sofie; this assembly performs no source edit, merge, push or other external action.
+I built both release binaries from a fresh Git archive of the published revision with locked dependencies and networking disabled in Cargo. Formatting and all 65 release tests passed with none ignored. Validation checked 190 links in the public checkout and 752 with the private edition. I ran all seven commands in text and JSON on both checkouts and checked 64 IDs, 214 lookup terms, 34 printed percentages and eight blank cells on each.
+
+In temporary storage I recreated the two-session history and exported the resume. Both matched the originals byte for byte. Selecting the earlier record withheld later discoveries. Six route queries and the map survived reload, and 162 route cases distinguished open paths, detours, blocked or disconnected terrain and incomplete evidence. All 133 private files retained their paths and hashes. The project meets its definition of done. No further work is required for acceptance.
