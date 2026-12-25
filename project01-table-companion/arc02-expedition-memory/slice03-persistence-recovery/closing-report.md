@@ -1,0 +1,37 @@
+# Arc02 Slice03 · CC closing report
+
+Status: intake complete, implementation pending. This is a proposed handoff for independent review.
+
+## Intake before source edits
+
+CC owns source/private outputs on project01/arc02-expedition-memory at 0f915e545c637ed0e601bb881e55ed4643c1fcc0. Planning b92d156daea4795cfc11900d2729e5bde8ee8190 owns the binding assignment. Read the prompt, slice plan and ledger, project and arc plans/ledgers and Slice02 disposition and retrospective. Read source instructions, README, manifest, ignore rules, format/history guides, fictional records and index, existing DTO/validation/CLI and recursive test fixtures. Read both private snapshots, entrypoint, reconciliation and correction evidence. Private before hashes cover 15 files. The ten original/copy checks and eight-photo visual review belong to accepted Slice02; no new visual claims are made. Two snapshots were read as records and evidence, not fresh photographs. Separate private evidence retains custody details.
+
+Read collaboration-framework and rust-guidelines entrypoints and retained the prior project-management, methodology, closure and prompt-intake reading. Read Rust EH04/22/28, DC05/08, CLI21/27 and cached tempfile 3.27 persist documentation and Unix implementation. Replacement uses rename; no-clobber may use hard links and can leave a temporary link on some platforms. Neither synchronizes automatically.
+
+## Readback
+
+- R01 — The slice plan and expedition API require a private validated history wrapper over the exact versioned wire, with explicit rules-root validation of every snapshot, unique IDs and nondecreasing dates. Selection borrows immutable records and ties follow append order.
+- R02 — The plan and tempfile source require a sibling create-new lock, under-lock read and validation, whole-state serialization and same-parent synced temporary. No-clobber creates and reports refuse existing paths. Append checks unchanged bytes before replacement. Persistence is the commit point. Cooperative locks cannot protect against hostile races or guarantee power-loss durability.
+- R03 — The plan and DTO distinguish unknown, conflict, not applicable, and partial coverage from absence. Render typed evidence and references literally. Compare stable IDs against the immediate predecessor using recorded-knowledge language. Current options and conditional actor come from selection; carry earlier unresolved questions separately without assuming resolution.
+- R04 — The prompt requires a usable fictional workflow and a private generated resume, with original evidence preserved. Never follow provenance paths or infer hidden contents. Refuse existing destinations.
+- R05 — The prompt limits edits to eight named paths, Rust only, no dependency/schema changes. Run current/MSRV native gates, actual rule and fictional validation, exact clean archive workflow and private preservation/refusal checks. Preserve all 28 prior tests.
+- R06 — Return exact source and sanitized receipt plus separate private evidence. Verify source scope and read back the real report against evidence. CDC retains independent acceptance and Sofie the arc gate.
+
+## Proposed disposition
+
+Source commit 1257f5e7393a73f59c48879708151cce3ee8437f on the assigned branch. The eight named paths are src/history.rs, src/lib.rs, src/bin/rules-tool.rs, tests/history.rs, docs/expedition-history.md, examples/expedition/history.md, README.md and AGENTS.md. The source checkout is clean. No Cargo, rules, snapshot schema, fixture or earlier test changes. Private outputs remain ignored.
+
+- R01 proposed done — Typed versioned history validates every entry against the explicit root, preserves nested records, selects exact IDs or the final append, and enforces unique IDs and nondecreasing dates. Public API tests cover two-record equality and a third same-day append.
+- R02 proposed done — Create-new sibling locks, guarded cleanup, regular-file checks, same-parent synced temporary files, no-clobber publication and unchanged-byte checks protect ordinary pre-commit failures. Tests cover invalid inputs, duplicate and earlier dates, existing files, locks, symlinks, directories and missing parents. Persistence is the commit point. Cooperative locking and filesystem durability limits are documented.
+- R03 proposed done — The deterministic report presents current options and table conventions first, then typed board, holdings, piles, evidence and sources. Changes compare stable IDs and describe recorded fields and coverage. Earlier unresolved observations remain separate. Literal escaping is tested with Markdown parsing and hostile-looking fictional text.
+- R04 proposed done — Public guides route the complete create, append, select, export and add-next workflow. A fresh archive exercised three fictional entries and unchanged earlier selection. The private workflow created the history and resume through the production CLI and updated the known entrypoint after backup. The separate private evidence contains the locator and readback.
+- R05 proposed done — Eight-path scope, Rust-only helpers, unchanged dependencies and previous 28 tests preserved. Current and 1.92 test runs each passed 35/35 including one doctest. Both checkout and fresh exact archive passed offline locked formatting, all-target checks, clippy with warnings denied, tests and rustdoc with warnings denied. Rules validation reported 7 topics, 36 icons, 21 actions, 63 crops, 172 local links and PublicOnly. Both fictional snapshots validated.
+- R06 proposed done — Source self-review covered wire and failure boundaries, output receipt failure, escaping, evidence, useful recovery and privacy. Private evidence records actual readback and preservation. Independent CDC disposition and Sofie’s separate arc gate remain outstanding.
+
+## Execution and limits
+
+Source and archive logs are retained beside this report as source-gates-final.log and archive-gates.log. Their SHA-256 values are 5ba5bdd40fcaf3171c0f07bfba230d167ae3af231f1d21129f0504385b6472e8 and 5e0aa7e6cfe620af4d51530d4cb10e31a8e8ae0338e75199e55a7e3bd9bad1a1. The fresh archive used a distinct Cargo target. Public validation had no private edition. No PDF rendering or dependency acquisition occurred.
+
+An initial report test failed because escaped HTML still contained the literal tag text. The implementation now encodes angle brackets and ampersands, and the parser test verifies no active HTML, links or images. A patch application failed on formatted context and was reapplied successfully. A preliminary private export used an older built binary. The generated drafts were preserved privately, the production binary rebuilt, and the final export matched a fresh render byte for byte. An initial scratch verifier invocation used an invalid path, then the correct invocation passed. A before-hash check reported the expected change to the authorized private entrypoint, with the other 14 files unchanged. Private source verification passed for all ten original/copy pairs and 141 evidence locators. Six private refusal controls passed on disposable copies with prior bytes and foreign lock preserved.
+
+Self-review found no remaining known defect. The requested file-based design is implemented with full-history rewrites and cooperative locks. The report retains evidence metadata and therefore can be long. No guarantee is made against hostile filesystem races or power loss. All six rows are proposed done pending independent review. Stop at this slice.
