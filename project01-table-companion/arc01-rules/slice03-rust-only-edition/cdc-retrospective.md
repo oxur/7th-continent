@@ -1,0 +1,11 @@
+# CDC retrospective · Slice 03
+
+2026-12-24 · Accepted7/7 at `e2ad430` by CDC OpenAI Codex gpt-6.1-sol High. CC gpt-6-luna High implemented; no CDC source repair or correction assignment. Sofie's independent arc composition gate remains separate.
+
+The scratch feasibility run resolved engine/MSRV uncertainty before assignment. One Rust intake path removed the actual policy drift found in S02. Testing both invalid mutations and valid schema variations caught over-restriction; the independent42-cell oracle remained separate from structural validation. Page-grouped cropping kept conversion practical, and exact116-file comparisons plus all24/63 visual coverage gave distinct integrity and visual evidence.
+
+Explicit legacy custody preserved owner-generated work without creating a migration framework or using a destructive overwrite option. The AGENTS addendum made the operator's Rust-only requirement durable, including one-off helpers. Keeping the negative textual mention permitted avoids a misleading keyword-only gate. S02 history, reports and obsolete gate results remain attributable instead of being rewritten into Rust acceptance.
+
+Review exposed a reusable verification hazard: Cargo target reuse across identical copied checkouts can retain binaries with another compile-time CARGO_MANIFEST_DIR. Use separate targets per checkout identity and verify actual observed mode/path. CDC rejected the contaminated matrix and reran isolated clean1.92/source-current gates. A private hash-client formatting compile failure and CC's sysctl timing-wrapper failure were retained as harness failures; neither was hidden nor attributed to the source candidate. CC's narrative16-build-script count was corrected against its raw17-entry list and independent metadata.
+
+The remaining limits are explicit: pinned edition only, imperfect searchable extraction, embedded low-resolution glyphs, cached dependencies for offline builds, and actual renderer/cache memory exceeding the68MiB page buffer. No broader edition/cross-platform/performance claim is made. No framework change or new work is proposed. All transferred S02 findings are resolved; arc assembly and Sofie's independent verdict are the only remaining authorized steps.

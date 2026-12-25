@@ -1,6 +1,6 @@
 # Arc 01 · Rules at the table
 
-Current authority: v1.5, including the [Rust-only amendment](#rust-only-amendment--current-authority) below. Earlier Python-specific method and current-execution snapshots are retained as history and superseded by that amendment.
+Current authority: v1.6, including the [Rust-only amendment](#rust-only-amendment--current-authority) below. Slice03 is accepted at `e2ad430`; [assembled arc packet](closing-report.md) awaits Sofie's independent A07 gate. Earlier Python-specific method and current-execution snapshots are retained as history and superseded by the amendment and current handoff.
 
 Deliver a usable offline path from a spoken question to a short, checkable answer and, on the owner’s machine, a picture of the relevant printed rule. The public checkout must be useful by itself.
 
@@ -40,6 +40,7 @@ CDC retains exclusive planning mutation/index ownership; CC alone mutates source
 - v1.4 · 2026-12-24 · Slice 01 accepted at `4f32198` after actual-page/crop review; all reports and retrospective preserved. Opened Slice 02 with deterministic new-output-only private build, crop metadata and native clean/populated offline validation; reuses accepted locations and keeps the unknown fragment unknown. No roadmap/acceptance change.
 
 - v1.5 · 2026-12-24 · Duncan explicitly required Rust for all tooling/tests. Slice 02 reference evidence preserved, delivery superseded and unresolved obligations transferred to a third corrective slice. Pure Rust hayro/lopdf feasibility independently demonstrated; Rust 1.92 and dependency acquisition approved. Arc composition remains open.
+- v1.6 · 2026-12-24 · Slice03 independently accepted7/7 at e2ad430; all9 S02 obligations resolved under explicit Rust-only amendments. CDC reproduced arc walkthrough/integration and assembled closing report/retrospective. A01–A06/A08 done; A07 stays open for Sofie. Planning/index ownership returns to Sofie on the close-packet handoff; project status remains hers to update. No later-arc execution.
 
 ## Rust-only amendment · current authority
 
@@ -48,3 +49,5 @@ Duncan's explicit instruction, relayed by Sofie, is “no Python.” All deliver
 Slice 02 candidate `58f4b81e36ea07843ff0971720fd5edfb4fd5187` has completed independent review, with [attributed evidence and reproduced findings](slice02-illustrated-edition/cdc-verification.md). Its public routing/reference subclaims are useful; its final illustrated-build acceptance is superseded. Outstanding schema findings and build/visual/reproducibility gates transfer explicitly to [Slice 03](slice03-rust-only-edition/slice-plan.md), not to a later arc. Its immutable prompt and verbatim CC report remain history. No more Python commands are authorized.
 
 **Increment 3 · slice03-rust-only-edition** replaces conversion and tests with one small Rust development tool, shared Rust validation and pure Rust PDF/PNG processing. Use hayro `=0.10.0` for rendering, lopdf `=0.48.0` without default features for text, fixed scales and page-grouped crops. Rust 1.92 is the approved MSRV. Dependency acquisition is authorized; lock compatible versions, cache them and demonstrate subsequent offline gates. Two new Rust-engine builds must match one another; comparison with a different engine is visual/source-based, never byte parity. Safely preserve the existing owner-generated old default/peer editions in unique private scratch after manifest/inventory verification, then leave a Rust-generated default edition. Preserve unrelated files and all planning history. Source ownership remains CC; CDC owns planning and independently reviews. Sofie dispatches the immutable assignment and independently gates the assembled arc. Arc closure waits for that result.
+
+Current handoff: Slice01 accepted4f32198, Slice02 delivery superseded with all obligations resolved by Slice03, Slice03 acceptede2ad430. CDC's [composition packet](closing-report.md), [arc retrospective](cdc-retrospective.md) and [ledger](ledger.md) identify exact evidence and limits. A07 is deliberately open; no final arc/project acceptance is asserted by CDC. Source remains clean with Rust-generated default/peer and verified private legacy custody. Upon handoff Sofie owns planning/index and the independent verdict; CDC stops mutation pending further direction. Future arcs remain planned only.
