@@ -1,6 +1,6 @@
 # Arc 01 · Check the deck
 
-**Active · v1.0 · 2026-12-25.** [Project](../project-plan.md) · [Design](../design.md#count-without-disturbing-the-game) · [Ledger](ledger.md)
+**Active · v1.1 · 2026-12-25.** [Project](../project-plan.md) · [Design](../design.md#count-without-disturbing-the-game) · [Ledger](ledger.md)
 
 ## Authority and preflight
 
@@ -22,3 +22,5 @@ Verify the release on a clean checkout and with disposable populated or broken p
 ## Version history
 
 - v1.0 · 2026-12-25 · Opened the deck work in two useful increments.
+
+- v1.1 ·2026-12-25 · CDC opened [Slice01 count-pool](slice01-count-pool/slice-plan.md), [six-row ledger](slice01-count-pool/ledger.md) and immutable [assignment](slice01-count-pool/cc-prompt.md). Source/public factory and p.9 recipe inspected. Explicit pending/adjustment defaults, count provenance, lower-bound excess and non-self-verifying draw inference refine the approved design; categories remain Slice02. Same team and sole CDC planning/index ownership.

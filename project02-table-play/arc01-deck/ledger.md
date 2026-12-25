@@ -12,3 +12,5 @@
 | A06 | Consumable answers | Check actual text, JSON, examples, quick reference, setup guidance and one-command use against the baseline | serious | P01–P02 | open | Pending |
 | A07 | Release composition | Reproduce locked offline gates, old commands and new workflow, preserve prior contracts and review all findings | serious | P06 | open | Pending |
 | A08 | Independent verdict | Sofie repeats the consumer checks at exact candidate and inspects evidence and outstanding issues | serious | Authority | open | Pending |
+
+2026-12-25 · Slice01 opened for A01/A02/A05/A06/A07: [assignment](slice01-count-pool/cc-prompt.md), [child ledger](slice01-count-pool/ledger.md). All arc rows remain open; whole-pool composition A03/A04 stays the second useful slice.
