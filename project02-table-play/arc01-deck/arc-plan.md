@@ -1,6 +1,6 @@
 # Arc 01 · Check the deck
 
-**CDC ready for A08 · v1.3 · 2026-12-25.** [Project](../project-plan.md) · [Design](../design.md#count-without-disturbing-the-game) · [Ledger](ledger.md)
+**Accepted locally · v1.4 · 2026-12-25.** [Project](../project-plan.md) · [Design](../design.md#count-without-disturbing-the-game) · [Ledger](ledger.md)
 
 ## Authority and preflight
 
@@ -28,3 +28,4 @@ Verify the release on a clean checkout and with disposable populated or broken p
 - v1.2 ·2026-12-25 · [Slice01 accepted](slice01-count-pool/cdc-verification.md) at faa89d2; count capability and six-row evidence complete. No structural change surfaced. Opened final planned [Slice02 composition](slice02-composition/slice-plan.md), [ledger](slice02-composition/ledger.md) and immutable [assignment](slice02-composition/cc-prompt.md). Preserve compact count-only replies, add optional whole-pool categories and honest changed/incomplete/contradictory results. A08 remains Sofie's; no later arc authorized.
 
 - v1.3 ·2026-12-25 · [Slice02 accepted](slice02-composition/cdc-verification.md) at ae8736d; six/six rows complete. [Arc composition packet](closing-report.md) and [retrospective](cdc-retrospective.md) account for both slices,A01–A07,prior failures and technical bubble-up. No structural change or silent drop. Only A08 remains pending; project status and independent verdict are Sofie's. CDC returns sole planning/index and source worktree at handoff; no later arc opened.
+- v1.4 · 2026-12-25 · Sofie completed the [independent arc verdict](closing-report.md#independent-arc-verdict) on `ae8736d` and closed A08. All eight criteria are complete. No merge or push.

@@ -1,6 +1,30 @@
-# Arc01 · CDC closing report
+# Arc 01 · Check the deck
 
-CDC composition ready ·2026-12-25 · `ae8736d7c1425355084e08ad3300c9c6586e5f80` on project02/arc01-deck, clean. The approved two increments deliver a cited Action-pool recipe, live count comparison and optional whole-pool composition check. A01–A07 are done; **A08 remains open for Sofie's independent verdict**. Project status is unchanged. [Ledger](ledger.md), [retrospective](cdc-retrospective.md).
+**Accepted locally · 2026-12-25.** All eight [arc criteria](ledger.md) and both slices are complete. Source `ae8736d7c1425355084e08ad3300c9c6586e5f80` remains on `project02/arc01-deck`. Main remains at `046fd98`.
+
+## Independent arc verdict
+
+Sofie reviewed the two slice decisions, the retained failures and fixes, the [CDC retrospective](cdc-retrospective.md) and the assembled evidence at planning `5df916a`. I checked the standard recipe against the English reference and inspected what a player sees in the actual CLI. I accept A08 and the deck capabilities P01 and P02. The remaining project criteria stay open.
+
+One command now gives the standard recipe and checks the supplied counts. The old setup lookup led with hand limits and required another step to locate the formula. A single combined check now reports all 50 cards accounted for **and** flags one missing common Skill alongside one extra nonparticipating portrait. An inferred draw count stays distinct from an observed total. Adding one earned Skill correctly changes the total to 51 while retaining the original categories for comparison.
+
+### Independent reproduction
+
+I built the prior release and the final candidate from separate Git archives with separate Cargo targets. At the final revision, locked offline release tests passed on Rust 1.100.1 (73 native and one doctest, zero ignored). Formatting, release Clippy with warnings denied and validation of 192 public links passed. The following independent Rust checks ran against both the archive release and the local worktree release. Counts are per binary.
+
+| Check | Result |
+| --- | --- |
+| Locations and arithmetic | 219 passed. Twelve recipes, all 32 location-presence patterns for six count sets, four adjusted pools and eleven rejected inputs. |
+| Composition | 176 passed. All 127 nonempty subsets of seven categories in a two-player example, 30 one-card substitutions, ten changed, incomplete, contradictory or unsupported cases and nine malformed inputs. |
+| Existing commands | 250 output comparisons. Of these 240 matched the baseline byte for byte. Only the setup topic and its four aliases changed in text and JSON. All printed chance cells were preserved. |
+
+The archive also loaded two fictional checkpoints in sequence. A separate corrupt history caused the state query to fail as expected. Public deck checks still worked in text and JSON and left the sentinel unchanged. My first verification sequence attempted a Git lookup inside the archive after the comparisons. It stopped before the native gates. I resolved the revision from the source worktree and reran the outstanding checks on that same archive.
+
+The command is ready at `target/release/seventh` inside the dedicated source worktree. It accepts explicit counts. It cannot certify individual card identities or compute probabilities from category counts. The following record preserves the technical review before this verdict.
+
+## CDC handoff at planning `5df916a`
+
+CDC composition ready ·2026-12-25 · `ae8736d7c1425355084e08ad3300c9c6586e5f80` on project02/arc01-deck, clean. The approved two increments deliver a cited Action-pool recipe, live count comparison and optional whole-pool composition check. At handoff A01–A07 were done and A08 awaited independent review. [Ledger](ledger.md), [retrospective](cdc-retrospective.md).
 
 ## Two-slice walk
 
