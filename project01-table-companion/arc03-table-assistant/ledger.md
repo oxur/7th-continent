@@ -1,6 +1,6 @@
 # Arc 03 acceptance
 
-A01–A07 done at 47eb43ab24cc16b59d3ea9431a0f67ba87567afc; A08 is the only open arc row. [CDC closing report](closing-report.md), [arc retrospective](cdc-retrospective.md). All 18 child rows accepted; project status remains separate.
+A01–A08 accepted locally at `47eb43ab24cc16b59d3ea9431a0f67ba87567afc` on 2026-12-24. [CDC closing report](closing-report.md), [arc retrospective](cdc-retrospective.md). All 18 child rows accepted; project status remains separate.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
@@ -11,4 +11,4 @@ A01–A07 done at 47eb43ab24cc16b59d3ea9431a0f67ba87567afc; A08 is the only open
 | A05 | Successive sessions use the same accepted rule and history contracts | Round trip in scratch, run queries, preserve original hashes and inspect tracked boundaries | serious | P04 and P05 | done | [CDC composition](closing-report.md#composition-check) | Scratch history roundtrip and 133 original file hashes passed |
 | A06 | Native gates and performance measured | Current and MSRV locked offline gates, all prior checks, representative new-process timings | correctness-grade | Project | done | [CDC composition](closing-report.md#composition-check) | Four 65-test matrices; exact archive release and 14×10 new-process timing cases |
 | A07 | Findings reconciled | Three slice dispositions, CDC verification and retrospectives, cross-arc limits and bubble-up | correctness-grade | Governance | done | [CDC composition](closing-report.md#composition-check) | Three child dispositions/retrospectives, original failures and technical bubble-up reconciled |
-| A08 | Independent composition accepted | Sofie checks exact candidate and planning packet, records verdict and project status | serious | Authority | open | [Pending independent gate](closing-report.md#independent-arc-gate--pending) | Sofie receives planning/index; project P03–P06 unchanged |
+| A08 | Independent composition accepted | Sofie checks exact candidate and planning packet, records verdict and project status | serious | Authority | done | [Independent verdict](closing-report.md#independent-arc-verdict) | Sofie verified the final archive, both roots, restored history and 162 graph cases. Project P06 remains open |

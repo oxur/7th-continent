@@ -1,6 +1,6 @@
 # Arc 03 · Rust table assistant
 
-**CDC complete · A08 pending · v1.6 · 2026-12-24.** Deliver a stateless, offline `seventh` command that answers a short question with the relevant rule or the current recorded state, its source and any material uncertainty. A player can look up a symbol without a game history and ask about a route without changing the board.
+**Accepted locally · v1.7 · 2026-12-24.** Deliver a stateless, offline `seventh` command that answers a short question with the relevant rule or the current recorded state, its source and any material uncertainty. A player can look up a symbol without a game history and ask about a route without changing the board.
 
 ## Authority and starting point
 
@@ -41,3 +41,5 @@ All3 slices and18 child rows accepted by CDC; final source47eb43ab24cc16b59d3ea9
 - v1.5 · 2026-12-24 · Slice03 initial624ce10 passes independent native64-test source/archive matrices and graph/projection/custody checks, but [Correction01](slice03-map-and-routes/cc-prompt-iteration01.md) is required for explicit-origin human truthfulness and timely corrective intake. Three child rows retained, three open; original failures/reports preserved. No arc closure or project status change; planning/index returned to Sofie pending next review delegation.
 
 - v1.6 · 2026-12-24 · Slice03 Correction01 independently accepted47eb43a; explicit chosen-origin prose and timely corrective intake close its remaining rows, preserving original failures. All3 slices/18 rows accepted; final65-test current/MSRV source/archive and seven-command release/custody composition reproduce A01–A07. Closing report and arc retrospective assembled with project technical bubble-up. A08/project status remain Sofie's; planning/index returns at this handoff, no source integration.
+
+- v1.7 · 2026-12-24 · Sofie closed A08 after the [independent review](closing-report.md#independent-arc-verdict) of `47eb43a` against planning `be5e007`. All 18 child rows and eight arc rows are done. The [project ledger](../ledger.md) keeps operator acceptance separate.

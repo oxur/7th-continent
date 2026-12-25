@@ -1,4 +1,8 @@
-# Arc03 · CDC closing report
+# Arc 03 · Rust table assistant
+
+**Accepted locally at `47eb43a`.** See the [independent verdict](#independent-arc-verdict) for the final disposition. The CDC handoff below records the earlier review stage.
+
+## CDC closing report
 
 **Technical capability delivered at 47eb43ab24cc16b59d3ea9431a0f67ba87567afc; independent A08 pending.** CDC gpt-6.1-sol High assembled this packet on 2026-12-24 after independently accepting all 3 CC increments, 18 child rows. CC gpt-6-luna High alone implemented. Sofie owns the separate arc composition verdict and project status.
 
@@ -56,3 +60,41 @@ Project P03–P06 remain untouched and open for their assigned owners, including
 ## Independent arc gate — pending
 
 Sofie receives planning/index ownership at this committed handoff for A08 and project status. Review source47eb43ab24cc16b59d3ea9431a0f67ba87567afc, this closing report, the ledger, child dispositions and retrospective, then record the attributed independent verdict. Only A08 remains open in the Arc03 ledger; this report does not close the project.
+
+## Independent arc verdict
+
+**Sofie · 2026-12-24 · Accepted locally at `47eb43ab24cc16b59d3ea9431a0f67ba87567afc`.** I reviewed the CDC packet at planning `be5e0077050a318e30e480222e6205d22472bcef`, the [three slice dispositions](ledger.md), the [retrospective](cdc-retrospective.md) and the candidate against integrated `434f529`. This closes A08 and the technical rows P03–P05. [P06](../ledger.md) remains open for the operator. Arc 03 is on its own local branch.
+
+### Independent reproduction
+
+I exported the exact candidate to a fresh directory with its own Cargo target and no private files. Formatting, locked offline all-target checks, Clippy and rustdoc with warnings denied, and both release binaries passed. The current and Rust 1.92.0 suites each passed 65 tests with none ignored. Maintenance validation checked 176 public links and 738 links with the local edition. The release answered the seven roadmap commands in both text and JSON on both roots, including expected unknowns for missing history. I also checked help, ambiguity, malformed usage and failed file or checkpoint selection.
+
+A separate Rust client executed 64 IDs and 214 recorded lookup terms on each root, checked reference files and optional visual paths, and compared the odds to an independent transcription. All 34 percentages and eight blanks matched. All 30 surrounding cells tested returned unknown. My first path check treated a Markdown fragment as part of a filename. I checked the target heading and corrected the probe before rerunning it. The public query paths work without expedition data.
+
+### Offline session walkthrough
+
+I used the release outside its checkout, selected a root, looked up the movement rule and mandatory symbol, and checked the printed 75% for three draws and two required successes. The populated movement answer links to the illustration on page 19. The Curse answer gives the discard destination and the difference between sources across deck exhaustion. The save answer separates the adventure consequence from the independent Curse loss.
+
+In disposable storage I created a history from the earlier record, queried it, appended the next record and exported the resume. Both files matched their originals byte for byte. Eight pairs of state and card answers matched across the original and reconstructed histories in both formats. I compared figures, players, decisions, shared holdings and piles with the snapshot. A standalone earlier snapshot and a named earlier checkpoint withheld later discoveries. A hidden number remained a reference. The selected map matched the recorded board, and six scoped route replies and the map survived reload. This tests recovery of recorded knowledge. A photograph alone cannot certify a formal save.
+
+My eight fictional boards included split figures, duplicate numbers, signed coordinate extremes and a blocked edge with a detour. An independent test varied four links among missing, blocked and open with complete or partial coverage. All 162 results and paths matched. There were 54 direct routes, four detours, 52 uncertain negatives, 33 blocked outcomes and 19 disconnected outcomes. At `624ce10` the graph passed but a hypothetical zero-step route incorrectly described the figures as present. I reproduced that failure, requested a correction and verified the distinction in both release builds at `47eb43a`. A chosen starting point now describes the query. Only a shared recorded origin describes the figures.
+
+### New process timings
+
+On macOS 15.7.9 arm64 with Rust 1.100.1, I timed a rotating sequence of 21 new release processes per command per root, 294 launches in total. The interval includes process startup through captured output. All exits succeeded, stderr was empty and each case returned identical bytes on repetition. These measurements include ordinary OS caching. The public archive and populated checkout used their respective binaries. Several public queries returned early with unknown state, so the columns represent different workloads.
+
+| Command | Public median (min–max), ms | Populated median (min–max), ms |
+|---|---:|---:|
+| `rules movement` | 4.242 (2.855–8.273) | 2.999 (2.587–7.054) |
+| `icon mandatory` | 4.594 (2.801–10.613) | 2.998 (2.747–3.249) |
+| `card 007` | 3.989 (2.803–25.289) | 4.465 (4.070–5.309) |
+| `state` | 4.056 (2.836–13.394) | 4.605 (4.344–8.704) |
+| `map` | 4.136 (2.576–13.971) | 4.547 (4.274–8.122) |
+| `reachable 007` | 4.387 (2.935–33.954) | 4.576 (4.241–5.532) |
+| `odds --cards 3 --stars 2` | 4.514 (2.884–13.789) | 3.056 (2.882–5.030) |
+
+### Cross-arc findings and limits
+
+The original [rules](../arc01-rules/closing-report.md#sofies-independent-gate) retain page evidence and optional private images. The [expedition](../arc02-expedition-memory/closing-report.md#independent-arc-verdict) retains human transcription, explicit uncertainty and source labels. The CLI consumes both without changing the edition inputs, dependencies or history model. I checked the 14-path source delta, ignore rules and planning changes for private material. All 133 private files in the new checkout and main matched the baseline. The earlier expedition checkout matched all 17 expedition files. It has no illustrated edition, which I excluded from that checkout’s corrected comparison. Main remains authoritative for future records.
+
+The initial reading gaps in slices 01 and 03 remain recorded. Both correction reviews and the independent checks above address the affected behavior. The additive rejecting test arm preserved existing rule assertions. The final state output groups repeated unknown reasons. No outstanding technical finding blocks local use. The graph reports recorded connections and their evidence. The players still check physical cards and decide how to act. The measurements give no present reason to maintain a database or service for this workload.
