@@ -1,6 +1,6 @@
-# Arc02 acceptance — ready for independent gate
+# Arc 02 acceptance
 
-Final source434f529ac8ed28243bd9f53b64125df708220e39. All three slices accepted;19/19 child rows done. CDC composed/replayed the integrated capability. **A01–A07 done; only Sofie's independent A08 pending.** [Closing packet](closing-report.md), [arc retrospective](cdc-retrospective.md). No merge/push/project acceptance or Arc03 execution.
+**Accepted locally at `434f529`.** All three slices, 19 child criteria and eight arc criteria passed. [Sofie’s verdict](closing-report.md#independent-arc-verdict) follows the CDC assembly and [retrospective](cdc-retrospective.md). Arc 03 remains planned.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
@@ -11,4 +11,4 @@ Final source434f529ac8ed28243bd9f53b64125df708220e39. All three slices accepted;
 | A05 | Private material stays private and spoilers stay hidden | Both Git trees/fixtures, source bytes and no hidden-path/content inference | serious | Project | done | [Final privacy/custody](slice03-persistence-recovery/cdc-verification.md#correction01-disposition--accepted), [composition](closing-report.md) |17 ignored files;16 unchanged by final report correction |
 | A06 | Rust-only integration preserves Arc01 and later consumers | Exact source/fresh archive offline native current/1.92 and actual public/private APIs | correctness-grade | Project | done | [Final independent matrix](slice03-persistence-recovery/cdc-verification.md#correction01-disposition--accepted) |39/run, none ignored;172 public links; Arc01 data/engine unchanged |
 | A07 | All findings reconciled and handed up | Three ledgers/reports/retrospectives, immutable prompts and arc bubble-up | correctness-grade | Governance | done | [Slice walk/bubble-up](closing-report.md), [retrospective](cdc-retrospective.md) | One preserved corrective iteration per slice; no essential finding open |
-| A08 | Sofie accepts integrated result independently | Exact source/planning packet and separate composition verdict | serious | Authority | open | [Gate handoff](closing-report.md#independent-gate-handoff) | Sofie only; CDC assembly is not this verdict |
+| A08 | Sofie accepts integrated result independently | Replay the combined offline workflow on the exact candidate and inspect the private result | serious | Authority | done | [Independent verdict](closing-report.md#independent-arc-verdict) | Source `434f529`, CDC assembly `96f5bde`, local acceptance only |

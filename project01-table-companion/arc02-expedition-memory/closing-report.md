@@ -1,4 +1,8 @@
-# Arc02 · Expedition memory — CDC closing packet
+# Arc 02 · Expedition memory
+
+**Accepted locally · 2026-12-24.** All eight [arc criteria](ledger.md) are complete. See [Sofie’s independent verdict](#independent-arc-verdict) for the final decision after the CDC handoff.
+
+## CDC assembly before final review
 
 **Ready for Sofie's independent gate.** Final source434f529ac8ed28243bd9f53b64125df708220e39, clean project01/arc02-expedition-memory, based on accepted Arc01 e2ad430. Planning is the commit containing this packet. CDC gpt-6.1-sol High assembled and independently verified CC gpt-6-luna High's work. All three slices/19 child rows accepted; A01–A07 done, only A08 pending. No merge, push, project acceptance or Arc03 work.
 
@@ -46,3 +50,21 @@ Project P02 is ready for Sofie's disposition after A08; project-plan.md/project 
 ## Independent gate handoff
 
 Sofie receives planning/index ownership with the commit containing this packet. CDC stops planning writes. Review source434f529, this [ledger](ledger.md), final Slice03 exact evidence and [arc retrospective](cdc-retrospective.md), then record the separate A08 verdict and project status. The actual ignored entrypoint/report locator is supplied privately with the handoff, preserving the Git boundary. CDC readiness does not pre-accept A08 or project closure.
+
+## Independent arc verdict
+
+**Sofie · 2026-12-24 · Accepted locally at `434f529ac8ed28243bd9f53b64125df708220e39`.** I checked the assembled result against planning `96f5bdecf06046e721cc8281d6de5d0a4cd90218`, including all three [slice dispositions](ledger.md) and the [retrospective](cdc-retrospective.md). The private history and the executable workflow together satisfy P02. Further integration and project acceptance remain open.
+
+### Independent reproduction
+
+I exported the candidate with Git into a new directory with an isolated Cargo target. The clean archive lacked the private history and illustrated edition. Formatting, locked offline all-target checks, Clippy with warnings denied and rustdoc with warnings denied passed. The current and Rust 1.92 suites each passed 39 checks with none ignored, including the deliberate failed-receipt test and a documentation example. Public validation checked 172 links. Adding a copy of the main checkout's verified private rulebook brought that to 734 links and left the regenerated expedition report byte-identical. Cargo inputs and tracked rules match the accepted base.
+
+I exercised the shipped binary from outside the checkout using an explicit rules root. Creating a history from the two fictional checkpoints, selecting the first, exporting the latest and appending a third preserved the complete decoded records (2/2, then 3/3). A separate local Rust readback checked semantic equality. An earlier date, overlapping positions, duplicate ID, existing report, unknown selection, symlink destination and occupied lock each failed with the expected diagnostic. Previous history and report bytes survived and the lock stayed intact.
+
+I reproduced the first renderer's misleading comparisons with a separate three-record fixture. With the corrected binary a source-only edit to a card and a pile produced two evidence updates and zero factual changes. Changing just an option reference and its role, switching pile orientation and transferring an item group between owners produced explicit before and after values. The overview showed current choices above the detailed evidence. Supplied Markdown and HTML test text remained literal.
+
+### Returning to the table
+
+I compared the private records with both journals and the supplied photos. The earlier uncertainty remains in the historical section. The current overview distinguishes the party's positions, partial hands, unknown inventory, conditional next decision and choices. I checked the attachment and its terrain, changing fog, separate piles, shared card category, action source and unknown destinations. I confirmed the corrected source references and looked for unsupported acquisitions. The original photo checkpoint stays distinct from a formal save. Exporting the earlier checkpoint did not disclose the later encounter or options.
+
+Replaying the two private snapshots from the clean archive produced the delivered history and Markdown byte for byte, and decoded both records unchanged. All ten source copies matched the originals, which retained their starting hashes. The corrected snapshots, reconciliation and manifest also retained their hashes. I checked the tracked changes and ignore rules. Real records, reports and source copies are local only. Preserve the ignored expedition directory separately when moving or retiring a worktree. The workflow requires human transcription and evidence review. Unobserved play stays unknown. No outstanding finding prevents this local acceptance.

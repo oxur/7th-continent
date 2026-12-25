@@ -1,6 +1,6 @@
 # Arc 02 · Expedition memory
 
-**Ready for independent gate · v1.7 · 2026-12-24.** Resume a physical expedition from an offline, private history. A fresh reader can recover the last known board and belongings, see what changed and distinguish observations, options and unresolved questions without replaying an action or discovering an unseen card.
+**Accepted locally · v1.8 · 2026-12-24.** Resume a physical expedition from an offline, private history. A fresh reader can recover the last known board and belongings, see what changed and distinguish observations, options and unresolved questions without replaying an action or discovering an unseen card.
 
 ## Authority and dependencies
 
@@ -37,3 +37,5 @@ From a clean exact archive with cached dependencies, run the native gates, valid
 - v1.6 · 2026-12-24 · Slice03 candidate1257f5e passed independent history/storage/native/custody controls; R01/R02/R05 reproduced. Issued bounded correction01 for informative fact/provenance differences and human-first report overview after actual readback and reference-only counterexample. Preserve prior evidence and only regenerate the known private report. No format/scope change; arc closure held.
 
 - v1.7 · 2026-12-24 · All three slices accepted; final source434f529. CDC reproduced integrated public/private recovery, human report and safety/privacy/native checks; A01–A07 done. Assembled [closing report](closing-report.md) and distinct [arc retrospective](cdc-retrospective.md). Only Sofie's independent A08 is pending. Planning/index handed back to Sofie with this packet; project status/integration and Arc03 remain outside CDC execution.
+
+- v1.8 · 2026-12-24 · Sofie accepted [A08](closing-report.md#independent-arc-verdict) and closed [P02](../ledger.md) on the local candidate after replaying both histories and the corrected reporting cases. All work remains in its owning worktree. Keep the private expedition directory when moving or retiring the worktree.

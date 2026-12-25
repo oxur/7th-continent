@@ -1,7 +1,7 @@
 ---
 project: project01-table-companion
 status: active
-version: 1.3
+version: 1.4
 depends-on: [owner-supplied English Rulebook.pdf for illustrated builds]
 blocks: []
 related: [oxur/7th-continent, private expedition journals]
@@ -22,12 +22,12 @@ The 24-page English book interleaves columns, symbols and examples. Extraction a
 ## Roadmap and delivery
 
 1. **[Arc 01 · Rules](arc01-rules/arc-plan.md)** — [accepted locally](arc01-rules/closing-report.md#sofies-independent-gate) at `e2ad430` on `project01/arc01-rules`. The Markdown reference works independently. A Rust tool builds and checks the optional private illustrated edition from the owner’s pinned PDF. The third slice resolved all transferred obligations under the Rust-only directive.
-2. **[Arc 02 · Expedition memory](arc02-expedition-memory/arc-plan.md)** — active. Consume accepted rule IDs, existing private expedition journals and voluntarily supplied photos. Deliver ignored `expedition/` records plus tracked formats and synthetic examples. Preserve dated Markdown journals and snapshots, observed card identity including variant, terrain coordinates and attachments, hands, inventories, quests, figures and remaining uncertainties. Reconcile discrepancies before changing current state. A photo checkpoint and the printed save procedure have different effects. Demonstrate an offline round trip and a spoiler-safe diff.
+2. **[Arc 02 · Expedition memory](arc02-expedition-memory/arc-plan.md)** — [accepted locally](arc02-expedition-memory/closing-report.md#independent-arc-verdict) at `434f529` on `project01/arc02-expedition-memory`. Versioned snapshots and history preserve observed state, uncertainty and evidence. The Rust tools validate and append checkpoints and export a readable recovery report with separate changes to facts and sources. Keep private records in ignored `expedition/` and preserve them separately during integration.
 3. **Arc 03 · Rust table assistant** — planned. Read accepted rule files and optionally a validated expedition snapshot. Deliver a stateless `seventh` binary with help, human and JSON responses, source refs and explicit unknowns. Route rules and icon queries, show encountered cards and state, draw a map, check reachable destinations against connections and blocking events, and look up printed odds within their assumptions. Test `rules movement`, `icon mandatory`, `card 007`, `state`, `map`, `reachable 007` and `odds --cards 3 --stars 2`. Separate the terrain graph from rule cross-references. Prefer simple adjacency lists until evidence warrants a library. Measure representative cold queries and correctness on the target machine.
 
 ## Definition of done
 
-Per Duncan's explicit 2026-12-24 direction, all delivered tooling and tests use Rust. No Python runtime, wrapper, scripts or dependency files remain in source. Earlier Python-specific build/test requirements and claims are historical evidence, superseded for current acceptance. Arc 01 now includes Slice 03 to make the same private illustrated edition through pure Rust dependencies, with direct offline build and user-visible validation from a clean checkout. Rust 1.92 is approved for this unpublished tool; dependency acquisition is authorized, followed by pinned/locked offline checks. Arc 02 is authorized. Arc 03 remains planned only.
+Per Duncan's explicit 2026-12-24 direction, all delivered tooling and tests use Rust. No Python runtime, wrapper, scripts or dependency files remain in source. Earlier Python-specific build/test requirements and claims are historical evidence, superseded for current acceptance. Arc 01 now includes Slice 03 to make the same private illustrated edition through pure Rust dependencies, with direct offline build and user-visible validation from a clean checkout. Rust 1.92 is approved for this unpublished tool; dependency acquisition is authorized, followed by pinned/locked offline checks. Arc 02 is accepted locally. Arc 03 remains planned only.
 
 A fresh session can find and substantiate a ruling offline, resume the private expedition, and use the CLI against the same revision of both inputs. Unknown evidence stays unknown. Test both an empty public checkout and a populated local one. The [project ledger](ledger.md) requires a combined walkthrough, independent evidence and Duncan’s explicit project acceptance.
 
@@ -43,3 +43,4 @@ Use the orphan `planning` worktree under `.worktrees/planning/project01-table-co
 - v1.1 · 2026-12-24 · Duncan required Rust for all tooling/tests. Superseded Python-only acceptance, added Arc 01's third corrective slice and approved Rust 1.92/dependency acquisition. CDC records this as Sofie's delegated scribe; final project status remains Sofie's handoff responsibility.
 - v1.2 · 2026-12-24 · Sofie closed Arc 01 and P01 after the independent review. Apply the source AGENTS.md directive to future work, including one-off helpers. Prefer Rust crates and implement gaps in Rust. No Python. Arcs 02 and 03 remain planned. Integration and project acceptance remain open.
 - v1.3 · 2026-12-24 · Duncan approved local integration of Arc 01 and the three-slice Arc 02 with the same autonomous team. Fast-forwarded main from `191c2bd` to `e2ad430`. Corrected the stale pre-verdict summary in the Arc 01 ledger against A07 and planning `b3ecbe8`. Project acceptance and Arc 03 remain outside this assignment.
+- v1.4 · 2026-12-24 · Closed Arc 02 and P02 after independent composition review. Carry the typed history, distinctions between current options and historical questions, and verified separation of facts and evidence into future work. Human review of transcribed records remains necessary. Arc 03 and the project gates stay open.
