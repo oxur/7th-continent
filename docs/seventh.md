@@ -224,4 +224,6 @@ attached Permanent event's placement arrow was already performed.
 A plain curve does not establish an action. For a banner, match the
 pictograph and value as well as checking the involved item. Colour alone
 is insufficient. Use the returned visual route when a local edition exists.
+Stable `icon.` and `action.` IDs must match exactly, ignoring case. A missing
+ID stays unknown. Use an ordinary word such as `decipher` to search hints.
 [Icon key](../rules/icons.md) · [Visual guide](../rules/visual-guide.md)

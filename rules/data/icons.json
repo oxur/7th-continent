@@ -606,7 +606,7 @@
       "appearance": "Brown square",
       "meaning": "Apply only during an action of the matching type while involved.",
       "conditions": [
-        "Apply eligible hand, Permanent event or Quest item effects as printed. Use an inventory item and lower its durability once."
+        "Apply eligible hand, Permanent event or Quest item effects as printed. For an inventory item, use it and lower its durability once."
       ],
       "confusions": [
         "A white square offers an action."

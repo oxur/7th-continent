@@ -62,7 +62,10 @@ normalization and cannot equal an ID or name. Text arrays are nonempty.
 References follow the page contract above. Public text must be nonblank
 and free of terminal controls. Reject unknown or duplicate fields.
 
-Exact IDs and names precede checked phrases, followed by ordinary aliases
-and token matching. An absent file preserves the older lookup behavior.
+Icon and action IDs must match exactly, ignoring case and surrounding
+whitespace. An unknown dotted `icon.` or `action.` ID stays unknown.
+Natural words remain searchable. Exact names precede checked phrases,
+followed by ordinary aliases and token matching. An absent file preserves
+the older presentation behavior.
 Both query loading and checkout validation reject a malformed supplied file.
 This presentation file is outside the six rendering inputs.

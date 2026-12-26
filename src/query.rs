@@ -587,6 +587,28 @@ impl RuleBook {
             });
         }
         let entries = self.entries(command);
+        // A dotted icon/action namespace requests an exact stable ID. Never
+        // reinterpret a missing ID as a title, hint, or token query.
+        let id_request = command == Command::Icon
+            && query.trim().split_once('.').is_some_and(|(prefix, _)| {
+                prefix.eq_ignore_ascii_case("icon") || prefix.eq_ignore_ascii_case("action")
+            });
+        if id_request
+            && !entries
+                .iter()
+                .any(|e| e.id.eq_ignore_ascii_case(query.trim()))
+        {
+            return Ok(Reply {
+                schema_version: 1,
+                command,
+                status: Status::Unknown,
+                answer: None,
+                candidates: Vec::new(),
+                uncertainties: vec![
+                    "No matching reference ID. Use a name or an informal search hint.".into(),
+                ],
+            });
+        }
         if command == Command::Rules
             && !entries
                 .iter()

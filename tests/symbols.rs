@@ -123,12 +123,6 @@ fn prompts_and_frames_agree_in_api_and_cli() {
             vec!["Banishment alone", "divider", "green-to-gold"],
         ),
         (
-            "icon.banish",
-            Status::Unknown,
-            None,
-            vec!["Banishment alone", "divider"],
-        ),
-        (
             "banner",
             Status::Answered,
             Some("icon.banner"),
@@ -354,6 +348,7 @@ fn primary_metadata_and_non_item_frames_agree() {
     for word in ["hand", "Permanent", "Quest", "inventory", "durability once"] {
         assert!(condition.contains(word), "{word}");
     }
+    assert!(condition.contains("For an inventory item"));
     for page in [11, 12, 21, 24] {
         assert!(
             matching["source_refs"]
@@ -368,4 +363,98 @@ fn primary_metadata_and_non_item_frames_agree() {
     for word in ["hand", "Permanent", "Quest", "inventory", "durability once"] {
         assert!(text.contains(word), "{word}");
     }
+}
+
+#[test]
+fn dotted_ids_are_exact_and_natural_hints_remain_searchable() {
+    let book = RuleBook::load(root()).unwrap();
+    for file in ["icons.json", "actions.json"] {
+        let data: Value =
+            serde_json::from_slice(&fs::read(root().join("rules/data").join(file)).unwrap())
+                .unwrap();
+        for record in data["records"].as_array().unwrap() {
+            let id = record["id"].as_str().unwrap();
+            for query in [id.to_owned(), id.to_ascii_uppercase(), format!("  {id}  ")] {
+                let reply = book.icon(&query).unwrap();
+                assert_eq!(reply.status, Status::Answered, "{query}");
+                let actual = match reply.answer.unwrap() {
+                    Answer::Icon(a) => a.details.id,
+                    Answer::Action(a) => a.details.id,
+                    _ => panic!("unexpected kind"),
+                };
+                assert_eq!(actual, id, "{query}");
+            }
+        }
+    }
+    for query in [
+        "action.decipher",
+        "action.cuneiform",
+        "icon.banner.value",
+        "icon.permanent.event",
+        "icon.banish",
+        "ACTION.DECIPHER",
+        "Icon.Banner.",
+        "icon. banish",
+        "action.letter-marks!",
+    ] {
+        let reply = book.icon(query).unwrap();
+        assert_eq!(reply.status, Status::Unknown, "{query}");
+        assert!(
+            reply.answer.is_none() && reply.candidates.is_empty(),
+            "{query}"
+        );
+        for json in [false, true] {
+            let out = cli(root(), query, json);
+            assert!(out.status.success());
+            let expected = if json {
+                query::render_json(&reply).unwrap()
+            } else {
+                query::render_text(&reply)
+            };
+            assert_eq!(
+                String::from_utf8(out.stdout).unwrap(),
+                format!("{expected}\n"),
+                "{query}"
+            );
+        }
+    }
+    for query in ["decipher", "cuneiform", "green to gold"] {
+        assert_eq!(
+            book.icon(query).unwrap().status,
+            Status::Answered,
+            "{query}"
+        );
+    }
+    let banish = book.icon("icon banish").unwrap();
+    assert_eq!(banish.status, Status::Unknown);
+    assert!(query::render_text(&banish).contains("Banishment alone"));
+}
+
+#[test]
+fn banishment_references_use_the_verified_page() {
+    let data: Value =
+        serde_json::from_slice(&fs::read(root().join("rules/data/symbol-queries.json")).unwrap())
+            .unwrap();
+    let query = data["queries"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|q| {
+            q["phrases"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|p| p == "banish")
+        })
+        .unwrap();
+    let refs = query["source_refs"].as_array().unwrap();
+    assert!(!refs.is_empty());
+    assert!(
+        refs.iter()
+            .all(|r| r["pdf_page"] == 17 && r["printed_page"] == 17)
+    );
+    assert!(
+        refs.iter()
+            .any(|r| r["locator"].as_str().unwrap().contains("Banish a card"))
+    );
 }
