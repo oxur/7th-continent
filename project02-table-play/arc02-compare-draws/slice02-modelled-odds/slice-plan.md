@@ -1,6 +1,6 @@
 # Slice02 · Compare modelled draws
 
-Open · v1.0 ·2026-12-25. [Arc](../arc-plan.md),[ledger](ledger.md),immutable [assignment](cc-prompt.md). Start clean0dc7c6c7f52c82beb67e4a3215bfdfdb3b3a1842 on project02/arc02-compare-draws. Existing CC Luna High alone implements; CDC Sol High owns planning/index and independent review,Sofie A08. Arc02 only; no new agents,Python,dependencies,private mutations,merge/push or later work. This is the second/final approved increment.
+Open · v1.1 ·2026-12-25. [Arc](../arc-plan.md),[ledger](ledger.md),immutable [assignment](cc-prompt.md). Start clean0dc7c6c7f52c82beb67e4a3215bfdfdb3b3a1842 on project02/arc02-compare-draws. Existing CC Luna High alone implements; CDC Sol High owns planning/index and independent review,Sofie A08. Arc02 only; no new agents,Python,dependencies,private mutations,merge/push or later work. This is the second/final approved increment.
 
 ## Explicit profile and command
 
@@ -45,3 +45,5 @@ Measure representative mixed50-card release through draw12 (including stars1..10
 CDC inspected accepted scorer/range/CLI/public data contracts,actual pinned pp.11–13/17–18,and independently enumerated the worked/correlation examples. Verified N100/u128/gain headroom and escalated RSS tooling. Retain unchanged framework/Rust/closure guidance; performance PF01–05,13,15,23,27 were read in bounded sections after recovering an initial truncated aggregate. Slice01's late reading recovery is disclosed; CC must complete all required new reading before edits. No unresolved interface/source-boundary question; helper layout/private collection choice belongs to CC.
 
 - v1.0 ·2026-12-25 · Final approved increment,with bounded exact integer model and transparent cells. N100/common-denominator choice follows Sofie's input; no new dependency or scope expansion. Singular/active-effect polish is additive authorized follow-through.
+
+- v1.1 ·2026-12-25 · Sofie's additive M05 consumer emphasis during active execution: before-draw headings identify draw count and rounded display; omitted minimum explicitly leaves legality unchecked; unresolved effects explicitly label the known-effects baseline provisional. Contradictory/resource results give one useful repair hint. Keep human notes compact/grouped. Relayed directly to CC after original intake; no new row,source path,scope or assignment. Issued prompt remains immutable.

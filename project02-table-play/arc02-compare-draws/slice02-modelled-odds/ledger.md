@@ -10,3 +10,5 @@ Six rows open. CC proposes; CDC independently verifies. Public rules and fiction
 | M04 | Work and input remain bounded | N100/state/transition/grid/file caps,hostile counts/files/ranges,measured mixed50 through12 wall/RSS | serious | A06 | open | Pending |
 | M05 | Real consumers preserve prior contracts | Text/JSON/help/guides/profiles,printed/model provenance,shared tally and singular/active7 polish,old queries/privacy | serious | A02/A04/A07 | open | Pending |
 | M06 | Exact release and attributable review packet | All81 prior checks,current/MSRV/native+doc,optimized/fresh archive,three-context no-write walks,timely intake/self-review | serious | A07 | open | Pending |
+
+2026-12-25 · M05 review emphasis from Sofie: explicit before-draw/draw-count/rounded headings,legality unchecked without a minimum,provisional baseline for unresolved effects,and actionable unsupported hints. Relayed during active implementation; same six rows/source boundary,original prompt preserved.
