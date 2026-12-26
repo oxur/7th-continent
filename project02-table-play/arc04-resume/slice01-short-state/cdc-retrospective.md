@@ -1,0 +1,7 @@
+# Slice01 · CDC retrospective
+
+The pure physical-link projection now serves short state, card context and Markdown without changing the stored formats. Independent controls caught issues that green native gates initially missed: full human counts and Fog context had not received the short view's evidence treatment. Testing the actual value line across each consumer made the correction precise. Checkpoint-scoped identity also preserved two prior questions that an inherited ID-only dedup silently lost.
+
+The author's unboxed variant was avoidable: inspect adjacent large response variants before fixing a public API recipe. CC surfaced the lint conflict and the numbered correction adopted the established Box shape. Every additive direction was committed before dispatch; original instructions and failure history remain attributable. The first lint log was overwritten, so future attempts must use unique log names from the first gate, not only after a frozen revision. Its occurrence is preserved honestly, without claiming unavailable full output.
+
+The common example became shorter (26 to 16 lines) while retaining raw evidence in JSON/full views. It still needs one resume command. Slice02 should reuse the existing route engine, keep the list compact, retain explicit hypothetical origins and test all changed human consumers alongside their structured payloads. No new scope or framework change is proposed.

@@ -1,6 +1,6 @@
 # Arc 04 · Resume and choose
 
-**Active · v1.0 · 2026-12-26.** [Project](../project-plan.md#authority-and-status) · [Design](../design.md#resume-and-choose) · [Ledger](ledger.md)
+**Active · v1.3 · 2026-12-26.** [Project](../project-plan.md#authority-and-status) · [Design](../design.md#resume-and-choose) · [Ledger](ledger.md)
 
 ## Authority and preflight
 
@@ -26,3 +26,5 @@ Walk [P04 and P06](../ledger.md) on the exact final revision, including all earl
 - v1.1 · 2026-12-26 · CDC opened [Slice01](slice01-short-state/slice-plan.md), six rows and immutable assignment. Fixed `state --short`/API and additive answer kind; existing StateAnswer and snapshot/history storage retained. Ground context through physical links and known event attachment, not prose/number inference. Snapshot lacks typed actor/action-availability fields; display recorded assertions and conditional conventions without manufacturing these states. Slice02 remains destination selection. No scope expansion.
 
 - v1.2 · Sofie approved checkpoint-scoped historical identity correction in Slice01 addendum01 after CDC reproduced ID-only dedup losing a distinct prior question. Preserve every prior unresolved record with its checkpoint/evidence; narrow full-state historical-content compatibility exception, unchanged shape and normal baseline. No later scope.
+
+- v1.3 · Slice01 accepted at b1cee98 after independent exact-archive gates, 139 release consumers and per-row review. A01–A03 done. All three numbered addenda and disclosed failed attempts remain preserved, including the overwritten first lint log. Final increment and arc composition remain open; no later scope or P07 decision.

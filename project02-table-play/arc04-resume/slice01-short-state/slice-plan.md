@@ -1,6 +1,6 @@
 # Slice 01 · Resume the selected checkpoint
 
-Active · v1.0 · 2026-12-26. [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Immutable assignment](cc-prompt.md).
+Accepted · v1.4 · 2026-12-26. [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Immutable assignment](cc-prompt.md).
 
 Start clean `ef43b4c4f7719cca046c6a43e892470916e26957` on `project02/arc04-resume`, `.worktrees/p02-arc04-resume`. Existing CC implements; CDC owns planning/index and independent acceptance; Sofie A08. First of two approved increments. Rust only, fictional inputs only, no dependencies, source-format migration, later work, merge or push.
 
@@ -21,3 +21,5 @@ CDC inspected snapshot types and decision validation, selected-history filtering
 - v1.2 · [Numbered addendum02](cc-prompt-iteration02.md) corrects CDC's initial unboxed Answer variant after CC reported the Clippy large-enum failure. Use StateSummary(Box<StateAnswer>) like adjacent variants; no lint suppression, JSON/behavior change, new paths or rows. CC explicitly raised the initial binding conflict rather than silently changing it. Preserve failure and rerun gates.
 
 - v1.3 · [Numbered addendum03](cc-prompt-iteration03.md), committed before dispatch/fresh archive, addresses independent intermediate consumer failures: unqualified inferred full-state count and known Fog location mislabeled unknown. Full-state physical contexts and repeated report values must meet the same evidence contract; keep JSON unchanged. Inferred inventory group qualification now passes after CC self-review. Requiring full/short/card/report controls and preserving intermediate gates/failures; no new paths, rows or later routing work.
+
+- v1.4 · CDC independently accepted b1cee98, S01–S06 done. Exact archive gates/release and 139 consumer calls pass. Verification, verbatim CC report and distinct retrospective preserve all defects/attempts and the overwritten first-lint-log limitation. No slice deferral. Return to the final approved increment; arc composition/A08 remain open.
