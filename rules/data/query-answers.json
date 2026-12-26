@@ -279,7 +279,7 @@
       "topic_id": "rule.setup-and-limits",
       "phrases": ["advanced skills", "advanced skill"],
       "summary": "Advanced Skills have a printed experience purchasing cost. Buy them when the game offers the opportunity.",
-      "conditions": ["They are not ordinary starting common or portrait Skills. A cost alone does not identify a card."],
+      "conditions": ["They are not ordinary starting common or portrait Skills. A cost alone does not identify a card. Use `seventh deck` to count the pool."],
       "source_refs": [{"source_id":"rulebook-en-2017","pdf_page":6,"printed_page":6,"locator":"Skill purchasing cost"},{"source_id":"rulebook-en-2017","pdf_page":23,"printed_page":23,"locator":"Advanced Skill cards"}]
     },
     {

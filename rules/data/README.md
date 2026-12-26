@@ -43,5 +43,7 @@ page rules as broad briefs. Both query loading and checkout validation check
 this contract. Schema 1 remains readable without a focused field. Reply JSON
 remains schema 1.
 
-These presentation records are not among the six rendering inputs. Existing
-private editions remain usable without rebuilding. See [table queries](../../docs/seventh.md).
+These presentation records are not among the six rendering inputs. A change
+only to query presentation does not require rebuilding an edition. Changes to
+any of the six rendering inputs, including icon metadata, require a fresh
+edition under the [visual guide](../visual-guide.md). See [table queries](../../docs/seventh.md).

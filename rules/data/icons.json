@@ -253,6 +253,12 @@
         },
         {
           "source_id": "rulebook-en-2017",
+          "pdf_page": 12,
+          "printed_page": 12,
+          "locator": "Hand size limit and Satchel chart"
+        },
+        {
+          "source_id": "rulebook-en-2017",
           "pdf_page": 15,
           "printed_page": 15,
           "locator": "Card types"

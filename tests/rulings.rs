@@ -26,6 +26,18 @@ fn fixture() -> tempfile::TempDir {
     temp
 }
 
+fn public_fixture() -> tempfile::TempDir {
+    let temp = fixture();
+    for name in ["README.md", "AGENTS.md"] {
+        fs::copy(root().join(name), temp.path().join(name)).unwrap();
+    }
+    for name in ["docs", "examples"] {
+        copy_tree(&root().join(name), &temp.path().join(name));
+    }
+    seventh_rules::validate_checkout(temp.path()).unwrap();
+    temp
+}
+
 fn read_briefs(root: &Path) -> Value {
     serde_json::from_slice(&fs::read(root.join("rules/data/query-answers.json")).unwrap()).unwrap()
 }
@@ -116,7 +128,12 @@ fn focused_rulings_answer_the_question_in_both_formats() {
             "advanced skills",
             "rule.setup-and-limits",
             6,
-            vec!["experience purchasing cost", "opportunity", "not ordinary"],
+            vec![
+                "experience purchasing cost",
+                "opportunity",
+                "not ordinary",
+                "seventh deck",
+            ],
         ),
         (
             "turn",
@@ -248,7 +265,7 @@ fn canonical_and_nonfocused_queries_keep_their_roles() {
 #[test]
 fn focused_records_are_strict_and_shared_with_checkout_validation() {
     for case in 0..15 {
-        let temp = fixture();
+        let temp = public_fixture();
         let mut v = read_briefs(temp.path());
         match case {
             0 => v["schema_version"] = json!(99),
@@ -269,9 +286,15 @@ fn focused_records_are_strict_and_shared_with_checkout_validation() {
         }
         write_briefs(temp.path(), &v);
         assert!(RuleBook::load(temp.path()).is_err(), "{case}");
+        let error = seventh_rules::validate_checkout(temp.path()).unwrap_err();
+        let path = match error {
+            seventh_rules::ValidationError::Json { path, .. }
+            | seventh_rules::ValidationError::Invalid { path, .. } => path,
+            other => panic!("unexpected validation failure: {other}"),
+        };
         assert!(
-            seventh_rules::validate_checkout(temp.path()).is_err(),
-            "{case}"
+            path.ends_with("rules/data/query-answers.json"),
+            "{case}: {path:?}"
         );
     }
     let temp = fixture();
