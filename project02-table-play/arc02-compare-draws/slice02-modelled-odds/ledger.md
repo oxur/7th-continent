@@ -1,0 +1,12 @@
+# Slice02 acceptance
+
+Six rows open. CC proposes; CDC independently verifies. Public rules and fictional profiles only; no private facts/outputs in Git.
+
+| ID | Criterion | Verify | Significance | Origin | Status | Evidence |
+|---|---|---|---|---|---|---|
+| M01 | Explicit joint profiles and shared exact model | Strict bounded profile input,group binomial DP,mass and exhaustive small-deck all-k/threshold oracles,correlation control | correctness-grade | A03/A05 | open | Pending |
+| M02 | Expanded comparison is exact and usable | Worked fractions/gains,single/both axes/grid,lossless >2^53,tiny/near-certain and before-rounding gain controls | correctness-grade | A04 | open | Pending |
+| M03 | Unsupported contexts retain honest cells | Incomplete/contradictory/ordered/effects,minimum/lock,zero/N/N+1,mixed valid and unknown cells | serious | A05 | open | Pending |
+| M04 | Work and input remain bounded | N100/state/transition/grid/file caps,hostile counts/files/ranges,measured mixed50 through12 wall/RSS | serious | A06 | open | Pending |
+| M05 | Real consumers preserve prior contracts | Text/JSON/help/guides/profiles,printed/model provenance,shared tally and singular/active7 polish,old queries/privacy | serious | A02/A04/A07 | open | Pending |
+| M06 | Exact release and attributable review packet | All81 prior checks,current/MSRV/native+doc,optimized/fresh archive,three-context no-write walks,timely intake/self-review | serious | A07 | open | Pending |

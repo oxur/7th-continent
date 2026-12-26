@@ -1,6 +1,6 @@
 # Slice01 · Read the chart and count a hand
 
-Open · v1.0 ·2026-12-25. [Arc](../arc-plan.md), [ledger](ledger.md), immutable [assignment](cc-prompt.md). Source project02/arc02-compare-draws in .worktrees/p02-arc02-compare-draws starts clean ae8736d7c1425355084e08ad3300c9c6586e5f80. Existing CDC Sol High owns planning/index and independent review; CC Luna High alone edits source. Same approved Autonomous team, Arc02 only. No new agents,Python,dependencies,private game facts/writes,merge/push or later arcs. Sofie owns A08.
+Accepted · v1.1 ·2026-12-25. [Arc](../arc-plan.md), [ledger](ledger.md), immutable [assignment](cc-prompt.md). Source project02/arc02-compare-draws in .worktrees/p02-arc02-compare-draws starts clean ae8736d7c1425355084e08ad3300c9c6586e5f80. Existing CDC Sol High owns planning/index and independent review; CC Luna High alone edits source. Same approved Autonomous team, Arc02 only. No new agents,Python,dependencies,private game facts/writes,merge/push or later arcs. Sofie owns A08.
 
 Deliver a usable comparison of printed draw columns and a tally of revealed symbols. Keep every existing single printed lookup byte-compatible. Exact profile modelling remains Slice02; this slice establishes its shared scoring function without adding a profile loader or model.
 
@@ -35,3 +35,5 @@ Run locked offline fmt/check-all-targets/Clippy-D,current+1.92 native tests and 
 CDC inspected existing CLI parse/public dispatch,query enums/odds/render/data contracts and existing rejecting test helper; read actual odds data and rule topics. Directly viewed complete pinned pp.11–13,17–18: all34 percentages/eight blanks, complementary halves, confirmed7 effects and pile boundaries. Captured114 actual old text/JSON outputs from the accepted ae8736d archive for review. Retain completed unchanged framework/Rust/closure guidance; new shared scorer is intentionally independent of the future probability algorithm. No unresolved source-boundary conflict.
 
 - v1.0 ·2026-12-25 · First approved useful increment: printed comparison plus hand tally, with shared scoring for Slice02. No profile/model/extra slice opened.
+
+- v1.1 ·2026-12-25 · CDC accepted0dc7c6c7f52c82beb67e4a3215bfdfdb3b3a1842; six/six rows complete with [verification](cdc-verification.md),[report](closing-report.md) and [retrospective](cdc-retrospective.md). CC's late required-read recovery and CDC fixture failures are explicitly preserved,not relabelled timely/source defects. Singular-pair/active7 text follow-through is owned by final Slice02,not an extra slice.
