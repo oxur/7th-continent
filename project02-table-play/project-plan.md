@@ -1,7 +1,7 @@
 ---
 project: project02-table-play
-status: paused
-version: 1.7
+status: active
+version: 1.8
 depends-on: [project01-table-companion]
 blocks: []
 related: [oxur/7th-continent]
@@ -9,7 +9,7 @@ related: [oxur/7th-continent]
 
 # Project 02 · Keep the game moving
 
-**Paused after [Arc 03](arc03-rulings/closing-report.md#independent-arc-verdict) · v1.7 · 2026-12-26.** [Arc 01 accepted locally](arc01-deck/closing-report.md#independent-arc-verdict) · [Design](design.md) · [Acceptance ledger](ledger.md) · [Project 01 closeout](../project01-table-companion/closing-report.md)
+**[Arc 04 active](arc04-resume/arc-plan.md) · v1.8 · 2026-12-26.** [Arc 01 accepted locally](arc01-deck/closing-report.md#independent-arc-verdict) · [Design](design.md) · [Acceptance ledger](ledger.md) · [Project 01 closeout](../project01-table-companion/closing-report.md)
 
 The offline companion already makes a session easier to resume. The long interruptions came when we needed to reconcile a real deck, describe a picture without knowing its name, or combine several replies to decide what to do. The next release should answer those questions in the words players use. The most useful answer often ends with one specific thing to check on the table.
 
@@ -30,7 +30,7 @@ The same total could include an Advanced Skill acquired legitimately later. Ask 
 | 03 · Find a ruling by sight | Ask about a drawing or a rule in ordinary language. Distinguish similar symbols and show the condition that changes the ruling. | Delivered focused `rules` and `icon` replies, alternatives and conditional guidance for the [example questions](design.md#questions-in-the-players-words). Includes checked pages, validation and illustrated routes. |
 | 04 · Resume and choose | See where everyone is, what is recorded here, where we can walk and what needs checking. Keep estimates visible beside the figures they qualify. | `state`, `card`, `map`, `reachable` and the exported resume. Uses selected checkpoint evidence and existing terrain links. No new save format assumed. |
 
-Order reflects the proposed priority. Each increment includes help, offline examples, text and JSON, tests and review. [Arc 01](arc01-deck/arc-plan.md) closed at `ae8736d` on the local branch `project02/arc01-deck`. Arc 02 continues that branch and closed locally at `ca3b7d4` on `project02/arc02-compare-draws`. Arc 03 continued that branch and closed locally at `ef43b4c` on `project02/arc03-rulings`. Arc 04 remains proposed. Plan each in detail when it comes up. The first deck comparison leads directly to the next question, “What does one more card buy us?” Prioritise that comparison over extra catalogue work. Keep the existing printed lookup intact and make modelled results opt-in.
+Order reflects the proposed priority. Each increment includes help, offline examples, text and JSON, tests and review. [Arc 01](arc01-deck/arc-plan.md) closed at `ae8736d` on the local branch `project02/arc01-deck`. Arc 02 continues that branch and closed locally at `ca3b7d4` on `project02/arc02-compare-draws`. Arc 03 continued that branch and closed locally at `ef43b4c` on `project02/arc03-rulings`. [Arc 04](arc04-resume/arc-plan.md) starts from that accepted revision. The first deck comparison leads directly to the next question, “What does one more card buy us?” Prioritise that comparison over extra catalogue work. Keep the existing printed lookup intact and make modelled results opt-in.
 
 ## Definition of done
 
@@ -40,9 +40,9 @@ Keep the accepted seven commands usable, preserve existing saved records and kee
 
 ## Authority and status
 
-Duncan selected the same Autonomous Mode as [Project 01](../project01-table-companion/project-plan.md) and initially limited the run to Arc 01. After its acceptance on 2026-12-25 he explicitly continued into Arc 02. On 2026-12-26 he continued the same mode for **Arc 03 only**. This run ends at the [independent arc verdict](arc03-rulings/closing-report.md#independent-arc-verdict). No later arc, merge, publication or push. Project acceptance stays with Duncan. Preserve the accepted source baseline `046fd98`, the planning base `628ebad` and the private records in main.
+Duncan selected the same Autonomous Mode as [Project 01](../project01-table-companion/project-plan.md) and initially limited the run to Arc 01. After its acceptance on 2026-12-25 he explicitly continued into Arc 02. On 2026-12-26 he continued the same mode for **Arc 03 only**. After the [Arc 03 verdict](arc03-rulings/closing-report.md#independent-arc-verdict) he explicitly continued with the same team for **Arc 04 only**. Stop at its independent verdict. P07 remains Duncan’s. No later arc, merge, publication or push. Project acceptance stays with Duncan. Preserve the accepted source baseline `046fd98`, the planning base `628ebad` and the private records in main.
 
-Sofie leads design, manages scope and independently checks the arc. Resume the same OpenAI Codex contexts and requested settings. CDC (`/root/cdc`, gpt-6.1-sol High) owns technical planning, CC assignments, independent slice review, integration review and retrospectives. CC (`/root/cc`, gpt-6-luna High) implements and tests. No substitutions or CRC. Settings are the recorded team selection, with no separate runtime attestation. Use the [arc preflight](arc03-rulings/arc-plan.md) for ownership and gates.
+Sofie leads design, manages scope and independently checks the arc. Resume the same OpenAI Codex contexts and requested settings. CDC (`/root/cdc`, gpt-6.1-sol High) owns technical planning, CC assignments, independent slice review, integration review and retrospectives. CC (`/root/cc`, gpt-6-luna High) implements and tests. No substitutions or CRC. Settings are the recorded team selection, with no separate runtime attestation. Use the [arc preflight](arc04-resume/arc-plan.md) for ownership and gates.
 
 ## Version history
 
@@ -54,3 +54,4 @@ Sofie leads design, manages scope and independently checks the arc. Resume the s
 - v1.5 · 2026-12-25 · [Closed Arc 02](arc02-compare-draws/closing-report.md#independent-arc-verdict). P05, P08 and P09 accepted independently. P06 has further compatibility evidence and remains open for the integrated walkthrough. The model requires an explicit unordered profile. No later work or publication authorised.
 - v1.6 · 2026-12-26 · Duncan opened [Arc 03](arc03-rulings/arc-plan.md) with the same Autonomous Mode team. Focus on player phrasing and rulings grounded in verified pictures.
 - v1.7 · 2026-12-26 · Closed Arc 03 at `ef43b4c` after the ruling and picture walkthrough. P03 accepted. P04, the full P06 walkthrough and Duncan’s P07 decision remain open.
+- v1.8 · 2026-12-26 · Duncan authorised [Arc 04](arc04-resume/arc-plan.md) on the same Autonomous Mode terms. P04 and the integrated P06 walkthrough are in scope.

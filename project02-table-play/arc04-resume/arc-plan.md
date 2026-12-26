@@ -1,0 +1,24 @@
+# Arc 04 · Resume and choose
+
+**Active · v1.0 · 2026-12-26.** [Project](../project-plan.md#authority-and-status) · [Design](../design.md#resume-and-choose) · [Ledger](ledger.md)
+
+## Authority and preflight
+
+Duncan authorised Arc 04 only in the same Autonomous Mode. Sofie owns scope and independent composition review. Resume the approved OpenAI contexts and requested settings from the project plan unchanged, with no separate runtime attestation. CDC takes sole planning/index ownership after opening, directly assigns CC, independently verifies and accepts or returns each slice, composes the arc and records retrospectives. Use the project-management and work-verification guides, engineering-methods intake and numbered immutable instructions for changes, including additions. Preserve failed attempts and exact reports. Limit corrections to five per slice. Return planning to Sofie for A08, P04 and P06. Escalate real blockers or changes of scope. Stop here without merge, push, publication, project close or a P07 decision.
+
+Clean preflight with Rust 1.100.1 and 1.92 available, locked offline metadata, accepted source `ef43b4c4f7719cca046c6a43e892470916e26957`, planning `cbe6c1f0be704aa05355504aef75b4b2bead859d` and unchanged main `046fd98`. CC owns only `project02/arc04-resume` in `.worktrees/p02-arc04-resume`. Update AGENTS.md routing. Check identity before edits and handoffs. Use Rust for code, tests and helpers. Keep private inputs, images and generated output outside Git. Use fictional records, never the household history. Preserve existing formats and commands and avoid new dependencies.
+
+## Two useful increments
+
+1. **Resume the selected game.** Give a short state view that tells players where they are and what choices and checks are actually recorded. Keep full evidence available. Use existing structured links from selected snapshots and histories. Carry the distinctions through card lookup and the Markdown resume. Show inference beside the value, unassigned rewards, conventions and earlier questions explicitly. Do not parse prose or invent action availability.
+2. **Choose where to walk.** List destinations without specifying a target, using the same evidence and route logic as a single lookup. Show printed numbers and figures on map, card and path views where recorded. Preserve known, unknown and conflicted data, split and hypothetical origins, inferred routes, incomplete coverage, blocked routes and separate attached events. Refer to the printed departure action. Players decide.
+
+CDC refines the interfaces in the slice assignments. Each increment includes help, guide, usable fictional examples, both formats, regression and counterexample tests, real release checks and independent verification.
+
+## Composition and stop
+
+Walk [P04 and P06](../ledger.md) on the exact final revision, including all earlier query families and examples, public/private isolation, controls, offline tests, lint, docs, optimized binaries, reference validation and comparison of player steps. Capture the prior baseline before changes. Prepare a short reproducible fictional walkthrough for Duncan. No guessing a hidden card, following an evidence locator, private save migration, game automation or unsolicited personal-data run.
+
+## Version history
+
+- v1.0 · 2026-12-26 · Opened the two increments at the accepted Arc 03 revision.
