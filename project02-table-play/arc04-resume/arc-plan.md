@@ -1,6 +1,6 @@
 # Arc 04 · Resume and choose
 
-**CDC complete; A08 pending · v1.6 · 2026-12-26.** [Project](../project-plan.md#authority-and-status) · [Design](../design.md#resume-and-choose) · [Ledger](ledger.md)
+**Accepted locally · v1.7 · 2026-12-26.** [Project](../project-plan.md#authority-and-status) · [Design](../design.md#resume-and-choose) · [Ledger](ledger.md)
 
 ## Authority and preflight
 
@@ -34,3 +34,5 @@ Walk [P04 and P06](../ledger.md) on the exact final revision, including all earl
 - v1.5 · Slice02 initial dbfd4e8 passes independent route/gate checks but is held for displayed-context source completeness and explicit-origin heading. Correction01 preserves original reports/evidence and fixes four existing paths. A02/A03 provenance claims reopen pending new contrasting-source proof; prior child acceptance stays historical. No scope expansion or P07 change.
 
 - v1.6 · Both planned slices independently accepted, final75500d1. A01–A07 composition and integrated P06 reproduced; F01/F02 and reopened provenance claims resolved. Final reports, per-row evidence, actual step comparison and distinct retrospectives complete. No deferred scope, extra slice or project amendment. A08/project disposition and P07 remain reserved. Return clean frozen source and sole planning/index ownership to Sofie; no later work.
+
+- v1.7 · 2026-12-26 · Sofie accepted A08, P04 and P06 at `75500d1`. [Independent verdict](closing-report.md#independent-arc-verdict). The run ends here. Duncan retains P07.

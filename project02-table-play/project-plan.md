@@ -1,7 +1,7 @@
 ---
 project: project02-table-play
-status: active
-version: 1.8
+status: paused
+version: 1.9
 depends-on: [project01-table-companion]
 blocks: []
 related: [oxur/7th-continent]
@@ -9,7 +9,7 @@ related: [oxur/7th-continent]
 
 # Project 02 · Keep the game moving
 
-**[Arc 04 active](arc04-resume/arc-plan.md) · v1.8 · 2026-12-26.** [Arc 01 accepted locally](arc01-deck/closing-report.md#independent-arc-verdict) · [Design](design.md) · [Acceptance ledger](ledger.md) · [Project 01 closeout](../project01-table-companion/closing-report.md)
+**[Arc 04 accepted locally](arc04-resume/closing-report.md#independent-arc-verdict) · Awaiting player acceptance · v1.9 · 2026-12-26.** [Arc 01 accepted locally](arc01-deck/closing-report.md#independent-arc-verdict) · [Design](design.md) · [Acceptance ledger](ledger.md) · [Project 01 closeout](../project01-table-companion/closing-report.md)
 
 The offline companion already makes a session easier to resume. The long interruptions came when we needed to reconcile a real deck, describe a picture without knowing its name, or combine several replies to decide what to do. The next release should answer those questions in the words players use. The most useful answer often ends with one specific thing to check on the table.
 
@@ -28,9 +28,9 @@ The same total could include an Advanced Skill acquired legitimately later. Ask 
 | 01 · Check the deck | First ship the standard opening recipe and live count comparison together. Follow with category checks for common Skills, participating portraits and selected Curses. Show exactly which pile or category still needs checking. | Delivered `seventh deck`, `rules setup`, quick reference and CLI guide. Uses the pinned English setup rules on p. 9 and explicit counts. Independent of private history. |
 | 02 · Compare draws | [Extend the probability table](design.md#compare-draws) beyond six cards using exact counts for a supplied deck. Show the gain from one more card, then tally actual successes with the same scoring rules. | Delivered printed `odds`, explicit `odds --profile` and `tally` commands. Requires the scoring rules on pp. 11–13 and an explicit card profile. The deck check can verify totals. A synthetic profile makes this work independent of any private session. |
 | 03 · Find a ruling by sight | Ask about a drawing or a rule in ordinary language. Distinguish similar symbols and show the condition that changes the ruling. | Delivered focused `rules` and `icon` replies, alternatives and conditional guidance for the [example questions](design.md#questions-in-the-players-words). Includes checked pages, validation and illustrated routes. |
-| 04 · Resume and choose | See where everyone is, what is recorded here, where we can walk and what needs checking. Keep estimates visible beside the figures they qualify. | `state`, `card`, `map`, `reachable` and the exported resume. Uses selected checkpoint evidence and existing terrain links. No new save format assumed. |
+| 04 · Resume and choose | See where everyone is, what is recorded here, where we can walk and what needs checking. Keep estimates visible beside the figures they qualify. | Delivered `state --short`, the detailed and exported resume, linked `card` context, numbered `map` and `reachable` with or without a target. Reads existing snapshots and histories. |
 
-Order reflects the proposed priority. Each increment includes help, offline examples, text and JSON, tests and review. [Arc 01](arc01-deck/arc-plan.md) closed at `ae8736d` on the local branch `project02/arc01-deck`. Arc 02 continues that branch and closed locally at `ca3b7d4` on `project02/arc02-compare-draws`. Arc 03 continued that branch and closed locally at `ef43b4c` on `project02/arc03-rulings`. [Arc 04](arc04-resume/arc-plan.md) starts from that accepted revision. The first deck comparison leads directly to the next question, “What does one more card buy us?” Prioritise that comparison over extra catalogue work. Keep the existing printed lookup intact and make modelled results opt-in.
+Order reflects the proposed priority. Each increment includes help, offline examples, text and JSON, tests and review. [Arc 01](arc01-deck/arc-plan.md) closed at `ae8736d` on the local branch `project02/arc01-deck`. Arc 02 continues that branch and closed locally at `ca3b7d4` on `project02/arc02-compare-draws`. Arc 03 continued that branch and closed locally at `ef43b4c` on `project02/arc03-rulings`. [Arc 04](arc04-resume/closing-report.md#independent-arc-verdict) continued that branch and closed locally at `75500d1` on `project02/arc04-resume`. The first deck comparison leads directly to the next question, “What does one more card buy us?” Prioritise that comparison over extra catalogue work. Keep the existing printed lookup intact and make modelled results opt-in.
 
 ## Definition of done
 
@@ -40,7 +40,7 @@ Keep the accepted seven commands usable, preserve existing saved records and kee
 
 ## Authority and status
 
-Duncan selected the same Autonomous Mode as [Project 01](../project01-table-companion/project-plan.md) and initially limited the run to Arc 01. After its acceptance on 2026-12-25 he explicitly continued into Arc 02. On 2026-12-26 he continued the same mode for **Arc 03 only**. After the [Arc 03 verdict](arc03-rulings/closing-report.md#independent-arc-verdict) he explicitly continued with the same team for **Arc 04 only**. Stop at its independent verdict. P07 remains Duncan’s. No later arc, merge, publication or push. Project acceptance stays with Duncan. Preserve the accepted source baseline `046fd98`, the planning base `628ebad` and the private records in main.
+Duncan selected the same Autonomous Mode as [Project 01](../project01-table-companion/project-plan.md) and initially limited the run to Arc 01. After its acceptance on 2026-12-25 he explicitly continued into Arc 02. On 2026-12-26 he continued the same mode for **Arc 03 only**. After the [Arc 03 verdict](arc03-rulings/closing-report.md#independent-arc-verdict) he explicitly continued with the same team for **Arc 04 only**. The run ends at the independent arc verdict. P07 remains Duncan’s. See the [fictional walkthrough](arc04-resume/closing-report.md#try-it-with-a-fictional-table). No later arc, merge, publication or push. Project acceptance stays with Duncan. Preserve the accepted source baseline `046fd98`, the planning base `628ebad` and the private records in main.
 
 Sofie leads design, manages scope and independently checks the arc. Resume the same OpenAI Codex contexts and requested settings. CDC (`/root/cdc`, gpt-6.1-sol High) owns technical planning, CC assignments, independent slice review, integration review and retrospectives. CC (`/root/cc`, gpt-6-luna High) implements and tests. No substitutions or CRC. Settings are the recorded team selection, with no separate runtime attestation. Use the [arc preflight](arc04-resume/arc-plan.md) for ownership and gates.
 
@@ -55,3 +55,4 @@ Sofie leads design, manages scope and independently checks the arc. Resume the s
 - v1.6 · 2026-12-26 · Duncan opened [Arc 03](arc03-rulings/arc-plan.md) with the same Autonomous Mode team. Focus on player phrasing and rulings grounded in verified pictures.
 - v1.7 · 2026-12-26 · Closed Arc 03 at `ef43b4c` after the ruling and picture walkthrough. P03 accepted. P04, the full P06 walkthrough and Duncan’s P07 decision remain open.
 - v1.8 · 2026-12-26 · Duncan authorised [Arc 04](arc04-resume/arc-plan.md) on the same Autonomous Mode terms. P04 and the integrated P06 walkthrough are in scope.
+- v1.9 · 2026-12-26 · Arc 04 accepted at `75500d1`. P04 and P06 complete. All four arcs are accepted locally. The project remains open for Duncan’s P07 decision.

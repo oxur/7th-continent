@@ -1,6 +1,6 @@
 # Arc 04 · Acceptance
 
-[Arc plan](arc-plan.md) · [Project ledger](../ledger.md) · CDC complete · 7 of 8 accepted; A08 pending.
+[Arc plan](arc-plan.md) · [Project ledger](../ledger.md) · Accepted locally · 8 of 8 complete.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -11,7 +11,7 @@
 | A05 | Explain the route | Verify numbered paths, map and figures, inferred edges, incomplete and blocked paths, nearby events, departure cost and earlier checkpoints. | correctness-grade | P04 | done | Slice02 CDC D03/D05: actual figures, numbered paths, hypothetical origins, separate events, incomplete/blocked evidence and departure action. |
 | A06 | Safe output and inputs | Natural punctuation, terminal controls, JSON values, Markdown safety, invalid input, unknowns, legacy snapshots, no overwritten reports and unchanged private inputs. | serious | P04, P06 | done | Final controls/raw JSON/Markdown, 96 legacy calls, 98 unchanged root files and actual report readback/refusal. |
 | A07 | Integrated release | Walk P06 end to end across all commands, prior and new paths, clean, populated and malformed history. Compare player steps. Run exact locked offline gates and check all inputs. | serious | P06 | done | Final CDC composition: 123 native plus one doctest on both toolchains, full gates/release, 150 public pairs, 34 illustrated pairs/23 paths and measured steps. |
-| A08 | Independent verdict | Sofie independently reproduces the release and reconciles both slices, P04 and P06. P07 remains Duncan’s. | serious | Authority | open | Pending |
+| A08 | Independent verdict | Sofie independently reproduces the release and reconciles both slices, P04 and P06. P07 remains Duncan’s. | serious | Authority | done | [Independent arc verdict](closing-report.md#independent-arc-verdict) |
 
 ## Assignment history
 
@@ -23,3 +23,5 @@
 - 2026-12-26 · Final [Slice02](slice02-destinations/ledger.md) opened after accepted predecessor. Immutable [assignment](slice02-destinations/cc-prompt.md) covers A04/A05 and remaining A06/A07/P06. A01–A03 retained subject to affected final regressions. A08/project/P07 remain reserved.
 - 2026-12-26 · Initial Slice02 dbfd4e8 held: mixed-source context support is incomplete (F01), and explicit list-origin heading lacks its resolved label (F02). A02/A03 reopened only for the newly discriminated provenance claim; prior child acceptance/history remains. [Correction01](slice02-destinations/cc-prompt-iteration01.md) is bounded to existing paths. A04–A07/A08 remain open; no silent deferral.
 - 2026-12-26 · Correction01 at 75500d1 independently accepted; both slices six-of-six. Final composition freshly reproduces A01–A07, including the reopened provenance claims and integrated P06. [Closing report](closing-report.md), [CDC evidence](cdc-verification.md), [retrospective](cdc-retrospective.md). Only A08 remains open; project status/P07 reserved. Source and planning hand back clean with the packet.
+
+2026-12-26 · Sofie accepted A08 after independently checking the corrected mixed-source case, historical question identities, list and individual route agreement, printed and modelled examples, private input isolation and illustrated integration at `75500d1`. P04 and P06 are complete. P07 remains open.
