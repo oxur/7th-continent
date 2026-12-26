@@ -1,6 +1,6 @@
 # Project 02 · Acceptance
 
-**Paused after [Arc 02](arc02-compare-draws/ledger.md) · 5 of 9 accepted.** [Project plan](project-plan.md) · [Design](design.md)
+**[Arc 03 active](arc03-rulings/ledger.md) · 5 of 9 accepted.** [Project plan](project-plan.md) · [Design](design.md)
 
 Run the consumer checks against an identified release revision. Use synthetic records and preserve the actual replies, observed misses and corrected attempts. CDC independently reproduces P01–P06 and P08–P09 as each arc is authorised. P07 belongs to Duncan. Arc 01 evidence covers deck checks only.
 
@@ -24,3 +24,4 @@ Run the consumer checks against an identified release revision. Use synthetic re
 - 2026-12-25 · Sofie closed Arc 01, P01 and P02 on the local branch. Two slices and eight arc criteria accepted. P03–P09 remain open. No further arc, integration or publication authorised.
 - 2026-12-25 · Duncan authorised Arc 02. P05, P08, P09 and the draw-related part of P06 are under review. No new acceptance yet.
 - 2026-12-25 · Sofie closed Arc 02 at `ca3b7d4`. Accepted P05, P08 and P09. P03, P04, P06 and P07 stay open. No merge or push.
+- 2026-12-26 · Opened [Arc 03](arc03-rulings/ledger.md) for P03 and the corresponding part of P06. The five accepted rows remain in effect.

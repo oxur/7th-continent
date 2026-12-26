@@ -1,0 +1,24 @@
+# Arc 03 · Find a ruling by sight
+
+**Active · v1.0 · 2026-12-26.** [Project](../project-plan.md) · [Player questions](../design.md#questions-in-the-players-words) · [Ledger](ledger.md)
+
+## Authority and preflight
+
+Duncan continued the same Autonomous Mode for Arc 03. Sofie owns scope and independent arc review. CDC takes sole planning and index ownership in the planning worktree after opening. Use the same existing contexts and settings recorded in the [project](../project-plan.md#authority-and-status). CDC directly manages CC, issues immutable assignments, reviews each candidate independently and records numbered corrections (up to five per slice), receipts, cdc-verification.md, closing reports and retrospectives. Return planning to Sofie for A08. Escalate exhausted retries, scope changes or permission blockers. No merge, push, later arc or publication.
+
+CC owns only `project02/arc03-rulings` in `.worktrees/p02-arc03-rulings` from accepted `ca3b7d44e317326b6bc70e74611ef891d1ae5abf`. Check identity before edits and handoffs. Update AGENTS.md branch routing. Rust only for code, helpers, tests and verification. Use independent targets and locked offline builds. Read the necessary passages completely before editing. Check the pinned English book and actual images under main read-only. Keep extracts, pictures, private records and household details out of Git.
+
+## Delivery
+
+1. **Ask for a rule.** Deliver direct answers to the rules questions in all seven design groups, including Skill retention, cost and lock, setup and XP, turns, fog versus movement, Permanent events, banishment and replacement, food and Quest items. Lead with the answer and give the condition that changes it. Keep stable topic IDs and grounding. Preserve the broader topic when using a focused lookup. A match for the wrong question counts as a miss.
+2. **Describe a symbol.** Cover the icon prompts and related shape and frame distinctions in the same design. Compare the pictures directly. Distinguish an action from an effect and a placement restriction, and distinguish an arrow from banishment. Include crossed utensils, banner design and value. Use player vocabulary as search terms. Identify which descriptions are informal and which names the book establishes. For uncertain shapes offer relevant alternatives or a grounded unknown. Do not invent a name, visual match, crop, unseen outcome or recovery amount.
+
+CDC can refine interfaces and scope boundaries within the design. Include guide and quick-reference support, CLI help, text and schema-compatible JSON, checked data and validation, tests and an actual consumer walk in each increment. Prefer existing references and crops. Check visual guide and optional edition compatibility. No external lookup service, image recognition, card harvesting, automatic state or private history reads, model or resume changes.
+
+## Composition and stop
+
+Capture the baseline, then replay all 17 named prompts in both formats and record answers, misses, ambiguity, pages and steps needed for a picture lookup. Exercise alternatives, unknowns, confusing near matches, malformed inputs, public reference checks, earlier commands, private file independence and unchanged inputs in clean, populated and broken contexts. Check locked offline tests, formatting, Clippy, docs and optimized release on an exact archive. Preserve failed attempts. CDC returns A01–A07, frozen worktrees and evidence. Sofie independently verifies P03 and affected P06 at A08. Full P06 and operator acceptance stay open.
+
+## Version history
+
+- v1.0 · 2026-12-26 · Opened the two complementary ways of looking up a ruling.
