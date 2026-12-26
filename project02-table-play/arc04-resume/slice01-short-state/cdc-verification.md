@@ -30,3 +30,7 @@ The accepted baseline lost one of two distinct questions under a reused local de
 CC reports the first lint log was overwritten by an intermediate rerun. Its occurrence survives the conversation and exact report, but its complete on-disk output is unavailable; that limitation is retained, not reconstructed. Other failed helper/test/selector/early-consumer attempts remain disclosed and retained as described by CC. CDC preserved intermediate binaries and failing consumer controls. A CDC harness expectation was refined before final execution: short alternatives need their inferred qualifier, while ordinary non-inferred alternatives need not repeat the observed label; original helper source remains. Final gates and all affected consumers were rerun.
 
 No source repair was made by CDC. No unresolved correctness finding or deferred slice row remains. Slice02 owns destination selection, numbered route/map/card context, final safety/integration and the P06 step comparison. Sofie retains A08/project decisions; P07 is Duncan's.
+
+## Final composition note
+
+At75500d1, Arc04 reran the affected full/short/card/report, unknown/partial/inferred, historical-namespace, controls and no-clobber consumers. The later mixed-source gap and its correction are disclosed in Slice02; the original Slice01 verdict remains historical, not silently relabelled. Source products are the fifteen eligible committed paths; there were no supporting planning artifacts. Runtime evidence uses the assigned private override. No slice scope was dropped or deferred.

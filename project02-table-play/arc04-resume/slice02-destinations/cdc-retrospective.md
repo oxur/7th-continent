@@ -1,0 +1,7 @@
+# Slice02 · CDC retrospective
+
+Delegating every list entry to the existing individual checker kept route semantics stable. A separate graph oracle still mattered: equality alone could certify two equally wrong results. The final 324-scenario walk checked both equivalence and outcomes, while real text probes kept hypothetical origins separate from actual figures. The ordinary choice between two other terrains fell from three commands to one; short resume and public deck/icon queries kept their one-command cost.
+
+Contrasting source IDs found a gap that all-one-source fixtures concealed. Text reused physical context correctly, but its source collector did not follow every record that supplied a label. Correction01 now reuses the same location resolution for dependency collection and tests both inclusion and exclusion. The lesson is specific: when a projection displays another record's metadata, give its provenance a distinct fixture source. Do not infer a universal cause from one defect or solve it by including every source.
+
+The first-slice recommendation to preserve unique attempt logs was applied; the initial candidate, report, failed provenance controls and recovered harness assumptions remain attributable. Every new assignment was committed before dispatch, and no reviewer repaired source. Two harmless harness assumptions were corrected transparently: negative empty-list wording and intended no-expedition hypothetical/departure text. No new scope or framework edit is proposed. Parent A08 remains independent.

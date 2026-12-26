@@ -1,6 +1,6 @@
 # Arc 04 · Resume and choose
 
-**Active · v1.5 · 2026-12-26.** [Project](../project-plan.md#authority-and-status) · [Design](../design.md#resume-and-choose) · [Ledger](ledger.md)
+**CDC complete; A08 pending · v1.6 · 2026-12-26.** [Project](../project-plan.md#authority-and-status) · [Design](../design.md#resume-and-choose) · [Ledger](ledger.md)
 
 ## Authority and preflight
 
@@ -32,3 +32,5 @@ Walk [P04 and P06](../ledger.md) on the exact final revision, including all earl
 - v1.4 · Opened final [Slice02](slice02-destinations/slice-plan.md) at accepted b1cee98. Bare reachable delegates every physical terrain to the existing individual checker; explicit/split/uncertain origins retain their semantics. Additive destination/figure response views preserve typed board knowledge and storage, with map/card/path labels and integrated A07/P06 checks. No third slice or later scope.
 
 - v1.5 · Slice02 initial dbfd4e8 passes independent route/gate checks but is held for displayed-context source completeness and explicit-origin heading. Correction01 preserves original reports/evidence and fixes four existing paths. A02/A03 provenance claims reopen pending new contrasting-source proof; prior child acceptance stays historical. No scope expansion or P07 change.
+
+- v1.6 · Both planned slices independently accepted, final75500d1. A01–A07 composition and integrated P06 reproduced; F01/F02 and reopened provenance claims resolved. Final reports, per-row evidence, actual step comparison and distinct retrospectives complete. No deferred scope, extra slice or project amendment. A08/project disposition and P07 remain reserved. Return clean frozen source and sole planning/index ownership to Sofie; no later work.

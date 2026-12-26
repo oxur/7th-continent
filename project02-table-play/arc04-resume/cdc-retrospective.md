@@ -1,0 +1,9 @@
+# Arc04 · CDC retrospective
+
+The two increments composed without changing saved records: short resume first, then walking choices from the existing route checker. Small typed projections and real output checks kept the result practical. A separate graph oracle added value beyond list equality, and baseline command/output measurements distinguished a shorter answer from a genuine reduction in player steps.
+
+Both slices showed why provenance needs contrasting fixtures and consumer coverage. The first pass qualified inference only in the new short view and mislabelled Fog; the final shared contexts corrected full/card/report views too. Later, one-source fixtures hid a source-catalogue gap even though physical links were correct. Distinct source IDs exposed it, and sharing location resolution with dependency collection fixed the cause. The earlier acceptance was not treated as blanket proof: affected arc claims reopened, then closed with new evidence.
+
+The author also contributed an avoidable unboxed variant recipe; the established Box convention should have been inspected first. CC raised the binding conflict and the numbered correction preserved API intent without a lint suppression. Unique attempt logs recommended in Slice01 were applied in Slice02. The first overwritten lint output remains a disclosed limit; failures were not recreated. Harmless reviewer wording/compatibility assumptions were corrected separately from source defects.
+
+Continue the concrete practices demonstrated here: commit every added direction before dispatch, use distinct sources for displayed dependencies, compare each human consumer with typed data, and retain a separate outcome oracle when two interfaces share an algorithm. This is project-specific follow-through, not an adopted framework change. No extra arc, deferred capability or method-edit task is proposed. Sofie's A08 and Duncan's P07 remain independent.
