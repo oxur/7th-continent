@@ -1,6 +1,6 @@
 # Slice 01 · Ask for a rule
 
-Ready · v1.3 · 2026-12-26. [Arc](../arc-plan.md) · [Ledger](ledger.md) · Immutable [assignment](cc-prompt.md).
+Accepted · v1.6 · 2026-12-26. [Arc](../arc-plan.md) · [Ledger](ledger.md) · Immutable [assignment](cc-prompt.md).
 
 Source `project02/arc03-rulings` in `.worktrees/p02-arc03-rulings`, clean `ca3b7d44e317326b6bc70e74611ef891d1ae5abf`. CDC Sol High owns planning/index and independent review; existing CC Luna High alone implements. Sofie owns A08. Arc03 only, two slices. No new agents, Python, dependencies, private mutations, merge, push or later work.
 
@@ -43,3 +43,5 @@ CDC inspected the baseline loader, dispatch, broad briefs, aliases, test contrac
 - v1.4 · 2026-12-26 · Sofie's R03/R05 consumer emphasis: the food first reply must state the procedure, not merely say to check it. For inventory food, choose its white-square action or apply its brown effect during a matching action, spend one durability on use, then follow that specific card's recovery and destination instructions. Pp.10, 11 and 21 directly checked; no universal recovery amount or Quest-item die assumed. Add rejecting API/CLI coverage within the existing test scope. Relayed to active CC; preserve earlier gate attempts and rerun final exact revision. No path or feature expansion.
 
 - v1.5 · 2026-12-26 · Frozen preliminary candidate `0c7a7de` retained. CDC review requests: cite the p.12/p.7 separate-cap chart in changed Bonus metadata; qualify edition reuse as presentation-only, since rendering-input changes require a new private build; give Advanced Skills a direct `seventh deck` pointer (Sofie's design-row follow-through); and make shared-validation negatives start from a complete valid public fixture, with a successful positive control and query-specific rejection. A rules-only fixture could fail for unrelated missing links. CDC identified the analogous flaw in its pending private oracle and will correct it before claiming results. Same eligible paths and rows; exact final revision and real edition still required. No acceptance inferred from preliminary gates.
+
+- v1.6 · 2026-12-26 · CDC independently accepted `2ac3b6d5f180e849ad924f4b14346e40aa20264d`, six of six rows. [Verification](cdc-verification.md), verbatim [CC report](closing-report.md) and [retrospective](cdc-retrospective.md) retain the initial failed cap reading, intake precedence discrepancy, prior candidate, bounded fixes and reviewer failures. Exact archive gates, real edition, 150 consumer walks and 1,350 comparisons pass. Opened the second/final approved slice for remaining symbols and runtime controls; no project acceptance or later arc.
