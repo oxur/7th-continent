@@ -3,8 +3,10 @@ use crate::{ValidationError, data};
 mod deck;
 pub use deck::*;
 mod focused;
+mod symbols;
 pub(crate) fn validate_briefs(root: &Path, data: &data::Data) -> Result<(), ValidationError> {
-    focused::load(root, data).map(|_| ())
+    focused::load(root, data)?;
+    symbols::load(root, data).map(|_| ())
 }
 mod draws;
 pub use draws::*;
@@ -337,6 +339,7 @@ pub struct RuleBook {
     root: PathBuf,
     data: data::Data,
     briefs: focused::Briefs,
+    symbols: symbols::Symbols,
 }
 
 impl fmt::Debug for RuleBook {
@@ -380,7 +383,13 @@ impl RuleBook {
         })?;
         let data = data::load(&root).map_err(|source| QueryError::Rules { source })?;
         let briefs = focused::load(&root, &data).map_err(|source| QueryError::Rules { source })?;
-        Ok(Self { root, data, briefs })
+        let symbols = symbols::load(&root, &data).map_err(|source| QueryError::Rules { source })?;
+        Ok(Self {
+            root,
+            data,
+            briefs,
+            symbols,
+        })
     }
 
     fn entries(&self, command: Command) -> Vec<Entry<'_>> {
@@ -501,6 +510,21 @@ impl RuleBook {
             }
             CandidateKind::Icon => {
                 let r = self.data.icons.iter().find(|r| r.id == entry.id)?;
+                if let Some(b) = self.symbols.answer(entry.id) {
+                    return Some(Answer::Icon(IconAnswer {
+                        details: self.details(
+                            &r.id,
+                            &r.name,
+                            &b.summary,
+                            &entry.path,
+                            &b.source_refs,
+                        ),
+                        appearance: r.appearance.clone(),
+                        conditions: b.conditions.clone(),
+                        confusions: Vec::new(),
+                        related_ids: r.related_ids.clone(),
+                    }));
+                }
                 Some(Answer::Icon(IconAnswer {
                     details: self.details(&r.id, &r.name, &r.meaning, &entry.path, &r.source_refs),
                     appearance: r.appearance.clone(),
@@ -511,6 +535,20 @@ impl RuleBook {
             }
             CandidateKind::Action => {
                 let r = self.data.actions.iter().find(|r| r.id == entry.id)?;
+                if let Some(b) = self.symbols.answer(entry.id) {
+                    return Some(Answer::Action(ActionAnswer {
+                        details: self.details(
+                            &r.id,
+                            &r.name,
+                            &b.summary,
+                            &entry.path,
+                            &b.source_refs,
+                        ),
+                        appearance: r.appearance.clone(),
+                        conditions: b.conditions.clone(),
+                        rule_ids: r.rule_ids.clone(),
+                    }));
+                }
                 let appearance = r.appearance.to_lowercase();
                 let context = if appearance.contains("brown") {
                     "A matching brown item square supplies an effect. Check the physical item and action."
@@ -539,6 +577,9 @@ impl RuleBook {
     }
 
     fn lookup(&self, command: Command, query: &str) -> Result<Reply, QueryError> {
+        if query.chars().any(|c| c.is_control() || matches!(c, '\u{2028}' | '\u{2029}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}')) {
+            return Err(QueryError::InvalidInput { detail: "control characters are not allowed".into() });
+        }
         let q = normalize(query);
         if q.is_empty() {
             return Err(QueryError::InvalidInput {
@@ -577,6 +618,52 @@ impl RuleBook {
             .iter()
             .filter(|e| e.id.eq_ignore_ascii_case(query.trim()))
             .collect();
+        if matches.is_empty() {
+            matches = entries.iter().filter(|e| normalize(e.label) == q).collect();
+        }
+        if matches.is_empty()
+            && command == Command::Icon
+            && let Some((b, status)) = self.symbols.select(&q)
+        {
+            let mut candidates = Vec::new();
+            for id in &b.candidate_ids {
+                if let Some(e) = entries.iter().find(|e| e.id == id) {
+                    candidates.push(Candidate {
+                        id: e.id.into(),
+                        kind: e.kind,
+                        label: e.label.into(),
+                        reference_path: e.path.clone(),
+                        observation: None,
+                        placement_observation: None,
+                    });
+                }
+            }
+            let mut uncertainties = b.uncertainties.clone();
+            let pages: BTreeSet<_> = b
+                .source_refs
+                .iter()
+                .map(|r| r.printed_page.unwrap_or(r.pdf_page))
+                .collect();
+            uncertainties.push(format!(
+                "Book pp. {} · rules/icons.md",
+                pages
+                    .iter()
+                    .map(u32::to_string)
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            ));
+            if let Some(route) = self.routes("", &b.source_refs).first() {
+                uncertainties.push(format!("Visual: {route}"));
+            }
+            return Ok(Reply {
+                schema_version: 1,
+                command,
+                status,
+                answer: None,
+                candidates,
+                uncertainties,
+            });
+        }
         if matches.is_empty() {
             matches = entries
                 .iter()
@@ -799,6 +886,9 @@ pub fn render_text(reply: &Reply) -> String {
         if let Some(route) = d.visual_routes.first() {
             lines.push(format!("Visual: {route}"));
         }
+    }
+    if reply.command == Command::Icon && reply.answer.is_none() {
+        lines.extend(reply.uncertainties.iter().cloned());
     }
     for c in &reply.candidates {
         lines.push(format!("- {} · {} · {}", c.id, c.label, c.reference_path));

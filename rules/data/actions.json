@@ -249,7 +249,10 @@
       "id": "action.crossed-utensils",
       "name": "Crossed utensils picture",
       "aliases": [
-        "crossed cutlery"
+        "crossed cutlery",
+        "eat",
+        "cutlery",
+        "crossed utensils"
       ],
       "appearance": "Crossed utensils in white square on the item example",
       "rule_ids": [
@@ -306,7 +309,9 @@
       "id": "action.letter-marks",
       "name": "Letter-like marks",
       "aliases": [
-        "letter symbols"
+        "letter symbols",
+        "cuneiform",
+        "decipher"
       ],
       "appearance": "Letter-like marks in brown matching-effect square",
       "rule_ids": [

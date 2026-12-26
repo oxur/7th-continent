@@ -413,7 +413,7 @@
         "Its effects and actions are available on that terrain."
       ],
       "confusions": [
-        "The action in its placement arrow has already been performed."
+        "An action pictured in its placement arrow has already been performed."
       ],
       "source_refs": [
         {
@@ -1178,12 +1178,13 @@
       "name": "Number banner",
       "aliases": [
         "blue banner",
-        "purple banner"
+        "purple banner",
+        "banner"
       ],
       "appearance": "Blue or purple flag with pictograph and value",
-      "meaning": "Optionally add the banner value to the summoned number.",
+      "meaning": "Choose the base number or the printed adjustment with a matching pictograph and value.",
       "conditions": [
-        "An involved character must use the matching item or Quest item."
+        "An involved character uses the matching item or qualifying Quest item. Colour alone is insufficient."
       ],
       "confusions": [
         "The base number remains an option."

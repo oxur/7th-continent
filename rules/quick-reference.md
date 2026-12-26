@@ -78,3 +78,9 @@ Characters on the same terrain may give or swap whole items. Discard two Action 
 A photograph records what you can see. Formal saving requires all figures on one terrain with no action running or mandatory action pending. Discard the board except occupied terrain. From the bottom, group each Character with their hand and item stacks underneath. Put each item’s oriented Save card above all its cards to record durability. Above the character groups place the Discard Pile, Action Deck, shared Satchel & Journal and occupied terrain in that order. On resume, return the Past to its decks, restore terrain, figures and fog cards, then the shared card, decks, hands and items at their saved durability. Return Save cards to the box. [Book p. 21](topics/saving-and-endings.md)
 
 If a player joins, shuffle their character-specific Skills into the Action Deck and enforce everyone’s new limits immediately. Put the new figure with the group. For a temporary departure, save the player’s cards after any agreed item swaps and return their character-specific Skills from the deck and discard. For permanent departure use the elimination procedure. The whole group loses on a Curse revealed from the empty-deck discard, or when an action involving every character in the game has an applicable consequence ending the adventure. If only some characters were involved in that ending, eliminate those characters. See [endings](topics/saving-and-endings.md) for card destinations. [Book p. 22](topics/saving-and-endings.md)
+
+For an unfamiliar picture, try `seventh icon cuneiform`,
+`seventh icon eat` or `seventh icon 'gold arrow'`. Informal names can
+lead to the pictured frame. An eye or totem remains unverified. Check the
+actual square, arrow or banner before applying an effect.
+[Icon key](icons.md)

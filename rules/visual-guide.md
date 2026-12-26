@@ -24,3 +24,11 @@ cargo run --offline --locked --release --bin rules-tool -- compare --left .local
 For another working directory, supply `--root /path/to/checkout` before the subcommand and use `--manifest-path /path/to/checkout/Cargo.toml` with Cargo. The output and relative comparison paths are anchored to the selected checkout. The PDF path is supplied explicitly. Existing outputs are refused and the PDF is never altered. If no edition is available, open the owner's PDF at the printed page cited in the public reference.
 
 The build contains private images and extracted text. Keep it in the ignored local directory. Do not commit the PDF, images, photos, journals or personal state. The builder does not inspect the adventure deck. Validation checks public files and also validates the default private edition when present. A partial or stale edition fails validation.
+
+For a shape you cannot name, use the checked page or crop route returned by
+`seventh icon`. Compare the frame as well as the picture. The letter-like
+marks on p. 5 sit in a brown matching-effect square. The crossed utensils
+on p. 10 sit in a white action square. A plain fog arrow on p. 6 does not
+record a performed action. Compare the Permanent event on p. 15 and the
+action frames on p. 24. An eye in an illustration does not establish an
+action glyph. [Book pp. 5–6, 10–11, 15, 24](icons.md)

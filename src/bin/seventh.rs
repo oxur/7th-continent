@@ -44,7 +44,10 @@ enum Command {
         #[arg(required = true, num_args = 1..)]
         query: Vec<String>,
     },
-    /// Identify an icon or action picture.
+    /// Identify an icon or action picture in its printed frame.
+    #[command(
+        after_help = "Try: icon cuneiform, icon eat, icon 'gold arrow', icon banner. Informal names are search hints. An uncertain shape may need its frame or a stable ID."
+    )]
     Icon {
         /// Symbol ID, name, alias or appearance.
         #[arg(required = true, num_args = 1..)]
@@ -480,7 +483,14 @@ fn main() -> ExitCode {
         },
         Err(e) => {
             let usage = matches!(e, QueryError::InvalidInput { .. });
-            let _ = writeln!(io::stderr().lock(), "seventh: {e}");
+            let message: String = e.to_string().chars().flat_map(|c| {
+                if c.is_control() || matches!(c, '\u{2028}' | '\u{2029}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}') {
+                    c.escape_default().collect::<Vec<_>>()
+                } else {
+                    vec![c]
+                }
+            }).collect();
+            let _ = writeln!(io::stderr().lock(), "seventh: {message}");
             if usage {
                 ExitCode::from(2)
             } else {

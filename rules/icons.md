@@ -46,7 +46,7 @@ The [visual guide](visual-guide.md) connects these descriptions to private page 
 
 ## Permanent event
 
-**Curved placement arrow.** Place aligned with its arrow toward the attached terrain. Its effects and actions are available on that terrain. The action in its placement arrow has already been performed. [Book pp. 4, 15, 24](topics/consequences.md) · `icon.permanent`
+**Curved placement arrow.** Place aligned with its arrow toward the attached terrain. Its effects and actions are available on that terrain. An action pictured in the arrow has already been performed. A plain curve alone does not identify an action. [Book pp. 4, 6, 15, 24](topics/consequences.md) · `icon.permanent`
 
 ## Purchasing cost
 
@@ -135,7 +135,7 @@ The [visual guide](visual-guide.md) connects these descriptions to private page 
 
 ## Number banner
 
-**Blue or purple flag with pictograph and value.** Optionally add the banner value to the summoned number. An involved character must use the matching item or Quest item. The base number remains an option. [Book pp. 14, 24](topics/consequences.md) · `icon.banner`
+**Blue or purple flag with pictograph and value.** Take the base number or add the banner value when an involved character uses an item or qualifying Quest item with the matching pictograph and value. Colour alone is insufficient. [Book pp. 14, 21, 24](topics/consequences.md) · `icon.banner`
 
 ## Durability loss
 
@@ -166,13 +166,13 @@ These labels describe the pictures and, where given, the names used in the book�
 | Snowshoes | Movement picture shown alongside walking and the anchor | [Movement](topics/exploration-and-movement.md) |
 | Head profile | Action pictured on a Skill in hand, p. 10 | [Action resolution](topics/action-resolution.md) |
 | Magnifying glass | Brown matching effect pictured on the item, p. 5 | [Action resolution](topics/action-resolution.md) |
-| Letter-like marks | Brown matching effect pictured on the item, p. 5 | [Action resolution](topics/action-resolution.md) |
+| Letter-like marks | Brown matching effect pictured on the item, p. 5. Cuneiform and decipher are informal search hints. | [Action resolution](topics/action-resolution.md) |
 | Music notes | Brown matching effect on the left item example, p. 9 | [Action resolution](topics/action-resolution.md) |
 | Key | Brown matching effect on the item example, p. 13 | [Action resolution](topics/action-resolution.md) |
 | Target rings | Brown matching effect on the combined item, p. 20 | [Action resolution](topics/action-resolution.md) |
 | Angled rod | Brown matching effect on the Bonus and combined item, pp. 5 and 20 | [Action resolution](topics/action-resolution.md) |
 | Plus cross | Brown matching effect on the Skill example, p. 6 | [Action resolution](topics/action-resolution.md) |
-| Crossed utensils | Action pictured on the item example, p. 10 | [Action resolution](topics/action-resolution.md) |
+| Crossed utensils | White action square on the item example, p. 10. Eat and cutlery are informal search hints. | [Action resolution](topics/action-resolution.md) |
 | Crafting tool | Craft a Skill into an item | [Crafting](topics/items-and-crafting.md) |
 | Flame | Make fire | [Items](topics/items-and-crafting.md) |
 | Hammock | Rest, restricted on marked terrain | [Terrain restrictions](topics/items-and-crafting.md) |

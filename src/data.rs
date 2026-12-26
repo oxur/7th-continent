@@ -138,7 +138,7 @@ pub(crate) struct Data {
 }
 
 pub(crate) fn text(s: &str) -> bool {
-    !s.trim().is_empty()
+    !s.trim().is_empty() && !s.chars().any(|c| c.is_control() || matches!(c, '\u{2028}' | '\u{2029}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}'))
 }
 pub(crate) fn texts(v: &[String]) -> bool {
     !v.is_empty() && v.iter().all(|s| text(s))
@@ -179,7 +179,7 @@ fn add_id<'a>(
     path: &Path,
 ) -> Result<(), ValidationError> {
     if !identifier(id) || !id.starts_with(prefix) || !ids.insert(id) {
-        return Err(invalid(path, format!("invalid or duplicate ID {id}")));
+        return Err(invalid(path, "invalid or duplicate ID"));
     }
     Ok(())
 }
@@ -266,7 +266,7 @@ pub(crate) fn load(root: &Path) -> Result<Data, ValidationError> {
             || !r.confusions.iter().all(|s| text(s))
             || !references(&r.source_refs)
         {
-            return Err(invalid(&p("icons.json"), format!("invalid icon {}", r.id)));
+            return Err(invalid(&p("icons.json"), "invalid icon"));
         }
     }
     for r in &actions.records {
@@ -278,10 +278,7 @@ pub(crate) fn load(root: &Path) -> Result<Data, ValidationError> {
             || !texts(&r.rule_ids)
             || !r.rule_ids.iter().all(|id| topic_ids.contains(id.as_str()))
         {
-            return Err(invalid(
-                &p("actions.json"),
-                format!("invalid action {}", r.id),
-            ));
+            return Err(invalid(&p("actions.json"), "invalid action"));
         }
     }
     add_id(&mut ids, &odds.id, "odds.", &p("odds.json"))?;
@@ -342,7 +339,7 @@ pub(crate) fn load(root: &Path) -> Result<Data, ValidationError> {
             || !texts(&c.rule_ids)
             || !c.rule_ids.iter().all(|id| topic_ids.contains(id.as_str()))
         {
-            return Err(invalid(&p("crops.json"), format!("invalid crop {}", c.id)));
+            return Err(invalid(&p("crops.json"), "invalid crop"));
         }
     }
     if !icons

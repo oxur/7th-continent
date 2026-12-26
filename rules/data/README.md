@@ -47,3 +47,22 @@ These presentation records are not among the six rendering inputs. A change
 only to query presentation does not require rebuilding an edition. Changes to
 any of the six rendering inputs, including icon metadata, require a fresh
 edition under the [visual guide](../visual-guide.md). See [table queries](../../docs/seventh.md).
+
+## Symbol presentation
+
+The optional `symbol-queries.json` has `schema_version` 1 and nonempty
+`answers` and `queries` arrays. An answer has exactly `id`, `summary`,
+`conditions` and `source_refs`. Its ID must resolve to an icon or action
+and occur once. A query has exactly `phrases`, `status`, `candidate_ids`,
+`uncertainties` and `source_refs`. Status is `unknown` or `ambiguous`.
+Candidates must be distinct existing icon or action IDs. An ambiguous query
+needs at least two. Unknown candidates provide context and do not establish
+a glyph identity. Phrases must be unique after case and punctuation
+normalization and cannot equal an ID or name. Text arrays are nonempty.
+References follow the page contract above. Public text must be nonblank
+and free of terminal controls. Reject unknown or duplicate fields.
+
+Exact IDs and names precede checked phrases, followed by ordinary aliases
+and token matching. An absent file preserves the older lookup behavior.
+Both query loading and checkout validation reject a malformed supplied file.
+This presentation file is outside the six rendering inputs.

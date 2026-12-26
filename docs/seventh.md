@@ -212,3 +212,16 @@ on page 19. The players decide what happens.
 
 Map and reachable use the same history, checkpoint and snapshot selectors as
 state and card. All four support `--json`. Keep their real output private.
+
+## Reading a symbol
+
+Try `seventh icon cuneiform`, `seventh icon eat`, or
+`seventh icon 'gold arrow'`. Cuneiform and eat are informal search hints.
+An unknown shape stays unknown. For an ambiguous arrow, follow a candidate
+ID and compare the printed frame. A free white square offers an action,
+a brown square marks a matching effect, and an action pictured inside an
+attached Permanent event's placement arrow was already performed.
+A plain curve does not establish an action. For a banner, match the
+pictograph and value as well as checking the involved item. Colour alone
+is insufficient. Use the returned visual route when a local edition exists.
+[Icon key](../rules/icons.md) · [Visual guide](../rules/visual-guide.md)
