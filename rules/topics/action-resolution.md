@@ -17,3 +17,13 @@ The white square names the action, the blue X+ gives its default card cost and t
 ## Printed chances
 
 The [odds data](../data/odds.json) records the printed table on p. 13. For three cards and two successes the printed value is 75%. An empty printed cell remains unknown here. The table uses the initial common and character Skills, excludes lucky-7 effects and Advanced Skills, and is constant across player counts. It does not calculate the odds of the current deck. See [life force](states-and-life-force.md).
+
+Use `seventh odds --cards 0..7 --stars 6` to compare printed columns.
+Blank cells and positions outside the chart have no printed percentage.
+Six is the last printed column, not a draw limit. Choose the cost before
+revealing cards. After revealing, use `seventh tally --whole 3 --left 4 --right 2`
+to count five base successes and two spare left halves. Pair
+opposite halves on cards facing the same way. A lucky 7 adds successes only
+with a matching effect. If an effect is unresolved, the known count is
+provisional. Check the physical action for its required successes and any
+effects. [Book pp. 11–13, 17–18]

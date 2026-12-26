@@ -28,6 +28,11 @@ Look for the white action square on the current terrain, an attached event or Ex
 
 [Book pp. 11–13, 15–17, 22](topics/action-resolution.md)
 
+For the printed chart, use `seventh odds --cards 3..6 --stars 2`.
+After revealing, `seventh tally --whole 3 --left 4 --right 2` counts
+five successes and two spare left halves. Count lucky 7s only with a
+matching effect. [Book pp. 12–13](topics/action-resolution.md#printed-chances)
+
 ## Does the Curse go in discard?
 
 Yes, if drawn from the Action Deck. It gives zero successes and cannot be kept. When the deck runs out, shuffle the Discard Pile face down and draw randomly from it. A Curse drawn or revealed from that pile while the deck is empty ends the game immediately. If a draw crosses the boundary, remember which cards came from each source. A Curse from the deck remains harmless even if you reveal it after the deck empties. The same danger applies to State-triggered reveals from the pile. Shuffle Action cards discarded while the deck is empty into the face-down pile. An effect returning cards to the deck reforms it and turns the remaining pile face up. [Book pp. 12, 16–18](topics/states-and-life-force.md)

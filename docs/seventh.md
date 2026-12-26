@@ -14,6 +14,35 @@ the physical card for its instructions. The printed odds example gives 75%
 under the table's initial-Skills assumptions. It does not calculate the odds
 of the current deck.
 
+## Compare printed draws and tally a hand
+
+```sh
+cargo run --offline --locked --bin seventh -- odds --cards 0..7 --stars 6
+cargo run --offline --locked --bin seventh -- tally --whole 3 --left 4 --right 2
+cargo run --offline --locked --bin seventh -- tally --sevens 2 --seven-bonus 1
+```
+
+A single `--cards 6` keeps the original printed lookup. An explicit
+`A..B` compares up to 128 inclusive draw sizes, even if A equals B.
+Blank means the printed cell is empty. Outside chart means the requested
+row or column is absent. Neither supplies a percentage. Page 13 uses initial
+Skills and excludes lucky-7 effects and Advanced Skills. Six is the last
+printed column, not a legal draw limit.
+
+Choose the draw cost before revealing. For a revealed hand, count full stars
+and left and right halves separately. Pair opposite halves on cards facing
+the same way. The example gives five base successes and two spare left
+halves. `--bonus` adds confirmed fixed successes. `--seven-bonus` adds
+the confirmed benefit per `--sevens`. All counts default to zero, so 7s
+are inactive without a supplied benefit. Use `--unresolved-effect` when
+an effect still needs checking. The known subtotal then has no final total.
+Compare the final count with the action's required successes yourself.
+Use `--json` for the typed rows, score and supplied effects. See
+[Book pp. 11–13](../rules/topics/action-resolution.md) and
+[life force](../rules/topics/states-and-life-force.md) for draw boundaries.
+
+## Query syntax and output
+
 Use an ID, name, alias or words from a label. Symbol queries also accept the
 checked appearance. Exact IDs take priority, followed by normalized names,
 aliases and appearances, then all-token matches. Ambiguous queries list stable

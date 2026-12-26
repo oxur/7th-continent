@@ -6,7 +6,7 @@ Answer the immediate question first, then explain the condition that changes the
 
 The owner-supplied English Rulebook.pdf can be checked by printed page when visual evidence is needed. The optional illustrated edition stays private under `.local/rulebook`. Keep PDFs, extracts, images, card faces, photos, personal state and journals outside Git. Do not harvest the adventure deck or reveal solutions. Players make the decisions.
 
-Source work belongs on `project02/arc01-deck` for this increment. Planning lives separately on the `planning` branch in `.worktrees/planning/project02-table-play/`. Follow the active assignment there before changing scope. Keep planning edits with its owner.
+Source work belongs on `project02/arc02-compare-draws` for this increment. Planning lives separately on the `planning` branch in `.worktrees/planning/project02-table-play/`. Follow the active assignment there before changing scope. Keep planning edits with its owner.
 
 All project tooling, helpers, build and conversion code, validation and tests must use Rust, including one-off development helpers. Prefer existing Rust crates and implement missing functionality in Rust. Do not add Python scripts, wrappers, runtime or dependencies.
 

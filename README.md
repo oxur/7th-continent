@@ -37,6 +37,10 @@ Printed odds — For 3 cards and 2 successes, the printed chance is 75%.
 That's the value in the [printed table on page 13](rules/topics/action-resolution.md#printed-chances).
 It uses the initial Skills and excludes Lucky 7 and Advanced Skills. It
 doesn't estimate your current deck. A blank cell returns `unknown`.
+Compare printed draws with `seventh odds --cards 3..6 --stars 2` and count
+revealed symbols with `seventh tally --whole 3 --left 4 --right 2`.
+See the [draw guide](docs/seventh.md#compare-printed-draws-and-tally-a-hand)
+for spare halves and confirmed or unresolved effects.
 
 ## The table queries
 

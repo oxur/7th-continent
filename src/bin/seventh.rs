@@ -1,8 +1,8 @@
 //! Read-only table queries over the checked reference.
 use clap::{Parser, Subcommand};
 use seventh_rules::query::{
-    self, DeckCompositionRequest, DeckRequest, ExpeditionContext, ExpeditionInput, QueryError,
-    RuleBook,
+    self, DeckCompositionRequest, DeckRequest, ExpeditionContext, ExpeditionInput, InclusiveRange,
+    PrintedOddsRequest, QueryError, RuleBook, SuccessModifiers, SuccessSymbols, TallyRequest,
 };
 use std::{
     io::{self, Write},
@@ -118,14 +118,41 @@ enum Command {
         #[arg(long)]
         exceptional: Option<u32>,
     },
-    /// Look up a printed chance.
+    /// Look up a printed chance or compare an inclusive draw range.
     Odds {
-        /// Number of cards drawn.
+        /// Number of cards drawn, or an inclusive A..B range.
         #[arg(long)]
-        cards: u32,
+        cards: String,
         /// Required successes.
         #[arg(long)]
         stars: u32,
+    },
+    /// Count revealed successes and spare halves.
+    #[command(
+        after_help = "Only supplied bonuses count. A lucky 7 is inactive unless a matching effect gives a confirmed benefit. Resolve unknown effects before treating the subtotal as final."
+    )]
+    Tally {
+        /// Full stars.
+        #[arg(long, default_value_t = 0)]
+        whole: u32,
+        /// Left half-stars.
+        #[arg(long, default_value_t = 0)]
+        left: u32,
+        /// Right half-stars.
+        #[arg(long, default_value_t = 0)]
+        right: u32,
+        /// Lucky 7 symbols.
+        #[arg(long, default_value_t = 0)]
+        sevens: u32,
+        /// Confirmed fixed successes.
+        #[arg(long, default_value_t = 0)]
+        bonus: u32,
+        /// Confirmed successes per lucky 7.
+        #[arg(long, default_value_t = 0)]
+        seven_bonus: u32,
+        /// An effect still needs to be resolved.
+        #[arg(long)]
+        unresolved_effect: bool,
     },
 }
 
@@ -166,6 +193,49 @@ fn run(cli: Cli) -> Result<String, QueryError> {
     {
         return Err(usage("invalid expedition selectors"));
     }
+    let printed_range = if let Command::Odds { cards, stars } = &cli.command {
+        if cards.contains("..") {
+            Some(PrintedOddsRequest {
+                cards: cards.parse::<InclusiveRange>()?,
+                stars: *stars,
+            })
+        } else {
+            cards
+                .parse::<u32>()
+                .map_err(|_| usage("cards must be a u32 or inclusive A..B range"))?;
+            None
+        }
+    } else {
+        None
+    };
+    let tally_request = if let Command::Tally {
+        whole,
+        left,
+        right,
+        sevens,
+        bonus,
+        seven_bonus,
+        unresolved_effect,
+    } = &cli.command
+    {
+        let request = TallyRequest {
+            symbols: SuccessSymbols {
+                whole: *whole,
+                left: *left,
+                right: *right,
+                sevens: *sevens,
+            },
+            modifiers: SuccessModifiers {
+                bonus: *bonus,
+                seven_bonus: *seven_bonus,
+                unresolved_effect: *unresolved_effect,
+            },
+        };
+        request.validate()?;
+        Some(request)
+    } else {
+        None
+    };
     let deck_request = if let Command::Deck {
         players,
         curses,
@@ -282,7 +352,13 @@ fn run(cli: Cli) -> Result<String, QueryError> {
         match cli.command {
             Command::Rules { query } => book.rules(&query.join(" "))?,
             Command::Icon { query } => book.icon(&query.join(" "))?,
-            Command::Odds { cards, stars } => book.odds(cards, stars),
+            Command::Odds { cards, stars } => match printed_range {
+                Some(request) => book.printed_odds(&request)?,
+                None => book.odds(cards.parse().map_err(|_| usage("invalid cards"))?, stars),
+            },
+            Command::Tally { .. } => {
+                book.tally(tally_request.as_ref().expect("validated tally request"))?
+            }
             Command::Deck { .. } => {
                 book.deck(deck_request.as_ref().expect("validated deck request"))?
             }

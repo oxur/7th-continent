@@ -2,6 +2,10 @@
 use crate::{ValidationError, data};
 mod deck;
 pub use deck::*;
+mod draws;
+pub use draws::*;
+mod scoring;
+pub use scoring::*;
 mod expedition;
 pub use expedition::*;
 mod map;
@@ -84,6 +88,8 @@ pub enum Command {
     Icon,
     /// A printed odds lookup.
     Odds,
+    /// A revealed-hand tally.
+    Tally,
     /// A standard Action pool count.
     Deck,
     /// A selected checkpoint projection.
@@ -285,6 +291,10 @@ pub enum Answer {
     Action(ActionAnswer),
     /// Printed odds.
     Odds(OddsAnswer),
+    /// Printed odds across a draw range.
+    PrintedComparison(Box<PrintedComparison>),
+    /// A revealed-hand tally.
+    Tally(Box<TallyAnswer>),
     /// Action pool count.
     Deck(Box<DeckAnswer>),
     /// Selected checkpoint state.
@@ -433,6 +443,7 @@ impl RuleBook {
                 }))
                 .collect(),
             Command::Odds
+            | Command::Tally
             | Command::Deck
             | Command::State
             | Command::Card
@@ -702,6 +713,8 @@ impl RuleBook {
 /// Render a concise answer suitable for the table.
 pub fn render_text(reply: &Reply) -> String {
     match &reply.answer {
+        Some(Answer::PrintedComparison(a)) => return draws::render(a),
+        Some(Answer::Tally(a)) => return scoring::render(a),
         Some(Answer::Deck(a)) => return deck::render(a),
         Some(Answer::State(a)) => return expedition::render_state(a),
         Some(Answer::Card(a)) => return expedition::render_card(a),
@@ -727,7 +740,9 @@ pub fn render_text(reply: &Reply) -> String {
     let mut extra: Vec<&str> = Vec::new();
     let details = match reply.answer.as_ref() {
         Some(
-            Answer::Deck(_)
+            Answer::PrintedComparison(_)
+            | Answer::Tally(_)
+            | Answer::Deck(_)
             | Answer::State(_)
             | Answer::Card(_)
             | Answer::Map(_)
