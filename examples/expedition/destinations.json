@@ -1,0 +1,1298 @@
+{
+  "board": {
+    "connections": {
+      "completeness": "complete",
+      "items": [
+        {
+          "evidence": {
+            "basis": "observed",
+            "note": "",
+            "rule_ids": [
+              "rule.exploration-and-movement"
+            ],
+            "source_refs": [
+              {
+                "locator": "Fictional table sketch",
+                "source_id": "source.demo"
+              }
+            ]
+          },
+          "from": "place.a",
+          "id": "edge.ab",
+          "kind": "blocked",
+          "to": "place.b"
+        },
+        {
+          "evidence": {
+            "basis": "inferred",
+            "note": "",
+            "rule_ids": [
+              "rule.exploration-and-movement"
+            ],
+            "source_refs": [
+              {
+                "locator": "Fictional table sketch",
+                "source_id": "source.demo"
+              }
+            ]
+          },
+          "from": "place.a",
+          "id": "edge.ac",
+          "kind": "open",
+          "to": "place.c"
+        },
+        {
+          "evidence": {
+            "basis": "observed",
+            "note": "",
+            "rule_ids": [
+              "rule.exploration-and-movement"
+            ],
+            "source_refs": [
+              {
+                "locator": "Fictional table sketch",
+                "source_id": "source.demo"
+              }
+            ]
+          },
+          "from": "place.c",
+          "id": "edge.cb",
+          "kind": "open",
+          "to": "place.b"
+        }
+      ]
+    },
+    "evidence": {
+      "basis": "observed",
+      "note": "",
+      "rule_ids": [
+        "rule.exploration-and-movement"
+      ],
+      "source_refs": [
+        {
+          "locator": "Fictional table sketch",
+          "source_id": "source.demo"
+        }
+      ]
+    },
+    "figures": {
+      "completeness": "complete",
+      "items": [
+        {
+          "evidence": {
+            "basis": "observed",
+            "note": "",
+            "rule_ids": [
+              "rule.exploration-and-movement"
+            ],
+            "source_refs": [
+              {
+                "locator": "Fictional table sketch",
+                "source_id": "source.demo"
+              }
+            ]
+          },
+          "id": "figure.p",
+          "player_id": "player.p",
+          "terrain_id": {
+            "status": "known",
+            "value": "place.a"
+          }
+        },
+        {
+          "evidence": {
+            "basis": "observed",
+            "note": "",
+            "rule_ids": [
+              "rule.exploration-and-movement"
+            ],
+            "source_refs": [
+              {
+                "locator": "Fictional table sketch",
+                "source_id": "source.demo"
+              }
+            ]
+          },
+          "id": "figure.q",
+          "player_id": "player.q",
+          "terrain_id": {
+            "status": "known",
+            "value": "place.a"
+          }
+        }
+      ]
+    },
+    "placements": {
+      "completeness": "complete",
+      "items": [
+        {
+          "attached_to": {
+            "reason": "Unprinted on this fictional card",
+            "status": "not_applicable"
+          },
+          "card_id": "card.a",
+          "evidence": {
+            "basis": "observed",
+            "note": "",
+            "rule_ids": [
+              "rule.exploration-and-movement"
+            ],
+            "source_refs": [
+              {
+                "locator": "Fictional table sketch",
+                "source_id": "source.demo"
+              }
+            ]
+          },
+          "id": "place.a",
+          "kind": "terrain",
+          "position": {
+            "status": "known",
+            "value": {
+              "x": 0,
+              "y": 0
+            }
+          }
+        },
+        {
+          "attached_to": {
+            "reason": "Unprinted on this fictional card",
+            "status": "not_applicable"
+          },
+          "card_id": "card.b",
+          "evidence": {
+            "basis": "observed",
+            "note": "",
+            "rule_ids": [
+              "rule.exploration-and-movement"
+            ],
+            "source_refs": [
+              {
+                "locator": "Fictional table sketch",
+                "source_id": "source.demo"
+              }
+            ]
+          },
+          "id": "place.b",
+          "kind": "terrain",
+          "position": {
+            "status": "known",
+            "value": {
+              "x": 1,
+              "y": 0
+            }
+          }
+        },
+        {
+          "attached_to": {
+            "status": "known",
+            "value": "place.a"
+          },
+          "card_id": "card.f",
+          "evidence": {
+            "basis": "observed",
+            "note": "",
+            "rule_ids": [
+              "rule.exploration-and-movement"
+            ],
+            "source_refs": [
+              {
+                "locator": "Fictional table sketch",
+                "source_id": "source.demo"
+              }
+            ]
+          },
+          "id": "place.f",
+          "kind": "fog",
+          "position": {
+            "status": "known",
+            "value": {
+              "x": 0,
+              "y": 1
+            }
+          }
+        },
+        {
+          "attached_to": {
+            "status": "known",
+            "value": "place.b"
+          },
+          "card_id": "card.g",
+          "evidence": {
+            "basis": "observed",
+            "note": "",
+            "rule_ids": [
+              "rule.exploration-and-movement"
+            ],
+            "source_refs": [
+              {
+                "locator": "Fictional table sketch",
+                "source_id": "source.demo"
+              }
+            ]
+          },
+          "id": "place.g",
+          "kind": "fog",
+          "position": {
+            "status": "known",
+            "value": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        },
+        {
+          "attached_to": {
+            "status": "known",
+            "value": "place.b"
+          },
+          "card_id": "card.e",
+          "evidence": {
+            "basis": "observed",
+            "note": "",
+            "rule_ids": [
+              "rule.exploration-and-movement"
+            ],
+            "source_refs": [
+              {
+                "locator": "Fictional table sketch",
+                "source_id": "source.demo"
+              }
+            ]
+          },
+          "id": "place.e",
+          "kind": "event",
+          "position": {
+            "status": "known",
+            "value": {
+              "x": 2,
+              "y": 0
+            }
+          }
+        },
+        {
+          "attached_to": {
+            "reason": "Unprinted on this fictional card",
+            "status": "not_applicable"
+          },
+          "card_id": "card.c",
+          "evidence": {
+            "basis": "observed",
+            "note": "",
+            "rule_ids": [
+              "rule.exploration-and-movement"
+            ],
+            "source_refs": [
+              {
+                "locator": "Fictional table sketch",
+                "source_id": "source.demo"
+              }
+            ]
+          },
+          "id": "place.c",
+          "kind": "terrain",
+          "position": {
+            "status": "known",
+            "value": {
+              "x": 50,
+              "y": -20
+            }
+          }
+        }
+      ]
+    }
+  },
+  "cards": [
+    {
+      "area": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "id": "card.a",
+      "kind": {
+        "status": "known",
+        "value": "terrain"
+      },
+      "printed_number": {
+        "status": "known",
+        "value": "041"
+      },
+      "title": {
+        "status": "known",
+        "value": "Amber shore"
+      },
+      "variant": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "area": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "id": "card.b",
+      "kind": {
+        "status": "known",
+        "value": "terrain"
+      },
+      "printed_number": {
+        "status": "known",
+        "value": "042"
+      },
+      "title": {
+        "status": "known",
+        "value": "Cobalt ridge"
+      },
+      "variant": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "area": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "id": "card.f",
+      "kind": {
+        "status": "known",
+        "value": "exploration"
+      },
+      "printed_number": {
+        "status": "known",
+        "value": "043"
+      },
+      "title": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "variant": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "area": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "id": "card.g",
+      "kind": {
+        "status": "known",
+        "value": "exploration"
+      },
+      "printed_number": {
+        "status": "known",
+        "value": "044"
+      },
+      "title": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "variant": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "area": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "id": "card.e",
+      "kind": {
+        "status": "known",
+        "value": "temporary_event"
+      },
+      "printed_number": {
+        "status": "known",
+        "value": "045"
+      },
+      "title": {
+        "status": "known",
+        "value": "Bell tower"
+      },
+      "variant": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "area": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "id": "card.p",
+      "kind": {
+        "status": "known",
+        "value": "character"
+      },
+      "printed_number": {
+        "status": "known",
+        "value": "001"
+      },
+      "title": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "variant": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "area": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "id": "card.q",
+      "kind": {
+        "status": "known",
+        "value": "character"
+      },
+      "printed_number": {
+        "status": "known",
+        "value": "002"
+      },
+      "title": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "variant": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "area": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "id": "card.i",
+      "kind": {
+        "status": "known",
+        "value": "item"
+      },
+      "printed_number": {
+        "status": "known",
+        "value": "017"
+      },
+      "title": {
+        "status": "known",
+        "value": "Copper lens"
+      },
+      "variant": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "area": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "id": "card.j",
+      "kind": {
+        "status": "known",
+        "value": "item"
+      },
+      "printed_number": {
+        "status": "known",
+        "value": "017"
+      },
+      "title": {
+        "status": "known",
+        "value": "Silver lens"
+      },
+      "variant": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "area": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "id": "card.k",
+      "kind": {
+        "status": "known",
+        "value": "item"
+      },
+      "printed_number": {
+        "status": "known",
+        "value": "018"
+      },
+      "title": {
+        "status": "known",
+        "value": "Lost compass"
+      },
+      "variant": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "area": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "id": "card.quest",
+      "kind": {
+        "status": "known",
+        "value": "quest"
+      },
+      "printed_number": {
+        "status": "known",
+        "value": "022"
+      },
+      "title": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "variant": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "area": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "id": "card.hand",
+      "kind": {
+        "status": "known",
+        "value": "skill"
+      },
+      "printed_number": {
+        "status": "known",
+        "value": "023"
+      },
+      "title": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "variant": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "area": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "id": "card.discard",
+      "kind": {
+        "status": "known",
+        "value": "skill"
+      },
+      "printed_number": {
+        "status": "known",
+        "value": "024"
+      },
+      "title": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "variant": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "area": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "id": "card.deck",
+      "kind": {
+        "status": "known",
+        "value": "skill"
+      },
+      "printed_number": {
+        "status": "known",
+        "value": "025"
+      },
+      "title": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "variant": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      }
+    },
+    {
+      "area": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "id": "card.c",
+      "kind": {
+        "status": "known",
+        "value": "terrain"
+      },
+      "printed_number": {
+        "status": "known",
+        "value": "046"
+      },
+      "title": {
+        "status": "known",
+        "value": "Marsh crossing"
+      },
+      "variant": {
+        "reason": "Unprinted on this fictional card",
+        "status": "not_applicable"
+      }
+    }
+  ],
+  "checkpoint": {
+    "status": "known",
+    "value": "photo"
+  },
+  "decisions": [
+    {
+      "card_ids": [
+        "card.a",
+        "card.a"
+      ],
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "id": "decision.route",
+      "kind": "option",
+      "number_refs": [
+        {
+          "number": "041",
+          "role": "terrain"
+        },
+        {
+          "number": "041",
+          "role": "terrain"
+        },
+        {
+          "number": "041",
+          "role": "hidden"
+        }
+      ],
+      "rule_ids": [
+        "rule.exploration-and-movement"
+      ],
+      "text": "Check the shore path"
+    },
+    {
+      "card_ids": [],
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "id": "decision.open",
+      "kind": "unresolved",
+      "number_refs": [
+        {
+          "number": "007",
+          "role": "hidden"
+        }
+      ],
+      "rule_ids": [],
+      "text": "A future reference remains hidden"
+    },
+    {
+      "card_ids": [
+        "card.e"
+      ],
+      "evidence": {
+        "basis": "reported",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "id": "decision.used",
+      "kind": "observation",
+      "number_refs": [],
+      "rule_ids": [
+        "rule.exploration-and-movement"
+      ],
+      "text": "The bell action was used"
+    },
+    {
+      "card_ids": [
+        "card.k"
+      ],
+      "evidence": {
+        "basis": "reported",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "id": "decision.reward",
+      "kind": "observation",
+      "number_refs": [],
+      "rule_ids": [
+        "rule.exploration-and-movement"
+      ],
+      "text": "A compass was recorded as a reward"
+    },
+    {
+      "card_ids": [],
+      "evidence": {
+        "basis": "house_convention",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "id": "decision.convention",
+      "kind": "observation",
+      "number_refs": [],
+      "rule_ids": [
+        "rule.exploration-and-movement"
+      ],
+      "text": "If alternating, Cobalt decides next"
+    }
+  ],
+  "evidence": {
+    "basis": "observed",
+    "note": "",
+    "rule_ids": [
+      "rule.exploration-and-movement"
+    ],
+    "source_refs": [
+      {
+        "locator": "Fictional table sketch",
+        "source_id": "source.demo"
+      }
+    ]
+  },
+  "piles": {
+    "action_deck": {
+      "cards": {
+        "completeness": "partial",
+        "items": [
+          "card.deck"
+        ]
+      },
+      "count": {
+        "status": "known",
+        "value": 9
+      },
+      "evidence": {
+        "basis": "inferred",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "face": {
+        "status": "known",
+        "value": "down"
+      }
+    },
+    "adventure_deck": {
+      "cards": {
+        "completeness": "complete",
+        "items": []
+      },
+      "count": {
+        "status": "known",
+        "value": 0
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "face": {
+        "status": "known",
+        "value": "down"
+      }
+    },
+    "banished": {
+      "cards": {
+        "completeness": "complete",
+        "items": []
+      },
+      "count": {
+        "status": "known",
+        "value": 0
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "face": {
+        "status": "known",
+        "value": "down"
+      }
+    },
+    "discard": {
+      "cards": {
+        "completeness": "complete",
+        "items": [
+          "card.discard"
+        ]
+      },
+      "count": {
+        "status": "known",
+        "value": 1
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "face": {
+        "status": "known",
+        "value": "up"
+      }
+    },
+    "exploration_deck": {
+      "cards": {
+        "completeness": "complete",
+        "items": []
+      },
+      "count": {
+        "status": "known",
+        "value": 0
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "face": {
+        "status": "known",
+        "value": "down"
+      }
+    },
+    "past": {
+      "cards": {
+        "completeness": "complete",
+        "items": []
+      },
+      "count": {
+        "status": "known",
+        "value": 0
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "face": {
+        "status": "known",
+        "value": "down"
+      }
+    }
+  },
+  "players": [
+    {
+      "character_card": {
+        "status": "known",
+        "value": "card.p"
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "hand": {
+        "completeness": "complete",
+        "items": [
+          "card.hand"
+        ]
+      },
+      "id": "player.p",
+      "inventory": {
+        "completeness": "complete",
+        "items": [
+          {
+            "cards": {
+              "completeness": "complete",
+              "items": [
+                "card.i",
+                "card.j"
+              ]
+            },
+            "durability": {
+              "status": "known",
+              "value": 3
+            },
+            "evidence": {
+              "basis": "observed",
+              "note": "",
+              "rule_ids": [
+                "rule.exploration-and-movement"
+              ],
+              "source_refs": [
+                {
+                  "locator": "Fictional table sketch",
+                  "source_id": "source.demo"
+                }
+              ]
+            },
+            "id": "group.p",
+            "top_card": {
+              "status": "known",
+              "value": "card.i"
+            }
+          }
+        ]
+      },
+      "label": "Amber"
+    },
+    {
+      "character_card": {
+        "status": "known",
+        "value": "card.q"
+      },
+      "evidence": {
+        "basis": "observed",
+        "note": "",
+        "rule_ids": [
+          "rule.exploration-and-movement"
+        ],
+        "source_refs": [
+          {
+            "locator": "Fictional table sketch",
+            "source_id": "source.demo"
+          }
+        ]
+      },
+      "hand": {
+        "completeness": "complete",
+        "items": []
+      },
+      "id": "player.q",
+      "inventory": {
+        "completeness": "complete",
+        "items": []
+      },
+      "label": "Cobalt"
+    }
+  ],
+  "schema_version": 1,
+  "session_date": "2040-02-29",
+  "shared": {
+    "cards": {
+      "completeness": "complete",
+      "items": [
+        "card.quest"
+      ]
+    },
+    "evidence": {
+      "basis": "observed",
+      "note": "",
+      "rule_ids": [
+        "rule.exploration-and-movement"
+      ],
+      "source_refs": [
+        {
+          "locator": "Fictional table sketch",
+          "source_id": "source.demo"
+        }
+      ]
+    }
+  },
+  "snapshot_id": "snapshot.destinations",
+  "sources": [
+    {
+      "id": "source.demo",
+      "kind": "synthetic",
+      "label": "Fictional table sketch",
+      "sha256": null
+    }
+  ]
+}

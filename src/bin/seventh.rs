@@ -67,10 +67,10 @@ enum Command {
     },
     /// Show recorded board geometry.
     Map,
-    /// Check a recorded terrain route.
+    /// List recorded destinations or check one terrain route.
     Reachable {
         /// Placement ID, card ID or three-digit number.
-        target: String,
+        target: Option<String>,
         /// Explicit origin placement, card or number.
         #[arg(long)]
         from: Option<String>,
@@ -419,7 +419,7 @@ fn run(cli: Cli) -> Result<String, QueryError> {
         }
     }
     if let Command::Reachable { target, from } = &cli.command
-        && (!valid_route_selector(target)
+        && (target.as_deref().is_some_and(|v| !valid_route_selector(v))
             || from.as_deref().is_some_and(|v| !valid_route_selector(v)))
     {
         return Err(usage("enter a placement ID, card ID or three ASCII digits"));
@@ -442,7 +442,11 @@ fn run(cli: Cli) -> Result<String, QueryError> {
             Command::State { short: true } => context.state_short(),
             Command::State { short: false } => context.state(),
             Command::Map => context.map(),
-            Command::Reachable { target, from } => context.reachable(&target, from.as_deref())?,
+            Command::Reachable {
+                target: Some(target),
+                from,
+            } => context.reachable(&target, from.as_deref())?,
+            Command::Reachable { target: None, from } => context.reachable_all(from.as_deref())?,
             Command::Card { query } => context.card(&query.join(" "))?,
             _ => unreachable!(),
         }

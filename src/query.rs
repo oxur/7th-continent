@@ -317,6 +317,8 @@ pub enum Answer {
     Map(Box<MapAnswer>),
     /// Recorded terrain route.
     Reachable(Box<RouteAnswer>),
+    /// Recorded terrain destinations and their individual route checks.
+    Destinations(Box<DestinationsAnswer>),
 }
 
 /// Versioned reply shared by the library and CLI.
@@ -837,6 +839,7 @@ pub fn render_text(reply: &Reply) -> String {
         Some(Answer::Card(a)) => return expedition::render_card(a),
         Some(Answer::Map(a)) => return map::render_map(a),
         Some(Answer::Reachable(a)) => return map::render_route(a),
+        Some(Answer::Destinations(a)) => return map::render_destinations(a),
         _ if reply
             .candidates
             .first()
@@ -865,7 +868,8 @@ pub fn render_text(reply: &Reply) -> String {
             | Answer::StateSummary(_)
             | Answer::Card(_)
             | Answer::Map(_)
-            | Answer::Reachable(_),
+            | Answer::Reachable(_)
+            | Answer::Destinations(_),
         ) => {
             unreachable!()
         }

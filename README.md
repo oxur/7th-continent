@@ -191,3 +191,7 @@ illustrated edition shows the original artwork.
 For a compact checkpoint view, use `seventh state --short` with an explicit
 history or snapshot. The [fictional resume walkthrough](examples/expedition/resume.md)
 shows the full workflow and evidence report.
+
+For recorded walking choices, use `seventh reachable` with a selected history
+or snapshot. The [fictional walking walkthrough](examples/expedition/destinations.md)
+shows the list, individual routes, map and card views.

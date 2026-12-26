@@ -3,11 +3,11 @@ use super::{
     Answer, AnswerDetails, Candidate, CandidateKind, Command, ExpeditionContext, QueryError, Reply,
     Selection, Status,
     expedition::{
-        card_label, card_sources, evidence, evidence_sources, knowledge, knowledge_sources,
-        literal, redacted_debug, selection_label,
+        card_sources, evidence, evidence_sources, knowledge, knowledge_sources, literal,
+        redacted_debug, selection_label,
     },
 };
-use crate::expedition::*;
+use crate::{expedition::*, resume};
 use serde::Serialize;
 use std::collections::{HashMap, HashSet, VecDeque};
 
@@ -29,6 +29,15 @@ pub struct MapPlayer {
     pub label: String,
     /// Player provenance.
     pub evidence: Evidence,
+}
+
+/// All recorded figures and their referenced players, with original coverage.
+#[derive(Clone, PartialEq, Serialize)]
+pub struct FigureContext {
+    /// Recorded figures and their location knowledge.
+    pub figures: ObservedSet<Figure>,
+    /// Players referenced by the figures, in source order.
+    pub players: Vec<MapPlayer>,
 }
 
 /// Board geometry with only the related card and player records.
@@ -54,6 +63,8 @@ pub struct MapAnswer {
     pub selection: Option<Selection>,
     /// Observed board, if available.
     pub map: Option<MapView>,
+    #[serde(skip)]
+    figure_text: Vec<String>,
 }
 
 /// A placement candidate in the selected checkpoint.
@@ -144,6 +155,44 @@ pub struct RouteAnswer {
     pub graph_evidence: Option<Evidence>,
     /// Sources scoped to this answer.
     pub sources: Vec<Source>,
+    /// Actual figure observations, independent of a hypothetical origin.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub figure_context: Option<FigureContext>,
+    #[serde(skip)]
+    figure_text: Vec<String>,
+}
+
+/// One recorded terrain and its complete individual route reply.
+#[derive(Clone, PartialEq, Serialize)]
+pub struct DestinationEntry {
+    /// Intended physical destination.
+    pub destination: MapNode,
+    /// The individual route reply for this placement.
+    pub check: Reply,
+}
+
+/// A list of recorded terrain destinations.
+#[derive(Clone, PartialEq, Serialize)]
+pub struct DestinationsAnswer {
+    /// Book context.
+    #[serde(flatten)]
+    pub details: AnswerDetails,
+    /// Selected checkpoint.
+    pub selection: Option<Selection>,
+    /// Shared or hypothetical explicit origin.
+    pub origin_mode: OriginMode,
+    /// Original explicit selector, if supplied.
+    pub requested_from: Option<String>,
+    /// Recorded graph coverage.
+    pub coverage: Option<GraphCoverage>,
+    /// Terrain entries in source order.
+    pub destinations: Vec<DestinationEntry>,
+    /// Recorded events and fog, in source order.
+    pub non_terrain: Vec<MapNode>,
+    /// Sources used by the list and its checks.
+    pub sources: Vec<Source>,
+    #[serde(skip)]
+    figure_text: Vec<String>,
 }
 redacted_debug!(
     MapNode,
@@ -151,8 +200,56 @@ redacted_debug!(
     MapView,
     MapAnswer,
     PlacementObservation,
-    RouteAnswer
+    RouteAnswer,
+    FigureContext,
+    DestinationEntry,
+    DestinationsAnswer
 );
+
+pub(super) fn figure_context(s: &SnapshotData) -> FigureContext {
+    FigureContext {
+        figures: s.board.figures.clone(),
+        players: s
+            .players
+            .iter()
+            .filter(|p| s.board.figures.items.iter().any(|f| f.player_id == p.id))
+            .map(|p| MapPlayer {
+                id: p.id.clone(),
+                label: p.label.clone(),
+                evidence: p.evidence.clone(),
+            })
+            .collect(),
+    }
+}
+
+pub(super) fn figure_sources(s: &SnapshotData, used: &mut HashSet<EntityId>) {
+    for f in &s.board.figures.items {
+        evidence_sources(&f.evidence, used);
+        knowledge_sources(&f.terrain_id, used);
+        if let Some(p) = s.players.iter().find(|p| p.id == f.player_id) {
+            evidence_sources(&p.evidence, used);
+        }
+        let ids: Vec<_> = match &f.terrain_id {
+            Knowledge::Known { value } => vec![value],
+            Knowledge::Conflicted { alternatives, .. } => {
+                alternatives.iter().map(|a| &a.value).collect()
+            }
+            _ => vec![],
+        };
+        for id in ids {
+            if let Some(p) = s
+                .board
+                .placements
+                .items
+                .iter()
+                .find(|p| p.id == *id && p.kind == PlacementKind::Terrain)
+            {
+                placement_sources(p, used);
+                card_sources(card(s, p), used);
+            }
+        }
+    }
+}
 
 enum Resolution<'a> {
     Found(&'a Placement),
@@ -346,6 +443,9 @@ impl ExpeditionContext {
                 details: self.map_details("query.map", "Board map", "Recorded board geometry."),
                 selection: s.map(|s| self.selection(s)),
                 map,
+                figure_text: s
+                    .map(|s| resume::figure_lines(s, None, literal))
+                    .unwrap_or_default(),
             }))),
             candidates: Vec::new(),
             uncertainties: Vec::new(),
@@ -405,6 +505,89 @@ impl ExpeditionContext {
         }
     }
 
+    /// List every recorded terrain using the same check as an individual query.
+    ///
+    /// # Errors
+    /// Returns InvalidInput for a malformed origin selector.
+    pub fn reachable_all(&self, from: Option<&str>) -> Result<Reply, QueryError> {
+        if from.is_some_and(|v| !valid_selector(v)) {
+            return Err(QueryError::InvalidInput {
+                detail: "enter a placement ID, card ID or three ASCII digits".into(),
+            });
+        }
+        let s = self.selected();
+        let mode = if from.is_some() {
+            OriginMode::Explicit
+        } else {
+            OriginMode::Shared
+        };
+        let mut answer = DestinationsAnswer {
+            details: self.map_details(
+                "query.destinations",
+                "Recorded destinations",
+                "Recorded terrain destination checks.",
+            ),
+            selection: s.map(|s| self.selection(s)),
+            origin_mode: mode,
+            requested_from: from.map(str::to_owned),
+            coverage: s.map(|s| GraphCoverage {
+                placements: s.board.placements.completeness,
+                connections: s.board.connections.completeness,
+            }),
+            destinations: Vec::new(),
+            non_terrain: Vec::new(),
+            sources: Vec::new(),
+            figure_text: s
+                .map(|s| resume::figure_lines(s, None, literal))
+                .unwrap_or_default(),
+        };
+        let mut status = Status::Unknown;
+        if let Some(s) = s {
+            let mut used = HashSet::new();
+            knowledge_sources(&s.checkpoint, &mut used);
+            evidence_sources(&s.board.evidence, &mut used);
+            figure_sources(s, &mut used);
+            for p in &s.board.placements.items {
+                let n = node(s, p);
+                node_sources(&n, &mut used);
+                if p.kind == PlacementKind::Terrain {
+                    let check = self.reachable(&p.id.0, from)?;
+                    if check.status == Status::Ambiguous {
+                        return Ok(check);
+                    }
+                    if let Some(Answer::Reachable(a)) = &check.answer {
+                        for source in &a.sources {
+                            used.insert(source.id.clone());
+                        }
+                    }
+                    answer.destinations.push(DestinationEntry {
+                        destination: n,
+                        check,
+                    });
+                } else {
+                    answer.non_terrain.push(n);
+                }
+            }
+            if answer.destinations.is_empty()
+                || answer
+                    .destinations
+                    .iter()
+                    .any(|d| d.check.status == Status::Answered)
+            {
+                status = Status::Answered;
+            }
+            answer.sources = registry(s, &used);
+        }
+        Ok(Reply {
+            schema_version: 1,
+            command: Command::Reachable,
+            status,
+            answer: Some(Answer::Destinations(Box::new(answer))),
+            candidates: Vec::new(),
+            uncertainties: Vec::new(),
+        })
+    }
+
     /// Check a terrain route using explicit connections only.
     ///
     /// # Errors
@@ -440,6 +623,8 @@ impl ExpeditionContext {
             origin_evidence: vec![],
             graph_evidence: None,
             sources: vec![],
+            figure_context: s.map(figure_context),
+            figure_text: Vec::new(),
         };
         if let Some(s) = s {
             a.coverage = Some(GraphCoverage {
@@ -549,6 +734,15 @@ impl ExpeditionContext {
             let mut used = HashSet::new();
             knowledge_sources(&s.checkpoint, &mut used);
             evidence_sources(&s.board.evidence, &mut used);
+            figure_sources(s, &mut used);
+            let terrain_target = a.target.as_ref().filter(|id| {
+                s.board
+                    .placements
+                    .items
+                    .iter()
+                    .any(|p| p.id == **id && p.kind == PlacementKind::Terrain)
+            });
+            a.figure_text = resume::figure_lines(s, terrain_target, literal);
             for e in &a.origin_evidence {
                 evidence_sources(e, &mut used);
             }
@@ -588,11 +782,30 @@ fn pos_text(p: &Knowledge<Position>) -> String {
 }
 fn placement_label(p: &Placement, c: &Card) -> String {
     format!(
-        "{} · {} · {}",
+        "{} · {} · {}{}",
         literal(&p.id.0),
-        card_label(c),
-        placement_kind(p.kind)
+        resume::card_name(c, literal),
+        placement_kind(p.kind),
+        if p.evidence.basis == Basis::Inferred {
+            " (placement inferred)"
+        } else {
+            ""
+        }
     )
+}
+fn board_label(m: &MapView, id: &EntityId) -> String {
+    m.board
+        .placements
+        .items
+        .iter()
+        .find(|p| p.id == *id)
+        .and_then(|p| {
+            m.cards
+                .iter()
+                .find(|c| c.id == p.card_id)
+                .map(|c| placement_label(p, c))
+        })
+        .unwrap_or_else(|| literal(&id.0))
 }
 fn placement_kind(k: PlacementKind) -> &'static str {
     match k {
@@ -705,23 +918,7 @@ pub(super) fn render_map(a: &MapAnswer) -> String {
             lines.push(board_line(p, &m.cards));
         }
     }
-    lines.push(format!(
-        "Figures · {} coverage",
-        completeness(m.board.figures.completeness)
-    ));
-    for f in &m.board.figures.items {
-        let label = m
-            .players
-            .iter()
-            .find(|p| p.id == f.player_id)
-            .map(|p| literal(&p.label))
-            .unwrap_or_else(|| literal(&f.player_id.0));
-        lines.push(format!(
-            "- {label} · {} [{}]",
-            knowledge(&f.terrain_id, |id| literal(&id.0)),
-            evidence(&f.evidence)
-        ));
-    }
+    lines.extend(a.figure_text.iter().cloned());
     lines.push(format!(
         "Explicit connections · {} coverage",
         completeness(m.board.connections.completeness)
@@ -729,8 +926,8 @@ pub(super) fn render_map(a: &MapAnswer) -> String {
     for e in &m.board.connections.items {
         lines.push(format!(
             "- {} ↔ {} · {} [{}]",
-            literal(&e.from.0),
-            literal(&e.to.0),
+            board_label(m, &e.from),
+            board_label(m, &e.to),
             edge_kind(e.kind),
             evidence(&e.evidence)
         ));
@@ -780,9 +977,16 @@ pub(super) fn render_route(a: &RouteAnswer) -> String {
     if let Some(s) = &a.selection {
         lines.push(format!("Checkpoint {}", selection_label(s)));
     }
+    let node_label = |id: &EntityId| {
+        a.nodes
+            .iter()
+            .find(|n| n.placement.id == *id)
+            .map(|n| placement_label(&n.placement, &n.card))
+            .unwrap_or_else(|| literal(&id.0))
+    };
     let id = |v: &Option<EntityId>| {
         v.as_ref()
-            .map(|v| literal(&v.0))
+            .map(node_label)
             .unwrap_or_else(|| "unknown".into())
     };
     let origin_label = if explicit {
@@ -791,8 +995,9 @@ pub(super) fn render_route(a: &RouteAnswer) -> String {
         "Origin"
     };
     lines.push(format!(
-        "{origin_label} {} · target {}",
+        "{origin_label} {}{} · target {}",
         id(&a.origin),
+        if explicit { " (hypothetical)" } else { "" },
         id(&a.target)
     ));
     if !a.path.is_empty() {
@@ -800,11 +1005,12 @@ pub(super) fn render_route(a: &RouteAnswer) -> String {
             "Path · {}",
             a.path
                 .iter()
-                .map(|v| literal(&v.0))
+                .map(node_label)
                 .collect::<Vec<_>>()
                 .join(" → ")
         ));
     }
+    lines.extend(a.figure_text.iter().cloned());
     if let Some(e) = &a.graph_evidence {
         lines.push(format!("Board evidence · {}", evidence(e)));
     }
@@ -839,14 +1045,139 @@ pub(super) fn render_route(a: &RouteAnswer) -> String {
     for e in &a.connections {
         lines.push(format!(
             "- {} ↔ {} · {} [{}]",
-            literal(&e.from.0),
-            literal(&e.to.0),
+            node_label(&e.from),
+            node_label(&e.to),
             edge_kind(e.kind),
             evidence(&e.evidence)
         ));
     }
-    lines.push("Check the printed movement action and mandatory arrival effects. Players decide what happens.".into());
+    lines.push("Check the printed movement action on the departure terrain and mandatory arrival effects. Players decide what happens.".into());
     lines.push(super::expedition::rule_context(&a.details));
+    lines.join("\n")
+}
+
+pub(super) fn render_destinations(a: &DestinationsAnswer) -> String {
+    let Some(sel) = &a.selection else {
+        return "No default expedition history is available.".into();
+    };
+    let mut lines = vec![format!("Destinations · {}", selection_label(sel))];
+    if a.destinations.is_empty() {
+        lines.push("No terrain placements recorded. No origin or target was checked.".into());
+    } else {
+        let first = a.destinations.first().and_then(|d| match &d.check.answer {
+            Some(Answer::Reachable(r)) => Some(r.as_ref()),
+            _ => None,
+        });
+        if a.origin_mode == OriginMode::Explicit {
+            lines.push(format!(
+                "Hypothetical origin · {} · figures remain as recorded.",
+                a.requested_from.as_deref().map(literal).unwrap_or_default()
+            ));
+        } else if first.is_some_and(|r| r.result == RouteResult::OriginRequired) {
+            lines.push("Shared origin unconfirmed · targets not checked. Use --from to choose a hypothetical origin.".into());
+        } else if let Some(origin) = first.and_then(|r| r.origin.as_ref()) {
+            lines.push(format!(
+                "Shared origin · {}",
+                a.destinations
+                    .iter()
+                    .find(|d| d.destination.placement.id == *origin)
+                    .map(|d| placement_label(&d.destination.placement, &d.destination.card))
+                    .unwrap_or_else(|| literal(&origin.0))
+            ));
+        }
+        for d in &a.destinations {
+            let label = placement_label(&d.destination.placement, &d.destination.card);
+            let Some(Answer::Reachable(r)) = &d.check.answer else {
+                continue;
+            };
+            let outcome = match r.result {
+                RouteResult::NoExpedition => "no expedition",
+                RouteResult::OriginRequired => "not checked · shared origin unconfirmed",
+                RouteResult::Unobserved if r.target.is_none() => {
+                    "not checked · chosen origin unobserved"
+                }
+                RouteResult::NonTerrain if r.target.is_none() => {
+                    "not checked · chosen origin is not terrain"
+                }
+                RouteResult::Unobserved => "unobserved",
+                RouteResult::NonTerrain => "not terrain",
+                RouteResult::AlreadyHere => {
+                    if a.origin_mode == OriginMode::Explicit {
+                        "same hypothetical origin"
+                    } else {
+                        "already here"
+                    }
+                }
+                RouteResult::Reachable => "open route",
+                RouteResult::Blocked => "blocked",
+                RouteResult::Unreachable => "no recorded chain",
+                RouteResult::InsufficientInformation => "incomplete coverage · route unknown",
+            };
+            let path = if r.path.len() > 1 {
+                format!(
+                    " · {}",
+                    r.path
+                        .iter()
+                        .map(|id| a
+                            .destinations
+                            .iter()
+                            .find(|d| d.destination.placement.id == *id)
+                            .map(|d| placement_label(&d.destination.placement, &d.destination.card))
+                            .unwrap_or_else(|| literal(&id.0)))
+                        .collect::<Vec<_>>()
+                        .join(" → ")
+                )
+            } else {
+                String::new()
+            };
+            let inferred = if r
+                .connections
+                .iter()
+                .any(|e| e.evidence.basis == Basis::Inferred)
+            {
+                " · inferred connection"
+            } else {
+                ""
+            };
+            lines.push(format!("- {label} · {outcome}{path}{inferred}"));
+        }
+    }
+    if let Some(c) = a.coverage {
+        lines.push(format!(
+            "Coverage · placements {}, connections {}",
+            completeness(c.placements),
+            completeness(c.connections)
+        ));
+    }
+    lines.extend(a.figure_text.iter().cloned());
+    if !a.non_terrain.is_empty() {
+        lines.push("Events and fog · not walking destinations".into());
+        for n in &a.non_terrain {
+            let attachment = knowledge(&n.placement.attached_to, |id| {
+                a.destinations
+                    .iter()
+                    .find(|d| d.destination.placement.id == *id)
+                    .map(|d| placement_label(&d.destination.placement, &d.destination.card))
+                    .unwrap_or_else(|| literal(&id.0))
+            });
+            lines.push(format!(
+                "- {} · attachment {attachment} ({})",
+                placement_label(&n.placement, &n.card),
+                resume::basis(&n.placement.evidence)
+            ));
+        }
+    }
+    if !a.sources.is_empty() {
+        lines.push(format!(
+            "Sources · {}",
+            a.sources
+                .iter()
+                .map(|s| format!("{} / {}", literal(&s.id.0), literal(&s.label)))
+                .collect::<Vec<_>>()
+                .join(", ")
+        ));
+    }
+    lines.push("Check the printed movement action on the departure terrain and mandatory arrival effects. Players decide what happens.".into());
     lines.join("\n")
 }
 

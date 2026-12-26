@@ -261,6 +261,11 @@ pub struct CardObservation {
     /// Decisions linked to this physical card or an event attached to this terrain.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub related_decisions: Vec<Decision>,
+    /// Actual figure observations for a recorded terrain placement.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub figure_context: Option<super::map::FigureContext>,
+    #[serde(skip)]
+    figure_text: Vec<String>,
     #[serde(skip)]
     related_text: Vec<String>,
 }
@@ -950,6 +955,19 @@ impl ExpeditionContext {
                 }
             }
         }
+        let terrain = s
+            .board
+            .placements
+            .items
+            .iter()
+            .find(|p| p.kind == PlacementKind::Terrain && p.card_id == c.id);
+        let figure_context = terrain.map(|_| super::map::figure_context(s));
+        let figure_text = terrain
+            .map(|p| resume::figure_lines(s, Some(&p.id), literal))
+            .unwrap_or_default();
+        if terrain.is_some() {
+            super::map::figure_sources(s, &mut used);
+        }
         CardObservation {
             selection: self.selection(s),
             card: c.clone(),
@@ -962,6 +980,8 @@ impl ExpeditionContext {
             references: Vec::new(),
             related_decisions,
             related_text,
+            figure_context,
+            figure_text,
         }
     }
 }
@@ -1491,6 +1511,7 @@ fn observation_text(o: &CardObservation) -> Vec<String> {
         lines.push("Related recorded decisions".into());
         lines.extend(o.related_text.iter().map(|s| format!("- {s}")));
     }
+    lines.extend(o.figure_text.iter().cloned());
     lines
 }
 

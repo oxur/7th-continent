@@ -18,6 +18,11 @@ Use [the resume walkthrough](examples/expedition/resume.md) for the short
 checkpoint view. Ground choices in physical links and known event attachments.
 Preserve earlier unresolved observations in their own checkpoint namespaces.
 
+For walking choices, list recorded terrain with `reachable` and inspect
+individual checks as needed. Keep actual figures separate from hypothetical
+origins and events or fog separate from walking destinations. See the
+[walking walkthrough](examples/expedition/destinations.md).
+
 For grounded rules, use exact focused phrases such as `rules draw`,
 `rules "hand limit"` and `rules "permanent event"`. Use a stable topic ID
 for the broader reference. For icons, printed odds, deck counts, checkpoint state, recorded cards,

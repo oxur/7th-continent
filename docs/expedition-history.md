@@ -30,6 +30,12 @@ retain their checkpoint identity and evidence even when local IDs repeat.
 The [resume walkthrough](../examples/expedition/resume.md) demonstrates the
 short view and a fresh report with two fictional checkpoints.
 
+To compare recorded walking choices at a selected checkpoint, use
+`seventh --history PATH --checkpoint ID reachable`. Omit the checkpoint
+for the latest entry. The [walking walkthrough](../examples/expedition/destinations.md)
+shows individual checks and hypothetical origins on a fictional snapshot.
+Events and fog are not walking destinations.
+
 ```sh
 cargo run --offline --locked --bin rules-tool -- validate-snapshot --snapshot expedition/snapshots/session-003.json
 cargo run --offline --locked --bin rules-tool -- history-append --history expedition/history.json --snapshot expedition/snapshots/session-003.json

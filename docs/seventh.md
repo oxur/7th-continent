@@ -192,6 +192,7 @@ for creating and appending records.
 ```sh
 cargo build --offline --locked --release --bin seventh
 target/release/seventh map
+target/release/seventh reachable
 target/release/seventh reachable 007
 target/release/seventh reachable 007 --from place.a
 target/release/seventh --snapshot examples/expedition/complete.json map
@@ -218,6 +219,21 @@ be followed in either direction. A blocked or unreachable result requires
 complete placement and connection coverage. Incomplete records may leave a
 route unknown. Check the printed movement action and mandatory arrival effects
 on page 19. The players decide what happens.
+
+Omit the target to list each recorded terrain and its individual route check.
+Events and fog are shown separately. Use `--from` for a hypothetical origin,
+including when the figures are split or unlocated. The figures remain as
+recorded. A list may contain blocked or unknown checks even when the list
+itself is answered. Empty or partial placement coverage cannot establish
+that no other terrain exists.
+
+The `destinations` JSON answer includes each physical destination and its
+complete `check` reply, the origin mode, original `requested_from` selector,
+coverage, non-terrain records and sources. Terrain-card observations and
+selected route answers include an optional `figure_context` with the raw
+figure coverage and referenced players. Unknown and conflicted locations
+remain uncertain. Card observations also include `related_decisions` when
+nonempty. See the [fictional walking walkthrough](../examples/expedition/destinations.md).
 
 Map and reachable use the same history, checkpoint and snapshot selectors as
 state and card. All four support `--json`. Keep their real output private.

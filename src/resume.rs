@@ -77,7 +77,7 @@ pub(crate) fn prior_unresolved(
     })
 }
 
-fn basis(e: &Evidence) -> &'static str {
+pub(crate) fn basis(e: &Evidence) -> &'static str {
     match e.basis {
         Basis::Observed => "observed",
         Basis::Reported => "reported",
@@ -127,12 +127,72 @@ fn card(s: &SnapshotData, id: &EntityId, esc: fn(&str) -> String) -> String {
     let Some(c) = s.cards.iter().find(|c| c.id == *id) else {
         return esc(&id.0);
     };
+    card_name(c, esc)
+}
+
+pub(crate) fn card_name(c: &Card, esc: fn(&str) -> String) -> String {
     let number = knowledge(&c.printed_number, |v| esc(&v.0), esc);
     let label = match &c.title {
         Knowledge::NotApplicable { .. } => number,
         k => format!("{} ({number})", knowledge(k, |v| esc(v), esc)),
     };
     qualified(label, &c.evidence)
+}
+
+pub(crate) fn terrain_label(s: &SnapshotData, id: &EntityId, esc: fn(&str) -> String) -> String {
+    match s
+        .board
+        .placements
+        .items
+        .iter()
+        .find(|p| p.id == *id && p.kind == PlacementKind::Terrain)
+    {
+        Some(p) => format!(
+            "{} · {} [{}]",
+            esc(&p.id.0),
+            terrain(s, p, esc),
+            esc(&p.card_id.0)
+        ),
+        None => esc(&id.0),
+    }
+}
+
+/// Describe every recorded figure, retaining uncertain locations independently of coverage.
+pub(crate) fn figure_lines(
+    s: &SnapshotData,
+    target: Option<&EntityId>,
+    esc: fn(&str) -> String,
+) -> Vec<String> {
+    let mut lines = vec![format!(
+        "Figures · {:?} coverage",
+        s.board.figures.completeness
+    )];
+    for f in &s.board.figures.items {
+        let player = s
+            .players
+            .iter()
+            .find(|p| p.id == f.player_id)
+            .map(|p| qualified(esc(&p.label), &p.evidence))
+            .unwrap_or_else(|| esc(&f.player_id.0));
+        let place = knowledge(&f.terrain_id, |id| terrain_label(s, id, esc), esc);
+        let relation = match (&f.terrain_id, target) {
+            (Knowledge::Known { value }, Some(t)) if value == t => " · on target",
+            (Knowledge::Known { .. }, Some(_)) => " · elsewhere",
+            (Knowledge::Conflicted { alternatives, .. }, Some(t))
+                if alternatives.iter().any(|a| a.value == *t) =>
+            {
+                " · possible target"
+            }
+            (Knowledge::Conflicted { .. }, Some(_)) => " · location conflicted",
+            (Knowledge::Unknown { .. }, _) => " · unlocated",
+            _ => "",
+        };
+        lines.push(qualified(
+            format!("- {player} · {place}{relation}"),
+            &f.evidence,
+        ));
+    }
+    lines
 }
 
 fn terrain(s: &SnapshotData, p: &Placement, esc: fn(&str) -> String) -> String {
