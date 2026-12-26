@@ -17,3 +17,4 @@
 
 - 2026-12-26 · [Slice01](slice01-short-state/ledger.md) opened for A01–A03 and applicable A06/A07. All arc rows remain open pending independent evidence and composition; A04–A05 are the second increment. [Initial immutable prompt](slice01-short-state/cc-prompt.md).
 - 2026-12-26 · Slice01 [numbered addendum01](slice01-short-state/cc-prompt-iteration01.md) records Sofie's approved historical-content correction for checkpoint-scoped decision IDs, supporting A02/A03. Prior failed baseline retained; no acceptance yet.
+- 2026-12-26 · Slice01 [numbered addendum02](slice01-short-state/cc-prompt-iteration02.md) authorizes boxed summary payload after the reported large-enum lint conflict; unchanged JSON and arc scope. All rows remain open.

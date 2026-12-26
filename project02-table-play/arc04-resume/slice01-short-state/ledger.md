@@ -14,3 +14,4 @@
 ## Assignment history
 
 - 2026-12-26 · [Addendum01](cc-prompt-iteration01.md), explicitly approved by Sofie, corrects cross-checkpoint local-ID dedup under S02/S03. Reproduced baseline 1/2 historical questions; require 2/2 with checkpoint/provenance and earlier selection controls. This is a narrow historical-content compatibility exception, not a new storage schema. All rows remain open.
+- 2026-12-26 · [Addendum02](cc-prompt-iteration02.md) corrects the author's public variant representation under S06: boxed StateAnswer, unchanged serialized kind/payload and other behavior. CC-reported lint failure retained; exact independent verification remains pending.
