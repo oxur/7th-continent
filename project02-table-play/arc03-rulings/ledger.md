@@ -14,3 +14,5 @@
 | A08 | Independent verdict | Sofie checks the exact release, prior findings, evidence and unresolved questions | serious | Authority | open | Pending |
 
 2026-12-26 · CDC opened [Slice01 focused rules](slice01-focused-rules/slice-plan.md), with [six open rows](slice01-focused-rules/ledger.md) and immutable [CC assignment](slice01-focused-rules/cc-prompt.md). Baseline 17 prompts captured in both formats; no acceptance inferred from a matching topic. Symbol ambiguity and picture verification remain assigned to the second approved slice.
+
+2026-12-26 · A01/A06/A07 now explicitly include correcting the inherited combined hand-cap error: separate Bonus and Skill limits from p.12/p.7, all affected references, rejecting category tests and fresh private edition validation for changed icons metadata. Initial author/intake misreading is preserved in Slice01 history; no historical acceptance silently rewritten.

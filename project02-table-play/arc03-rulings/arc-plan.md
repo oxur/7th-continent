@@ -1,6 +1,6 @@
 # Arc 03 · Find a ruling by sight
 
-**Active · v1.0 · 2026-12-26.** [Project](../project-plan.md) · [Player questions](../design.md#questions-in-the-players-words) · [Ledger](ledger.md)
+**Active · v1.3 · 2026-12-26.** [Project](../project-plan.md) · [Player questions](../design.md#questions-in-the-players-words) · [Ledger](ledger.md)
 
 ## Authority and preflight
 
@@ -26,3 +26,5 @@ Capture the baseline, then replay all 17 named prompts in both formats and recor
 - v1.1 · 2026-12-26 · Opened [Slice01](slice01-focused-rules/slice-plan.md) for focused rule answers. [Slice ledger](slice01-focused-rules/ledger.md) maps R01–R06 to A01–A03/A06–A07. Slice02 owns symbol descriptions and ambiguous gold arrows, including conditional action-in-placement-arrow guidance and unsupported eye naming. Baseline independently captured all 17 named prompts in both formats at ca3b7d4: 11 unknown and several misleading broad hits. No row accepted yet.
 
 - v1.2 · 2026-12-26 · Sofie adds the query data README to Slice01 scope so its presentation/version contract agrees with implementation, validation and visual-guide edition compatibility. Issued assignment is preserved; additive authorization is in Slice01 history and ledger.
+
+- v1.3 · 2026-12-26 · Sofie found, and CDC independently checked, a material inherited combined-hand-cap error. P.12/p.7 show independent Bonus 4/3/2/2 and Skill 5/3/3/2 limits. Slice01 corrects all affected public references and tests; its initial failed reading is preserved. Explicitly authorized icon metadata changes require a fresh exact-candidate private edition build/validation, superseding unchanged-metadata claims. A01/A06/A07 remain open pending independent evidence.
