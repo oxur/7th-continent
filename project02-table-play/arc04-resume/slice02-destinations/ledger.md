@@ -4,12 +4,12 @@
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| D01 | List recorded terrain | Bare reachable and API, text/JSON; each entry equals its individual physical-ID check; deterministic order and separate non-terrain records. | correctness-grade | A04 | done | CDC final verification:324 scenarios/1,303 calls and exact list/individual equality at 75500d1. |
+| D01 | List recorded terrain | Bare reachable and API, text/JSON; each entry equals its individual physical-ID check; deterministic order and separate non-terrain records. | correctness-grade | A04 | done | CDC final verification: 324 scenarios/1,303 calls and exact list/individual equality at 75500d1. |
 | D02 | Preserve route evidence | Shared/split/unknown/conflicted/explicit origins, explicit zero-step elsewhere, open/inferred/blocked/incomplete/disconnected graphs, ambiguous/missing selectors. | correctness-grade | A04, A05 | done | CDC final independent BFS/origin/coverage outcomes plus 26 extra controls. |
 | D03 | Figures and printed numbers | Map/card/path/list agree on selected figures and named numbered terrain; inferred/conflicted fields and partial coverage stay explicit. | correctness-grade | A05 | done | CDC F02 resolved; raw figures and named numbered map/card/path/list readback. |
 | D04 | Safe compatible consumers | Terminal/Markdown controls, raw JSON, valid unknowns, malformed private data, old families, Slice01 regressions, input bytes and no-clobber. | serious | A06 | done | CDC F01 resolved; mixed-source/exclusion, controls, source namespaces, raw JSON, bytes and no-clobber. |
-| D05 | Practical walking choice | Help/docs/fictional walkthrough, compact result first, attached events distinct, printed departure action, honest measured player steps. | serious | A05, A07 | done | CDC actual steps3-to-1 for two other terrains; fictional guides/help and departure cue. |
-| D06 | Integrated exact release | Self-review, clean scoped source, current/MSRV locked offline gates and optimized archive release; P06 all prior/new paths on three roots. | serious | A07, P06 | done | CDC exact123-native/one-doctest gates on both toolchains, release, public/legacy and illustrated integration. |
+| D05 | Practical walking choice | Help/docs/fictional walkthrough, compact result first, attached events distinct, printed departure action, honest measured player steps. | serious | A05, A07 | done | CDC actual steps 3-to-1 for two other terrains; fictional guides/help and departure cue. |
+| D06 | Integrated exact release | Self-review, clean scoped source, current/MSRV locked offline gates and optimized archive release; P06 all prior/new paths on three roots. | serious | A07, P06 | done | CDC exact 123-native/one-doctest gates on both toolchains, release, public/legacy and illustrated integration. |
 
 ## Review history
 
