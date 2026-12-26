@@ -1,6 +1,6 @@
 # Arc 03 · Find a ruling by sight
 
-**Active · v1.4 · 2026-12-26.** [Project](../project-plan.md) · [Player questions](../design.md#questions-in-the-players-words) · [Ledger](ledger.md)
+**CDC complete; A08 pending · v1.5 · 2026-12-26.** [Project](../project-plan.md) · [Player questions](../design.md#questions-in-the-players-words) · [Ledger](ledger.md)
 
 ## Authority and preflight
 
@@ -30,3 +30,5 @@ Capture the baseline, then replay all 17 named prompts in both formats and recor
 - v1.3 · 2026-12-26 · Sofie found, and CDC independently checked, a material inherited combined-hand-cap error. P.12/p.7 show independent Bonus 4/3/2/2 and Skill 5/3/3/2 limits. Slice01 corrects all affected public references and tests; its initial failed reading is preserved. Explicitly authorized icon metadata changes require a fresh exact-candidate private edition build/validation, superseding unchanged-metadata claims. A01/A06/A07 remain open pending independent evidence.
 
 - v1.4 · 2026-12-26 · CDC accepted [Slice01](slice01-focused-rules/cdc-verification.md) at `2ac3b6d5f180e849ad924f4b14346e40aa20264d`, all six rows, with distinct [retrospective](slice01-focused-rules/cdc-retrospective.md). A01–A03 are supported; A06/A07 remain partial pending final composition. Opened [Slice02](slice02-symbol-context/slice-plan.md) and its [six-row ledger](slice02-symbol-context/ledger.md) for checked symbol/frame interpretation and strict runtime text safety. The new optional presentation contract preserves old roots; no new glyph/crop or public answer kind. Historical hand-cap and fixture/citation failures remain explicit. Final integration must refresh the older private edition through a new output after metadata changes. Sofie retains A08 and project status.
+
+- v1.5 · 2026-12-26 · CDC accepted final [Slice02](slice02-symbol-context/cdc-verification.md) at `ef43b4c4f7719cca046c6a43e892470916e26957`, six/six after Correction01. [Closing report](closing-report.md) composes A01–A07 and [retrospective](cdc-retrospective.md) preserves factual/process failures and integration follow-through. A08 is the sole pending arc row; Sofie owns that disposition and project status. Return planning/index and source ownership at handoff and stop; no later arc.
