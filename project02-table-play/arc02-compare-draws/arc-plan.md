@@ -1,0 +1,24 @@
+# Arc 02 · Compare draws
+
+**Active · v1.0 · 2026-12-25.** [Project](../project-plan.md) · [Design](../design.md#compare-draws) · [Ledger](ledger.md)
+
+## Authority and preflight
+
+Duncan reopened Autonomous Mode for Arc 02 following local acceptance of Arc 01. Sofie owns scope and final independent review. CDC takes sole planning and index ownership in the planning worktree after this opening. Use the same two contexts and settings recorded in the [project](../project-plan.md#authority-and-status). CDC manages CC directly, issues immutable assignments, reviews each candidate independently and records numbered corrections (up to five per slice), receipts, cdc-verification.md, closing reports and retrospectives. Return planning to Sofie for A08. Escalate scope changes, exhausted retries or permission blockers. No merge, push, integration into main or later arc.
+
+CC owns only `project02/arc02-compare-draws` in `.worktrees/p02-arc02-compare-draws` from accepted `ae8736d7c1425355084e08ad3300c9c6586e5f80`. Check identity before edits and handoffs. Update branch routing in AGENTS.md. Use only Rust for code, tests and tools including ad hoc verification. Use separate Cargo targets, locked offline builds and fictional data. Follow the pinned English rulebook pp. 11–13 and 17–18 and local reference, checking the private source if needed. Keep all extracts, household details and real game records out of Git.
+
+## Delivery
+
+1. **Read the chart and count a hand.** Preserve every existing single printed lookup. Offer a printed comparison spanning multiple draws with explicit gaps and boundaries. Deliver a usable tally of observed symbols, including unmatched halves, confirmed bonuses and unresolved effects. Explain the difference between choosing a draw size and counting a revealed hand.
+2. **Compare modelled draws.** Deliver the [specified opt-in model](../design.md#compare-draws) for single values and inclusive ranges on both axes, including the extended grid. Supply a runnable fictional profile and practical setup and update guidance. Share scoring with tally. Count exact joint hands without replacement, retain lossless counts and derive gains before display rounding. Bound resource use and identify assumptions and unsupported cases. Preserve valid rows when a range crosses a restriction or the end of the pile.
+
+CDC can refine interfaces and slice boundaries within the design. Each increment includes user-facing help, text and typed JSON, guide and quick reference, regression and adversarial tests. No implicit private reads, guessed icon inventory, ordered or mixed-pile modelling, live engine, catalogue work, simulation, interpolation or hidden-card inspection. Existing deck checks and saved data remain compatible.
+
+## Composition and stop
+
+Independently compare exhaustive subset counts with the release and reproduce the hand-worked example. Measure an explicit 50-card case through draw twelve. Run release consumers with clean, populated and broken private roots. Exercise prior commands, reference validation, locked offline tests, formatting and Clippy. Preserve misses and corrections and identify exact source and planning revisions. CDC returns A01–A07 evidence and frozen worktrees. Sofie checks the whole result before deciding P05, P08 and P09. P06 stays open for full integration.
+
+## Version history
+
+- v1.0 · 2026-12-25 · Opened printed comparisons, hand scoring and expanded modelled odds in two useful increments.
