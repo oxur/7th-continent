@@ -1,0 +1,12 @@
+# Slice 01 · Acceptance
+
+[Plan](slice-plan.md) · [Assignment](cc-prompt.md) · 0 of 6 accepted. CC completion is proposed until CDC independently verifies.
+
+| ID | Criterion | Verify | Significance | Origin | Status | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| S01 | Short resume | Actual text/API/JSON for latest and earlier fictional checkpoints; figures, numbered named terrain, grounded choices and checks; full state unchanged. | serious | A01 | open | Pending |
+| S02 | Evidence beside value | Inferred pile count, conditional convention, unlocated reward, conflicting/missing data and earlier questions; reject prose inference and later leakage. | correctness-grade | A02 | open | Pending |
+| S03 | Grounded context | Physical links, distinct same-number cards, repeated references, direct and attached-event observations; card/state/Markdown agree; omitted action unknown. | correctness-grade | A03 | open | Pending |
+| S04 | Safe practical presentation | Normal punctuation, hostile text, unchanged raw JSON, safe Markdown, unknown and malformed inputs, no-clobber and input-byte preservation. | serious | A06 | open | Pending |
+| S05 | Usable integration | Help, guide and reproducible two-checkpoint walkthrough; compact first screen, full evidence available; previous command families and fixtures preserved. | serious | A01, A06, A07 | open | Pending |
+| S06 | Exact revision | Self-review, scoped clean commit, current/MSRV locked offline gates, optimized release, exact fresh archive and attributable report. | serious | A07 | open | Pending |

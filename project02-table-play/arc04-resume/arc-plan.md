@@ -22,3 +22,5 @@ Walk [P04 and P06](../ledger.md) on the exact final revision, including all earl
 ## Version history
 
 - v1.0 · 2026-12-26 · Opened the two increments at the accepted Arc 03 revision.
+
+- v1.1 · 2026-12-26 · CDC opened [Slice01](slice01-short-state/slice-plan.md), six rows and immutable assignment. Fixed `state --short`/API and additive answer kind; existing StateAnswer and snapshot/history storage retained. Ground context through physical links and known event attachment, not prose/number inference. Snapshot lacks typed actor/action-availability fields; display recorded assertions and conditional conventions without manufacturing these states. Slice02 remains destination selection. No scope expansion.

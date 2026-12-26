@@ -12,3 +12,7 @@
 | A06 | Safe output and inputs | Natural punctuation, terminal controls, JSON values, Markdown safety, invalid input, unknowns, legacy snapshots, no overwritten reports and unchanged private inputs. | serious | P04, P06 | open | Pending |
 | A07 | Integrated release | Walk P06 end to end across all commands, prior and new paths, clean, populated and malformed history. Compare player steps. Run exact locked offline gates and check all inputs. | serious | P06 | open | Pending |
 | A08 | Independent verdict | Sofie independently reproduces the release and reconciles both slices, P04 and P06. P07 remains Duncan’s. | serious | Authority | open | Pending |
+
+## Assignment history
+
+- 2026-12-26 · [Slice01](slice01-short-state/ledger.md) opened for A01–A03 and applicable A06/A07. All arc rows remain open pending independent evidence and composition; A04–A05 are the second increment. [Initial immutable prompt](slice01-short-state/cc-prompt.md).

@@ -1,0 +1,17 @@
+# Slice 01 · Resume the selected checkpoint
+
+Active · v1.0 · 2026-12-26. [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Immutable assignment](cc-prompt.md).
+
+Start clean `ef43b4c4f7719cca046c6a43e892470916e26957` on `project02/arc04-resume`, `.worktrees/p02-arc04-resume`. Existing CC implements; CDC owns planning/index and independent acceptance; Sofie A08. First of two approved increments. Rust only, fictional inputs only, no dependencies, source-format migration, later work, merge or push.
+
+Add `state --short` and `ExpeditionContext::state_short()`, with an additive `state_summary` answer kind wrapping the existing full StateAnswer payload. Default state JSON stays unchanged. The short human view and Markdown overview share a pure selected-checkpoint projection. Add optional, omitted-when-empty `related_decisions` to CardObservation, retaining all existing keys and types. Use physical Decision.card_ids and known event attachment to associate observations with terrain; printed numbers alone never establish location. Duplicate identical links do not duplicate a choice. Unknown/conflicted attachments remain uncertain.
+
+The existing snapshot has no typed next-actor or action-availability field. Display conditional conventions and linked observations as recorded, with their basis. Do not parse prose into actor, inventory, used-action or availability state. Omitted actions remain unestablished. Inferred values carry their qualification beside the value. Unlocated rewards remain holder/location unknown. Earlier unresolved observations stay separate and never read later checkpoints. Keep the detailed evidence and no-clobber export behavior.
+
+Recipe, exact eligible paths, reading/intake, rejecting examples and gates are binding in the assignment. Natural human punctuation must coexist with terminal/control safety, JSON fidelity and Markdown escaping. Preserve existing public/model formatting. No rule or rendering metadata changes are intended.
+
+CDC inspected snapshot types and decision validation, selected-history filtering, state/card projection, literal consumers, history overview/export and CLI dispatch. Captured the accepted release's fictional complete-state text/JSON before changes: it exposes six piles and evidence rather than a short resume. Existing hostile-state regression requires link/markup neutralization as well as control safety. Framework, prompt-authoring, Rust and work-verification guidance support one pure projection, typed unknowns, an additive response kind, unchanged storage, independent behavioral controls and exact-revision gates. The binding recipe resolves interface and evidence boundaries; private helper layout is CC discretion. Required intake must recover uncertain or truncated contracts before implementation. No blocker found.
+
+## History
+
+- v1.0 · Opened bounded first increment. A01–A03 and applicable A06 evidence; A04–A05 remain Slice02 and A07 composition remains open. Initial assignment is immutable once dispatched; additions/corrections require separately committed numbered prompts.
