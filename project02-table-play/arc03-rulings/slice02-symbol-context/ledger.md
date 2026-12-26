@@ -10,3 +10,5 @@ Six rows open. CC proposes; CDC independently verifies. [Plan](slice-plan.md).
 | V04 | Banner and unverified shape | Matching design/value, colour insufficient, item versus Quest use, conditional totem and unseen alternatives | correctness-grade | A05 | open | Pending |
 | V05 | Real safe consumers | All 17 prompts in both formats, compact first reply/pages/picture steps/help/guides, strict runtime text and hostile input controls | serious | A06, A07 | open | Pending |
 | V06 | Exact final composition | All prior checks/families, old roots, current/MSRV/archive gates, fresh real edition/routes/87 PNGs, privacy/no-write/self-review | serious | A07 | open | Pending |
+
+2026-12-26 · V02–V05 refinements from Sofie are explicit in plan history: eye wording variants/full restriction, base-plus-banner arithmetic, non-item brown effects and concrete arrow cues. V05/V06 include CDC's confirmed raw-ESC serde diagnostic case; eighteenth eligible path `src/bin/rules-tool.rs` is restricted to safe diagnostic formatting, with original statuses/types/behavior retained. Existing assignment preserved; no new row or feature.
