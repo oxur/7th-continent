@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "label": "Fictional mixed fifty-card pile",
+  "remaining": 50,
+  "complete": true,
+  "ordered": false,
+  "groups": [
+    {"count": 13, "whole": 0, "left": 0, "right": 0, "sevens": 0},
+    {"count": 10, "whole": 1, "left": 0, "right": 0, "sevens": 0},
+    {"count": 8, "whole": 0, "left": 1, "right": 0, "sevens": 0},
+    {"count": 8, "whole": 0, "left": 0, "right": 1, "sevens": 0},
+    {"count": 5, "whole": 1, "left": 1, "right": 0, "sevens": 0},
+    {"count": 4, "whole": 1, "left": 0, "right": 1, "sevens": 0},
+    {"count": 2, "whole": 0, "left": 0, "right": 0, "sevens": 1}
+  ]
+}

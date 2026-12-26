@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "label": "Fictional twelve-card example",
+  "remaining": 12,
+  "complete": true,
+  "ordered": false,
+  "groups": [
+    {"count": 5, "whole": 1, "left": 0, "right": 0, "sevens": 0},
+    {"count": 3, "whole": 0, "left": 1, "right": 0, "sevens": 0},
+    {"count": 3, "whole": 0, "left": 0, "right": 1, "sevens": 0},
+    {"count": 1, "whole": 0, "left": 0, "right": 0, "sevens": 0}
+  ]
+}

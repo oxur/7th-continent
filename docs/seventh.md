@@ -41,6 +41,43 @@ Use `--json` for the typed rows, score and supplied effects. See
 [Book pp. 11–13](../rules/topics/action-resolution.md) and
 [life force](../rules/topics/states-and-life-force.md) for draw boundaries.
 
+## Modelled draw odds
+
+```sh
+cargo run --offline --locked --release --bin seventh -- odds --profile examples/draws/half-stars.json --cards 8..10 --stars 6
+cargo run --offline --locked --release --bin seventh -- odds --profile examples/draws/fifty-cards.json --cards 6..12 --stars 1..10
+```
+
+These fictional profiles demonstrate exact odds for a uniformly shuffled
+Action Deck drawn without replacement. The first gives 72/495, 118/220 and
+66/66 winning hands, with gains of 39.09 and 46.36 percentage points. The
+second shows a grid. Use `--json` for exact counts and gains. Printed odds
+remain available by omitting `--profile`. The two sources can differ.
+
+Record a profile before shuffling at setup. Count physical Action cards
+sharing the same whole stars, left halves, right halves and lucky 7s together.
+Include blank cards and ordinary Curses. Supply every field, even zero.
+The example files show the JSON format. Set `complete` only when all cards
+are accounted for. A known order makes the shuffled model unavailable.
+
+During play, subtract known cards outside the draw pile and include known
+additions only when all changes are accounted for. Keep joint symbols on each
+card together. Leave the profile incomplete when information is missing.
+Do not inspect hidden cards to fill gaps. Keep real profiles outside Git.
+
+Use the final difficulty and cost after reductions or group trades.
+`--minimum N` excludes smaller draws. `--locked` permits only that exact
+cost and needs a minimum. Without a supplied minimum, legality is unverified.
+`--bonus` and `--seven-bonus` apply confirmed effects. With
+`--unresolved-effect`, only known-effects odds are shown. They are provisional.
+Drawing exactly the pile size is covered. Larger draws enter the Discard Pile,
+where a Curse can end the game. No mixed-pile probability is calculated.
+
+The model supports up to 100 cards, 128 groups, 128 values per axis and
+4096 cells. It limits each state map to 200,000 entries and work to five
+million transitions. Unsupported cells remain visible with their reason.
+Profile files must be regular, non-symlink JSON files no larger than 64 KiB.
+
 ## Query syntax and output
 
 Use an ID, name, alias or words from a label. Symbol queries also accept the

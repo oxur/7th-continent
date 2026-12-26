@@ -4,6 +4,8 @@ mod deck;
 pub use deck::*;
 mod draws;
 pub use draws::*;
+mod model;
+pub use model::*;
 mod scoring;
 pub use scoring::*;
 mod expedition;
@@ -293,6 +295,8 @@ pub enum Answer {
     Odds(OddsAnswer),
     /// Printed odds across a draw range.
     PrintedComparison(Box<PrintedComparison>),
+    /// Exact odds conditional on an explicit joint profile.
+    ModelledOdds(Box<ModelOddsAnswer>),
     /// A revealed-hand tally.
     Tally(Box<TallyAnswer>),
     /// Action pool count.
@@ -713,6 +717,7 @@ impl RuleBook {
 /// Render a concise answer suitable for the table.
 pub fn render_text(reply: &Reply) -> String {
     match &reply.answer {
+        Some(Answer::ModelledOdds(a)) => return model::render(a),
         Some(Answer::PrintedComparison(a)) => return draws::render(a),
         Some(Answer::Tally(a)) => return scoring::render(a),
         Some(Answer::Deck(a)) => return deck::render(a),
@@ -740,7 +745,8 @@ pub fn render_text(reply: &Reply) -> String {
     let mut extra: Vec<&str> = Vec::new();
     let details = match reply.answer.as_ref() {
         Some(
-            Answer::PrintedComparison(_)
+            Answer::ModelledOdds(_)
+            | Answer::PrintedComparison(_)
             | Answer::Tally(_)
             | Answer::Deck(_)
             | Answer::State(_)

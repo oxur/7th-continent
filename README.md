@@ -41,6 +41,8 @@ Compare printed draws with `seventh odds --cards 3..6 --stars 2` and count
 revealed symbols with `seventh tally --whole 3 --left 4 --right 2`.
 See the [draw guide](docs/seventh.md#compare-printed-draws-and-tally-a-hand)
 for spare halves and confirmed or unresolved effects.
+For exact comparisons from an explicit fictional profile, see
+[modelled draw odds](docs/seventh.md#modelled-draw-odds).
 
 ## The table queries
 

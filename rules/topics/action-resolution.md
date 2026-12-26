@@ -27,3 +27,8 @@ opposite halves on cards facing the same way. A lucky 7 adds successes only
 with a matching effect. If an effect is unresolved, the known count is
 provisional. Check the physical action for its required successes and any
 effects. [Book pp. 11–13, 17–18]
+
+For a supplied joint profile, the [modelled draw guide](../../docs/seventh.md#modelled-draw-odds)
+explains exact odds without replacement. Choose the draw before revealing.
+Drawing past the Action Deck reaches the Discard Pile, where a Curse can
+end play. No odds for that mixed draw are supplied. [Book pp. 11–13, 17–18]

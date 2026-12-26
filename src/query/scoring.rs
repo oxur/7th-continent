@@ -46,6 +46,24 @@ pub struct SuccessScore {
     pub total_successes: Option<u32>,
 }
 
+// The doubled sum and signed half imbalance retain exactly the information
+// needed to count complementary pairs. The model uses the same operation.
+pub(super) fn score_doubled(total: u64, imbalance: i64, bonus: u32) -> Result<u32, QueryError> {
+    let invalid = || QueryError::InvalidInput {
+        detail: "success count exceeds the supported range".into(),
+    };
+    let paired_twice = total
+        .checked_sub(imbalance.unsigned_abs())
+        .ok_or_else(invalid)?;
+    if paired_twice % 2 != 0 {
+        return Err(invalid());
+    }
+    u32::try_from(paired_twice / 2)
+        .ok()
+        .and_then(|n| n.checked_add(bonus))
+        .ok_or_else(invalid)
+}
+
 /// Score revealed symbols using only supplied effects.
 ///
 /// # Errors
@@ -63,10 +81,11 @@ pub fn score_successes(
         .sevens
         .checked_mul(modifiers.seven_bonus)
         .ok_or_else(invalid)?;
-    let known_successes = base_successes
-        .checked_add(modifiers.bonus)
-        .and_then(|n| n.checked_add(seven_successes))
-        .ok_or_else(invalid)?;
+    let total = 2 * (u64::from(symbols.whole) + u64::from(seven_successes))
+        + u64::from(symbols.left)
+        + u64::from(symbols.right);
+    let imbalance = i64::from(symbols.left) - i64::from(symbols.right);
+    let known_successes = score_doubled(total, imbalance, modifiers.bonus)?;
     Ok(SuccessScore {
         paired,
         spare_left: symbols.left - paired,
@@ -181,19 +200,23 @@ pub(super) fn render(a: &TallyAnswer) -> String {
             s.known_successes
         ),
     };
+    let pair = if s.paired == 1 { "pair" } else { "pairs" };
+    let effects = if a.modifiers.unresolved_effect {
+        "Only supplied bonuses are counted. An unresolved effect may change the total."
+    } else if a.modifiers.seven_bonus > 0 && a.symbols.sevens > 0 {
+        "The confirmed lucky 7 benefit is included. Only supplied bonuses are counted."
+    } else {
+        "Only supplied bonuses are counted. Lucky 7s are inactive without a matching effect."
+    };
     format!(
-        "{result} · {} left and {} right halves spare.\n{} full + {} pairs + {} fixed + {} from 7s.\n{}\nBook p. 12 · {}",
+        "{result} · {} left and {} right halves spare.\n{} full + {} {pair} + {} fixed + {} from 7s.\n{}\nBook p. 12 · {}",
         s.spare_left,
         s.spare_right,
         a.symbols.whole,
         s.paired,
         a.modifiers.bonus,
         s.seven_successes,
-        if a.modifiers.unresolved_effect {
-            "Only supplied bonuses are counted. An unresolved effect may change the total."
-        } else {
-            "Only supplied bonuses are counted. Lucky 7s are inactive without a matching effect."
-        },
+        effects,
         a.details.reference_path
     )
 }

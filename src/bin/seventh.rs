@@ -1,8 +1,9 @@
 //! Read-only table queries over the checked reference.
 use clap::{Parser, Subcommand};
 use seventh_rules::query::{
-    self, DeckCompositionRequest, DeckRequest, ExpeditionContext, ExpeditionInput, InclusiveRange,
-    PrintedOddsRequest, QueryError, RuleBook, SuccessModifiers, SuccessSymbols, TallyRequest,
+    self, DeckCompositionRequest, DeckRequest, DrawProfile, ExpeditionContext, ExpeditionInput,
+    InclusiveRange, ModelOddsRequest, PrintedOddsRequest, QueryError, RuleBook, SuccessModifiers,
+    SuccessSymbols, TallyRequest,
 };
 use std::{
     io::{self, Write},
@@ -118,14 +119,35 @@ enum Command {
         #[arg(long)]
         exceptional: Option<u32>,
     },
-    /// Look up a printed chance or compare an inclusive draw range.
+    /// Look up printed chances or compare an explicit draw profile.
+    #[command(
+        after_help = "Without --profile, read the printed chart. With --profile, compare single values or inclusive A..B ranges on both axes. Only supplied effects and final cost constraints are applied. Draws assume a shuffled Action Deck without replacement."
+    )]
     Odds {
         /// Number of cards drawn, or an inclusive A..B range.
         #[arg(long)]
         cards: String,
-        /// Required successes.
+        /// Required successes, or an inclusive A..B range with a profile.
         #[arg(long)]
-        stars: u32,
+        stars: String,
+        /// Explicit joint Action Deck profile JSON.
+        #[arg(long)]
+        profile: Option<PathBuf>,
+        /// Confirmed fixed successes for the model.
+        #[arg(long)]
+        bonus: Option<u32>,
+        /// Confirmed successes per lucky 7 for the model.
+        #[arg(long)]
+        seven_bonus: Option<u32>,
+        /// An effect remains unresolved.
+        #[arg(long)]
+        unresolved_effect: bool,
+        /// Final minimum draw cost.
+        #[arg(long)]
+        minimum: Option<u32>,
+        /// The final cost is locked.
+        #[arg(long)]
+        locked: bool,
     },
     /// Count revealed successes and spare halves.
     #[command(
@@ -169,6 +191,29 @@ fn usage(detail: &str) -> QueryError {
     }
 }
 
+fn axis(s: &str) -> Result<InclusiveRange, QueryError> {
+    if s.contains("..") {
+        s.parse()
+    } else {
+        let n = s
+            .parse()
+            .map_err(|_| usage("use a u32 or inclusive A..B range"))?;
+        Ok(InclusiveRange { start: n, end: n })
+    }
+}
+
+enum OddsInput {
+    Single(u32, u32),
+    Printed(PrintedOddsRequest),
+    Model(ModelOddsRequest),
+}
+
+impl std::fmt::Debug for OddsInput {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("OddsInput")
+    }
+}
+
 fn run(cli: Cli) -> Result<String, QueryError> {
     let has_selector = cli.history.is_some() || cli.snapshot.is_some() || cli.checkpoint.is_some();
     let stateful = matches!(
@@ -193,17 +238,60 @@ fn run(cli: Cli) -> Result<String, QueryError> {
     {
         return Err(usage("invalid expedition selectors"));
     }
-    let printed_range = if let Command::Odds { cards, stars } = &cli.command {
-        if cards.contains("..") {
-            Some(PrintedOddsRequest {
-                cards: cards.parse::<InclusiveRange>()?,
-                stars: *stars,
-            })
+    let odds_request = if let Command::Odds {
+        cards,
+        stars,
+        profile,
+        bonus,
+        seven_bonus,
+        unresolved_effect,
+        minimum,
+        locked,
+    } = &cli.command
+    {
+        let card_range = axis(cards)?;
+        let star_range = axis(stars)?;
+        if let Some(path) = profile {
+            let cells = (u64::from(card_range.end) - u64::from(card_range.start) + 1)
+                * (u64::from(star_range.end) - u64::from(star_range.start) + 1);
+            if cells > 4096 {
+                return Err(usage("model grid exceeds 4096 cells"));
+            }
+            if path.as_os_str().is_empty() {
+                return Err(usage("profile path must not be empty"));
+            }
+            let request = ModelOddsRequest {
+                profile: DrawProfile::load(path)?,
+                cards: card_range,
+                stars: star_range,
+                modifiers: SuccessModifiers {
+                    bonus: bonus.unwrap_or(0),
+                    seven_bonus: seven_bonus.unwrap_or(0),
+                    unresolved_effect: *unresolved_effect,
+                },
+                minimum: *minimum,
+                locked: *locked,
+            };
+            request.validate()?;
+            Some(OddsInput::Model(request))
         } else {
-            cards
-                .parse::<u32>()
-                .map_err(|_| usage("cards must be a u32 or inclusive A..B range"))?;
-            None
+            if bonus.is_some()
+                || seven_bonus.is_some()
+                || *unresolved_effect
+                || minimum.is_some()
+                || *locked
+                || stars.contains("..")
+            {
+                return Err(usage("model options and success ranges require --profile"));
+            }
+            Some(if cards.contains("..") {
+                OddsInput::Printed(PrintedOddsRequest {
+                    cards: card_range,
+                    stars: star_range.start,
+                })
+            } else {
+                OddsInput::Single(card_range.start, star_range.start)
+            })
         }
     } else {
         None
@@ -352,9 +440,10 @@ fn run(cli: Cli) -> Result<String, QueryError> {
         match cli.command {
             Command::Rules { query } => book.rules(&query.join(" "))?,
             Command::Icon { query } => book.icon(&query.join(" "))?,
-            Command::Odds { cards, stars } => match printed_range {
-                Some(request) => book.printed_odds(&request)?,
-                None => book.odds(cards.parse().map_err(|_| usage("invalid cards"))?, stars),
+            Command::Odds { .. } => match odds_request.expect("validated odds request") {
+                OddsInput::Printed(request) => book.printed_odds(&request)?,
+                OddsInput::Single(cards, stars) => book.odds(cards, stars),
+                OddsInput::Model(request) => book.modelled_odds(&request)?,
             },
             Command::Tally { .. } => {
                 book.tally(tally_request.as_ref().expect("validated tally request"))?
