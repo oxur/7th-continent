@@ -12,3 +12,5 @@ Six rows open. CC proposes; CDC independently verifies. [Plan](slice-plan.md).
 | R06 | Exact release and preserved contracts | All prior checks/families, current/MSRV/archive gates, three contexts, no writes, attributable intake/self-review | serious | A07 | open | Pending |
 
 2026-12-26 · Additive authorization from Sofie: `rules/data/README.md` is eligible and required-full; R04/R05 include the exact focused presentation/version contract, shared validation and unchanged rendering-input compatibility. No assertion weakened or extra slice added. Original prompt preserved.
+
+2026-12-26 · R04/R06 narrow compatibility exception approved by Sofie: only the unsupported-version fixture injection in `tests/queries.rs` may change 2 to 99 for schema2. Rejection and all remaining assertions stay intact. Verify schema1 roots and document schema2 requirements. Eighteen eligible paths total; no extra feature or scope.
