@@ -543,13 +543,16 @@ impl RuleBook {
             "Modelled draw odds",
             "Exact odds for the supplied joint profile.",
             "docs/seventh.md#modelled-draw-odds",
-            &self.data.odds.source_refs,
+            &[],
         );
         for id in ["rule.action-resolution", "rule.states-and-life-force"] {
             if let Some(t) = self.data.topics.iter().find(|t| t.id == id) {
-                details
-                    .source_refs
-                    .extend(t.source_refs.iter().map(super::SourceRef::from));
+                details.source_refs.extend(
+                    t.source_refs
+                        .iter()
+                        .filter(|r| matches!(r.printed_page, Some(11 | 12 | 17 | 18)))
+                        .map(super::SourceRef::from),
+                );
             }
         }
         let assumptions = vec![
@@ -615,11 +618,7 @@ fn reason(result: ModelResult) -> &'static str {
 }
 
 pub(super) fn render(a: &ModelOddsAnswer) -> String {
-    let label: String = a
-        .profile_label
-        .chars()
-        .flat_map(char::escape_debug)
-        .collect();
+    let label = super::expedition::literal(&a.profile_label);
     let mut lines = vec![format!(
         "Modelled before draw · {label} · {} cards",
         a.declared_size
@@ -686,7 +685,7 @@ pub(super) fn render(a: &ModelOddsAnswer) -> String {
                     .remaining
                     .map_or_else(|| "—".into(), |n| n.to_string());
                 lines.push(format!(
-                    "{} cards, {left} left · {}",
+                    "Draw {} cards, {left} left · {}",
                     rows[0].cards,
                     cells.join(" | ")
                 ));

@@ -389,6 +389,10 @@ fn cli_provenance_labels_effects_and_preflight() {
     let out = run(&json_args);
     let j: Value = serde_json::from_slice(&out.stdout).unwrap();
     assert_eq!(j["answer"]["kind"], "modelled_odds");
+    let refs = j["answer"]["source_refs"].as_array().unwrap();
+    assert!(refs.iter().any(|r| r["printed_page"] == 12));
+    assert!(refs.iter().any(|r| r["printed_page"] == 17));
+    assert!(refs.iter().all(|r| r["printed_page"] != 13));
     assert_eq!(
         j["answer"]["rows"][1]["probability"]["winning_hands"],
         "118"
@@ -460,7 +464,7 @@ fn cli_provenance_labels_effects_and_preflight() {
     let t = tempfile::tempdir().unwrap();
     let file = t.path().join("profile.json");
     let mut p = profile(&[(1, 1, 0, 0, 0)]);
-    p.label = "a\n\u{1b}[31m".into();
+    p.label = "a\n\u{1b}[31m<b>*".into();
     fs::write(&file, serde_json::to_vec(&p).unwrap()).unwrap();
     let out = run(&[
         "odds",
@@ -472,7 +476,8 @@ fn cli_provenance_labels_effects_and_preflight() {
         "1",
     ]);
     let text = String::from_utf8(out.stdout).unwrap();
-    assert!(!text.contains('\u{1b}') && text.contains("\\n"));
+    assert!(!text.contains('\u{1b}') && text.contains("a  "));
+    assert!(text.contains("&lt;b&gt;\\*") && !text.contains("<b>"));
     #[cfg(unix)]
     {
         let link = t.path().join("link");
