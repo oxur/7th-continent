@@ -10,3 +10,7 @@
 | S04 | Safe practical presentation | Normal punctuation, hostile text, unchanged raw JSON, safe Markdown, unknown and malformed inputs, no-clobber and input-byte preservation. | serious | A06 | open | Pending |
 | S05 | Usable integration | Help, guide and reproducible two-checkpoint walkthrough; compact first screen, full evidence available; previous command families and fixtures preserved. | serious | A01, A06, A07 | open | Pending |
 | S06 | Exact revision | Self-review, scoped clean commit, current/MSRV locked offline gates, optimized release, exact fresh archive and attributable report. | serious | A07 | open | Pending |
+
+## Assignment history
+
+- 2026-12-26 · [Addendum01](cc-prompt-iteration01.md), explicitly approved by Sofie, corrects cross-checkpoint local-ID dedup under S02/S03. Reproduced baseline 1/2 historical questions; require 2/2 with checkpoint/provenance and earlier selection controls. This is a narrow historical-content compatibility exception, not a new storage schema. All rows remain open.

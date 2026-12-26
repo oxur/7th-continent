@@ -15,3 +15,5 @@ CDC inspected snapshot types and decision validation, selected-history filtering
 ## History
 
 - v1.0 · Opened bounded first increment. A01–A03 and applicable A06 evidence; A04–A05 remain Slice02 and A07 composition remains open. Initial assignment is immutable once dispatched; additions/corrections require separately committed numbered prompts.
+
+- v1.1 · Sofie approved [numbered addendum01](cc-prompt-iteration01.md) before dispatch: preserve every unresolved prior observation under checkpoint-scoped identity. CDC reproduced accepted ef43b4c retaining only 1 of 2 distinct questions with a reused local ID across three checkpoints. Narrow exception to default full-state historical contents only; shape and ordinary baseline remain. Correct short/full/report surfaces and add three-checkpoint evidence. No new paths or rows; initial prompt preserved.

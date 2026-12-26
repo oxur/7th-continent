@@ -24,3 +24,5 @@ Walk [P04 and P06](../ledger.md) on the exact final revision, including all earl
 - v1.0 · 2026-12-26 · Opened the two increments at the accepted Arc 03 revision.
 
 - v1.1 · 2026-12-26 · CDC opened [Slice01](slice01-short-state/slice-plan.md), six rows and immutable assignment. Fixed `state --short`/API and additive answer kind; existing StateAnswer and snapshot/history storage retained. Ground context through physical links and known event attachment, not prose/number inference. Snapshot lacks typed actor/action-availability fields; display recorded assertions and conditional conventions without manufacturing these states. Slice02 remains destination selection. No scope expansion.
+
+- v1.2 · Sofie approved checkpoint-scoped historical identity correction in Slice01 addendum01 after CDC reproduced ID-only dedup losing a distinct prior question. Preserve every prior unresolved record with its checkpoint/evidence; narrow full-state historical-content compatibility exception, unchanged shape and normal baseline. No later scope.
