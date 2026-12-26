@@ -82,6 +82,22 @@ fn prompts_and_frames_agree_in_api_and_cli() {
             vec!["unverified", "already performed"],
         ),
         (
+            "eye in a placement arrow",
+            Status::Unknown,
+            None,
+            vec![
+                "already performed",
+                "from that terrain",
+                "while the event remains",
+            ],
+        ),
+        (
+            "eye in gold arrow",
+            Status::Unknown,
+            None,
+            vec!["unverified", "placement arrow"],
+        ),
+        (
             "eye in a white square",
             Status::Unknown,
             None,
@@ -100,6 +116,18 @@ fn prompts_and_frames_agree_in_api_and_cli() {
             vec!["curve", "green and gold diamonds", "fog"],
         ),
         ("curved arrow", Status::Ambiguous, None, vec!["Plain fog"]),
+        (
+            "banish",
+            Status::Unknown,
+            None,
+            vec!["Banishment alone", "divider", "green-to-gold"],
+        ),
+        (
+            "icon.banish",
+            Status::Unknown,
+            None,
+            vec!["Banishment alone", "divider"],
+        ),
         (
             "banner",
             Status::Answered,
@@ -176,13 +204,13 @@ fn prompts_and_frames_agree_in_api_and_cli() {
             );
         }
         if reply.answer.is_none() {
-            assert!(text.lines().next().unwrap().contains(
-                if q == "gold arrow" || q == "curved arrow" {
-                    "curve"
-                } else {
-                    "unverified"
-                }
-            ));
+            let first = text.lines().next().unwrap();
+            assert!(
+                first.contains("unverified")
+                    || first.contains("curve")
+                    || first.contains("Banishment alone"),
+                "{q}"
+            );
         }
     }
     let wrong = book.icon("eye on a face").unwrap();
@@ -304,4 +332,40 @@ fn maintenance_diagnostics_escape_hostile_fields() {
     let err = String::from_utf8(out.stderr).unwrap();
     assert!(!err.contains('\u{1b}'));
     assert_eq!(err.lines().count(), 1);
+}
+
+#[test]
+fn primary_metadata_and_non_item_frames_agree() {
+    let records: Value =
+        serde_json::from_slice(&fs::read(root().join("rules/data/icons.json")).unwrap()).unwrap();
+    let icon = |id: &str| {
+        records["records"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|r| r["id"] == id)
+            .unwrap()
+    };
+    let banner = icon("icon.banner");
+    let meaning = banner["meaning"].as_str().unwrap();
+    assert!(meaning.contains("base number") && meaning.contains("add the banner value"));
+    let matching = icon("icon.matching-effect");
+    let condition = matching["conditions"][0].as_str().unwrap();
+    for word in ["hand", "Permanent", "Quest", "inventory", "durability once"] {
+        assert!(condition.contains(word), "{word}");
+    }
+    for page in [11, 12, 21, 24] {
+        assert!(
+            matching["source_refs"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|r| r["printed_page"] == page)
+        );
+    }
+    let book = RuleBook::load(root()).unwrap();
+    let text = query::render_text(&book.icon("icon.matching-effect").unwrap());
+    for word in ["hand", "Permanent", "Quest", "inventory", "durability once"] {
+        assert!(text.contains(word), "{word}");
+    }
 }

@@ -66,7 +66,7 @@ The [visual guide](visual-guide.md) connects these descriptions to private page 
 
 ## Matching effect
 
-**Brown square.** Apply only during an action of the matching type while involved. An item must be used for its effects. A white square offers an action. [Book pp. 11, 12, 21, 24](topics/action-resolution.md) · `icon.matching-effect`
+**Brown square.** Apply eligible effects during a matching action as printed. For an inventory item, use it and lower durability once. A white square offers an action. [Book pp. 11, 12, 21, 24](topics/action-resolution.md) · `icon.matching-effect`
 
 ## Locked cost
 

@@ -606,7 +606,7 @@
       "appearance": "Brown square",
       "meaning": "Apply only during an action of the matching type while involved.",
       "conditions": [
-        "An item must be used for its effects."
+        "Apply eligible hand, Permanent event or Quest item effects as printed. Use an inventory item and lower its durability once."
       ],
       "confusions": [
         "A white square offers an action."
@@ -1182,7 +1182,7 @@
         "banner"
       ],
       "appearance": "Blue or purple flag with pictograph and value",
-      "meaning": "Choose the base number or the printed adjustment with a matching pictograph and value.",
+      "meaning": "Take the base number or add the banner value with a matching pictograph and value.",
       "conditions": [
         "An involved character uses the matching item or qualifying Quest item. Colour alone is insufficient."
       ],
