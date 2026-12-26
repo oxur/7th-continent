@@ -1,6 +1,6 @@
 # Arc 02 · Compare draws
 
-**Active · v1.2 · 2026-12-25.** [Project](../project-plan.md) · [Design](../design.md#compare-draws) · [Ledger](ledger.md)
+**CDC ready for A08 · v1.3 · 2026-12-25.** [Project](../project-plan.md) · [Design](../design.md#compare-draws) · [Ledger](ledger.md)
 
 ## Authority and preflight
 
@@ -26,3 +26,5 @@ Independently compare exhaustive subset counts with the release and reproduce th
 - v1.1 ·2026-12-25 · CDC opened [Slice01 chart and tally](slice01-chart-and-tally/slice-plan.md),[six-row ledger](slice01-chart-and-tally/ledger.md) and immutable [assignment](slice01-chart-and-tally/cc-prompt.md). Inspected actual query/CLI/data contracts and pinned pages. Explicit ranges preserve legacy singles; shared scoring distinguishes inactive/confirmed/unresolved effects. Profile model,expanded axes and resource stress remain Slice02. No structural/scope change.
 
 - v1.2 ·2026-12-25 · [Slice01 accepted](slice01-chart-and-tally/cdc-verification.md) at0dc7c6c; printed/tally capability delivered with six/six rows and retained reading/fixture failures. Opened final [Slice02 exact model](slice02-modelled-odds/slice-plan.md),[ledger](slice02-modelled-odds/ledger.md),immutable [assignment](slice02-modelled-odds/cc-prompt.md). N<=100 checked u128 and exact common-denominator gains follow Sofie's decision input; measured bounds and strict joint profiles implement the approved model,not a new inventory. Include bounded singular-pair/active7 wording follow-through. Two-slice structure unchanged; A08/project status remain Sofie's.
+
+- v1.3 ·2026-12-25 · [Slice02 accepted](slice02-modelled-odds/cdc-verification.md) at ca3b7d4, six/six rows. [Arc composition](closing-report.md)/[retrospective](cdc-retrospective.md) account for both slices, all 12 child rows, A01–A07 and retained failures. No structural change or silent drop; only A08 pending. Planning/index and source return to Sofie; project status/later arcs untouched.

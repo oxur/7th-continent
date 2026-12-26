@@ -1,6 +1,6 @@
 # Slice02 · Compare modelled draws
 
-Open · v1.1 ·2026-12-25. [Arc](../arc-plan.md),[ledger](ledger.md),immutable [assignment](cc-prompt.md). Start clean0dc7c6c7f52c82beb67e4a3215bfdfdb3b3a1842 on project02/arc02-compare-draws. Existing CC Luna High alone implements; CDC Sol High owns planning/index and independent review,Sofie A08. Arc02 only; no new agents,Python,dependencies,private mutations,merge/push or later work. This is the second/final approved increment.
+Accepted · v1.2 ·2026-12-25. [Arc](../arc-plan.md),[ledger](ledger.md),immutable [assignment](cc-prompt.md). Start clean0dc7c6c7f52c82beb67e4a3215bfdfdb3b3a1842 on project02/arc02-compare-draws. Existing CC Luna High alone implements; CDC Sol High owns planning/index and independent review,Sofie A08. Arc02 only; no new agents,Python,dependencies,private mutations,merge/push or later work. This is the second/final approved increment.
 
 ## Explicit profile and command
 
@@ -34,7 +34,7 @@ When scoring.rs is touched, include Sofie's requested bounded polish: one comple
 
 ## Verification and source boundary
 
-At most12 eligible paths: src/query/model.rs,src/query/scoring.rs,src/query/draws.rs,src/query.rs,src/bin/seventh.rs,tests/model.rs,examples/draws/half-stars.json,examples/draws/fifty-cards.json,docs/seventh.md,rules/topics/action-resolution.md,rules/quick-reference.md,README.md. Do not manufacture edits to unused allowed files. No Cargo/data/other-test/history/save edits. Retain all81 prior checks (80 native+1 doctest).
+At most12 eligible paths: src/query/model.rs,src/query/scoring.rs,src/query/draws.rs,src/query.rs,src/bin/seventh.rs,tests/model.rs,examples/draws/half-stars.json,examples/draws/fifty-cards.json,docs/seventh.md,rules/topics/action-resolution.md,rules/quick-reference.md,README.md. Do not manufacture edits to unused allowed files. No Cargo/data/other-test/history/save edits. Retain all 81 prior checks (80 native+1 doctest).
 
 Independently enumerate small physical decks for every k/threshold: blanks,same/complementary halves,mixed/repeated profiles,bonuses/inactive and active7s,zero/N,distribution mass. Equal marginal totals must differ when correlations differ: [W1],[L1R1] gives2/2 at k1,difficulty1,while [W1L1],[R1] gives1/2. Worked12-card example gives72/495,118/220,66/66 at8/9/10,difficulty6 and gains39.09/46.36pp. One good+two blanks,k1..2,threshold1 must display33.33/66.67 with gain33.33,not33.34pp. N100 with50 good/50 blank,k50 gives1/C(100,50) at threshold50 and(C-1)/C at threshold1; test tiny/near-certain guards,lossless >2^53 counts and tiny adjacent gains. Verify axes/grid/single overlap,missing/incomplete/contradictory/ordered/unknown effects,restrictions,pile boundaries,hostile files/ranges and bounded resource exhaustion.
 
@@ -47,3 +47,5 @@ CDC inspected accepted scorer/range/CLI/public data contracts,actual pinned pp.1
 - v1.0 ·2026-12-25 · Final approved increment,with bounded exact integer model and transparent cells. N100/common-denominator choice follows Sofie's input; no new dependency or scope expansion. Singular/active-effect polish is additive authorized follow-through.
 
 - v1.1 ·2026-12-25 · Sofie's additive M05 consumer emphasis during active execution: before-draw headings identify draw count and rounded display; omitted minimum explicitly leaves legality unchecked; unresolved effects explicitly label the known-effects baseline provisional. Contradictory/resource results give one useful repair hint. Keep human notes compact/grouped. Relayed directly to CC after original intake; no new row,source path,scope or assignment. Issued prompt remains immutable.
+
+- v1.2 ·2026-12-25 · CDC accepted ca3b7d44e317326b6bc70e74611ef891d1ae5abf, six/six rows. [Verification](cdc-verification.md), [CC report](closing-report.md), [retrospective](cdc-retrospective.md). Initial5758e89, compiler/Clippy failures and additive label/source/grid refinement retained. Shared tally polish complete; final approved slice, no further source work.
