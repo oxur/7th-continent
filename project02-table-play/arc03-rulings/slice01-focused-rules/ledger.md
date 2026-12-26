@@ -10,3 +10,5 @@ Six rows open. CC proposes; CDC independently verifies. [Plan](slice-plan.md).
 | R04 | Focused checked lookup | Strict runtime briefs, stable broad IDs, normalization, near-match/ambiguity negatives and public validation | serious | A06, A07 | open | Pending |
 | R05 | Usable real answers | Ten design rules prompts plus Skill/lock, compact text and matching JSON, pages/routes/help/guides | serious | A06 | open | Pending |
 | R06 | Exact release and preserved contracts | All prior checks/families, current/MSRV/archive gates, three contexts, no writes, attributable intake/self-review | serious | A07 | open | Pending |
+
+2026-12-26 · Additive authorization from Sofie: `rules/data/README.md` is eligible and required-full; R04/R05 include the exact focused presentation/version contract, shared validation and unchanged rendering-input compatibility. No assertion weakened or extra slice added. Original prompt preserved.
