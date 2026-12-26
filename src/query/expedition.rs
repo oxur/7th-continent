@@ -945,13 +945,16 @@ impl ExpeditionContext {
             .collect();
         for d in &related_decisions {
             evidence_sources(&d.evidence, &mut used);
-            for p in &s.board.placements.items {
-                if d.card_ids.contains(&p.card_id) {
-                    evidence_sources(&p.evidence, &mut used);
-                    knowledge_sources(&p.attached_to, &mut used);
-                    if let Some(c) = s.cards.iter().find(|c| c.id == p.card_id) {
-                        card_sources(c, &mut used);
-                    }
+            let deps = resume::decision_dependencies(s, d);
+            for e in deps.evidence {
+                evidence_sources(e, &mut used);
+            }
+            for k in deps.attachments {
+                knowledge_sources(k, &mut used);
+            }
+            for id in deps.cards {
+                if let Some(c) = s.cards.iter().find(|c| c.id == *id) {
+                    card_sources(c, &mut used);
                 }
             }
         }

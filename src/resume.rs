@@ -199,30 +199,54 @@ fn terrain(s: &SnapshotData, p: &Placement, esc: fn(&str) -> String) -> String {
     qualified(card(s, &p.card_id, esc), &p.evidence)
 }
 
-fn location(s: &SnapshotData, id: &EntityId, esc: fn(&str) -> String) -> String {
+#[derive(Clone, Copy)]
+enum Location<'a> {
+    Character(&'a Player),
+    Hand(&'a Player),
+    Inventory(&'a Player, &'a ItemGroup),
+    Shared(&'a Evidence),
+    Pile(&'static str, &'a Pile),
+}
+
+fn location_record<'a>(s: &'a SnapshotData, id: &EntityId) -> Option<Location<'a>> {
     for p in &s.players {
         if matches!(&p.character_card, Knowledge::Known { value } if value == id) {
-            return qualified(format!("{} character", esc(&p.label)), &p.evidence);
+            return Some(Location::Character(p));
         }
         if p.hand.items.contains(id) {
-            return qualified(format!("{} hand", esc(&p.label)), &p.evidence);
+            return Some(Location::Hand(p));
         }
         if let Some(g) = p.inventory.items.iter().find(|g| {
             g.cards.items.contains(id)
                 || matches!(&g.top_card, Knowledge::Known { value } if value == id)
         }) {
-            return qualified(format!("{} inventory", esc(&p.label)), &g.evidence);
+            return Some(Location::Inventory(p, g));
         }
     }
     if s.shared.cards.items.contains(id) {
-        return qualified("shared".into(), &s.shared.evidence);
+        return Some(Location::Shared(&s.shared.evidence));
     }
     for (name, pile) in piles(s) {
         if pile.cards.items.contains(id) {
-            return qualified(name.into(), &pile.evidence);
+            return Some(Location::Pile(name, pile));
         }
     }
-    "holder/location unknown".into()
+    None
+}
+
+fn location(s: &SnapshotData, id: &EntityId, esc: fn(&str) -> String) -> String {
+    match location_record(s, id) {
+        Some(Location::Character(p)) => {
+            qualified(format!("{} character", esc(&p.label)), &p.evidence)
+        }
+        Some(Location::Hand(p)) => qualified(format!("{} hand", esc(&p.label)), &p.evidence),
+        Some(Location::Inventory(p, g)) => {
+            qualified(format!("{} inventory", esc(&p.label)), &g.evidence)
+        }
+        Some(Location::Shared(e)) => qualified("shared".into(), e),
+        Some(Location::Pile(name, pile)) => qualified(name.into(), &pile.evidence),
+        None => "holder/location unknown".into(),
+    }
 }
 
 fn piles(s: &SnapshotData) -> [(&'static str, &Pile); 6] {
@@ -433,4 +457,58 @@ pub(crate) fn decision_context(s: &SnapshotData, d: &Decision, esc: fn(&str) -> 
         .map(|l| context(s, l, esc))
         .collect::<Vec<_>>()
         .join(" / ")
+}
+
+/// Physical records consumed by the same links and location choices as the context text.
+pub(crate) struct ContextDependencies<'a> {
+    pub(crate) cards: Vec<&'a EntityId>,
+    pub(crate) evidence: Vec<&'a Evidence>,
+    pub(crate) attachments: Vec<&'a Knowledge<EntityId>>,
+}
+
+impl<'a> ContextDependencies<'a> {
+    fn placement(&mut self, p: &'a Placement) {
+        self.cards.push(&p.card_id);
+        self.evidence.push(&p.evidence);
+    }
+}
+
+pub(crate) fn decision_dependencies<'a>(
+    s: &'a SnapshotData,
+    d: &'a Decision,
+) -> ContextDependencies<'a> {
+    let mut deps = ContextDependencies {
+        cards: Vec::new(),
+        evidence: Vec::new(),
+        attachments: Vec::new(),
+    };
+    for link in links(s, d) {
+        match link {
+            Link::Terrain(p) => deps.placement(p),
+            Link::Event(p, Some(t)) => {
+                deps.placement(p);
+                deps.placement(t);
+            }
+            Link::Event(p, None) | Link::Fog(p) => {
+                deps.placement(p);
+                deps.attachments.push(&p.attached_to);
+            }
+            Link::Other(id) => {
+                deps.cards.push(id);
+                match location_record(s, id) {
+                    Some(Location::Character(p) | Location::Hand(p)) => {
+                        deps.evidence.push(&p.evidence)
+                    }
+                    Some(Location::Inventory(p, g)) => {
+                        deps.evidence.push(&p.evidence);
+                        deps.evidence.push(&g.evidence);
+                    }
+                    Some(Location::Shared(e)) => deps.evidence.push(e),
+                    Some(Location::Pile(_, p)) => deps.evidence.push(&p.evidence),
+                    None => {}
+                }
+            }
+        }
+    }
+    deps
 }

@@ -1069,9 +1069,18 @@ pub(super) fn render_destinations(a: &DestinationsAnswer) -> String {
             _ => None,
         });
         if a.origin_mode == OriginMode::Explicit {
+            let origin = first
+                .and_then(|r| r.origin.as_ref())
+                .and_then(|id| {
+                    a.destinations
+                        .iter()
+                        .find(|d| d.destination.placement.id == *id)
+                })
+                .map(|d| placement_label(&d.destination.placement, &d.destination.card))
+                .unwrap_or_else(|| a.requested_from.as_deref().map(literal).unwrap_or_default());
             lines.push(format!(
                 "Hypothetical origin · {} · figures remain as recorded.",
-                a.requested_from.as_deref().map(literal).unwrap_or_default()
+                origin
             ));
         } else if first.is_some_and(|r| r.result == RouteResult::OriginRequired) {
             lines.push("Shared origin unconfirmed · targets not checked. Use --from to choose a hypothetical origin.".into());

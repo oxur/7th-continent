@@ -540,3 +540,252 @@ fn fresh_root_public_queries_ignore_broken_private_history() {
     ok(&explicit);
     assert_eq!(fs::read(history_path).unwrap(), b"{broken");
 }
+
+fn provenance_fixture() -> Value {
+    let mut v: Value = serde_json::from_slice(
+        &fs::read(root().join("examples/expedition/resume-001.json")).unwrap(),
+    )
+    .unwrap();
+    let original = v["board"]["evidence"].clone();
+    let mut stamp = |e: &mut Value, name: &str, inferred: bool| {
+        let id = format!("source.{name}");
+        let mut source = v["sources"][0].clone();
+        source["id"] = json!(id);
+        source["label"] = json!(name);
+        v["sources"].as_array_mut().unwrap().push(source);
+        *e = original.clone();
+        e["source_refs"][0]["source_id"] = json!(id);
+        if inferred {
+            e["basis"] = json!("inferred");
+        }
+    };
+    // Stamp through a separate value so source catalogue edits cannot alias the records.
+    let names = [
+        ("card.b", "parent-card", true),
+        ("card.e", "event-card", false),
+        ("card.k", "loose-card", false),
+        ("card.i", "item-card", false),
+        ("card.quest", "shared-card", false),
+        ("card.discard", "discard-card", false),
+        ("card.hand", "hand-card", false),
+        ("card.f", "unrelated-card", false),
+    ];
+    let mut stamps = Vec::new();
+    for (_, name, inferred) in names {
+        let mut e = original.clone();
+        stamp(&mut e, name, inferred);
+        stamps.push(e);
+    }
+    for name in [
+        "parent-place",
+        "event-place",
+        "owner",
+        "group",
+        "shared",
+        "pile",
+        "alternative",
+    ] {
+        let mut e = original.clone();
+        stamp(&mut e, name, true);
+        stamps.push(e);
+    }
+    for ((id, _, _), e) in names.into_iter().zip(stamps.iter()) {
+        let c = v["cards"]
+            .as_array_mut()
+            .unwrap()
+            .iter_mut()
+            .find(|c| c["id"] == id)
+            .unwrap();
+        c["evidence"] = e.clone();
+    }
+    for (id, e) in [("place.b", &stamps[8]), ("place.e", &stamps[9])] {
+        let p = v["board"]["placements"]["items"]
+            .as_array_mut()
+            .unwrap()
+            .iter_mut()
+            .find(|p| p["id"] == id)
+            .unwrap();
+        p["evidence"] = e.clone();
+    }
+    v["board"]["placements"]["items"]
+        .as_array_mut()
+        .unwrap()
+        .iter_mut()
+        .find(|p| p["id"] == "place.g")
+        .unwrap()["evidence"] = stamps[7].clone();
+    v["players"][0]["evidence"] = stamps[10].clone();
+    v["players"][0]["inventory"]["items"][0]["evidence"] = stamps[11].clone();
+    v["shared"]["evidence"] = stamps[12].clone();
+    v["piles"]["discard"]["evidence"] = stamps[13].clone();
+    v["decisions"][0]["card_ids"] = json!([
+        "card.e",
+        "card.k",
+        "card.i",
+        "card.quest",
+        "card.discard",
+        "card.hand"
+    ]);
+    v
+}
+
+#[test]
+fn context_sources_follow_only_displayed_physical_records() {
+    let v = provenance_fixture();
+    let (_dir, path, c) = case(&v);
+    let r = c.card("card.e").unwrap();
+    let j = value(&r);
+    let sources = j["answer"]["observation"]["sources"].as_array().unwrap();
+    let ids: std::collections::BTreeSet<_> =
+        sources.iter().map(|s| s["id"].as_str().unwrap()).collect();
+    let expected: std::collections::BTreeSet<_> = [
+        "source.demo",
+        "source.parent-card",
+        "source.parent-place",
+        "source.event-card",
+        "source.event-place",
+        "source.loose-card",
+        "source.item-card",
+        "source.shared-card",
+        "source.discard-card",
+        "source.hand-card",
+        "source.owner",
+        "source.group",
+        "source.shared",
+        "source.pile",
+    ]
+    .into_iter()
+    .collect();
+    assert_eq!(ids, expected);
+    let rendered = text(&r);
+    for label in [
+        "Cobalt ridge (042)",
+        "attached event",
+        "Lost compass",
+        "Amber inventory",
+        "shared",
+        "discard",
+        "Amber hand",
+        "(inferred)",
+    ] {
+        assert!(rendered.contains(label), "{label}: {rendered}");
+    }
+    assert_eq!(
+        cli_json(&[
+            "--snapshot",
+            path.to_str().unwrap(),
+            "--json",
+            "card",
+            "card.e"
+        ]),
+        j
+    );
+    assert!(
+        cli_text(&["--snapshot", path.to_str().unwrap(), "card", "card.e"])
+            .contains("Cobalt ridge")
+    );
+}
+
+#[test]
+fn uncertain_attachment_does_not_import_a_parent() {
+    let mut v = provenance_fixture();
+    let mut e = v["board"]["placements"]["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|p| p["id"] == "place.e")
+        .unwrap()["evidence"]
+        .clone();
+    e["source_refs"][0]["source_id"] = json!("source.alternative");
+    let conflicted = conflict(json!("place.a"), json!("place.b"), &e);
+    for attachment in [unknown(), conflicted.clone()] {
+        let event = v["board"]["placements"]["items"]
+            .as_array_mut()
+            .unwrap()
+            .iter_mut()
+            .find(|p| p["id"] == "place.e")
+            .unwrap();
+        event["attached_to"] = attachment.clone();
+        let (_dir, _path, c) = case(&v);
+        let r = c.card("card.e").unwrap();
+        let j = value(&r);
+        let sources = j["answer"]["observation"]["sources"].as_array().unwrap();
+        assert!(
+            !sources
+                .iter()
+                .any(|s| s["id"] == "source.parent-card" || s["id"] == "source.parent-place")
+        );
+        assert_eq!(
+            sources.iter().any(|s| s["id"] == "source.alternative"),
+            attachment == conflicted
+        );
+        let rendered = text(&r);
+        assert!(rendered.contains("attachment") && !rendered.contains("attached event"));
+    }
+}
+
+#[test]
+fn linked_parent_metadata_alternatives_keep_their_sources() {
+    let mut v = provenance_fixture();
+    let parent = v["cards"]
+        .as_array_mut()
+        .unwrap()
+        .iter_mut()
+        .find(|c| c["id"] == "card.b")
+        .unwrap();
+    let mut e = parent["evidence"].clone();
+    e["source_refs"][0]["source_id"] = json!("source.alternative");
+    parent["title"] = conflict(json!("Cobalt ridge"), json!("Second name"), &e);
+    let (_dir, _path, c) = case(&v);
+    let r = c.card("card.e").unwrap();
+    assert!(text(&r).contains("Second name"));
+    let j = value(&r);
+    assert!(
+        j["answer"]["observation"]["sources"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|s| s["id"] == "source.alternative")
+    );
+}
+
+#[test]
+fn hypothetical_list_heading_labels_resolved_terrain_without_moving_figures() {
+    let (_dir, path, c) = case(&graph());
+    let r = c.reachable_all(Some("place.c")).unwrap();
+    let j = value(&r);
+    assert_eq!(j["answer"]["requested_from"], "place.c");
+    assert_eq!(j["answer"]["origin_mode"], "explicit");
+    assert_eq!(
+        j["answer"]["destinations"][2]["check"]["answer"]["result"],
+        "already_here"
+    );
+    let rendered = text(&r);
+    assert!(rendered.contains("Hypothetical origin · place.c · Marsh crossing (046)"));
+    assert!(rendered.contains("same hypothetical origin") && rendered.contains("Amber · place.a"));
+    assert_eq!(
+        cli_json(&[
+            "--snapshot",
+            path.to_str().unwrap(),
+            "--json",
+            "reachable",
+            "--from",
+            "place.c"
+        ]),
+        j
+    );
+    assert_eq!(
+        cli_text(&[
+            "--snapshot",
+            path.to_str().unwrap(),
+            "reachable",
+            "--from",
+            "place.c"
+        ]),
+        rendered
+    );
+    for selector in ["missing", "place.e"] {
+        let r = c.reachable_all(Some(selector)).unwrap();
+        assert!(text(&r).contains(&format!("Hypothetical origin · {selector}")));
+        assert!(!text(&r).contains("same hypothetical origin"));
+    }
+}
