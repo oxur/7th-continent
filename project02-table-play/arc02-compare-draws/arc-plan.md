@@ -1,6 +1,6 @@
 # Arc 02 · Compare draws
 
-**Active · v1.0 · 2026-12-25.** [Project](../project-plan.md) · [Design](../design.md#compare-draws) · [Ledger](ledger.md)
+**Active · v1.1 · 2026-12-25.** [Project](../project-plan.md) · [Design](../design.md#compare-draws) · [Ledger](ledger.md)
 
 ## Authority and preflight
 
@@ -22,3 +22,5 @@ Independently compare exhaustive subset counts with the release and reproduce th
 ## Version history
 
 - v1.0 · 2026-12-25 · Opened printed comparisons, hand scoring and expanded modelled odds in two useful increments.
+
+- v1.1 ·2026-12-25 · CDC opened [Slice01 chart and tally](slice01-chart-and-tally/slice-plan.md),[six-row ledger](slice01-chart-and-tally/ledger.md) and immutable [assignment](slice01-chart-and-tally/cc-prompt.md). Inspected actual query/CLI/data contracts and pinned pages. Explicit ranges preserve legacy singles; shared scoring distinguishes inactive/confirmed/unresolved effects. Profile model,expanded axes and resource stress remain Slice02. No structural/scope change.
