@@ -1,7 +1,7 @@
 ---
 project: project02-table-play
 status: paused
-version: 1.9
+version: 1.10
 depends-on: [project01-table-companion]
 blocks: []
 related: [oxur/7th-continent]
@@ -9,7 +9,7 @@ related: [oxur/7th-continent]
 
 # Project 02 · Keep the game moving
 
-**[Arc 04 accepted locally](arc04-resume/closing-report.md#independent-arc-verdict) · Awaiting player acceptance · v1.9 · 2026-12-26.** [Arc 01 accepted locally](arc01-deck/closing-report.md#independent-arc-verdict) · [Design](design.md) · [Acceptance ledger](ledger.md) · [Project 01 closeout](../project01-table-companion/closing-report.md)
+**[All four arcs on main](arc04-resume/closing-report.md#independent-arc-verdict) · Awaiting player acceptance · v1.10 · 2026-12-26.** [Arc 01 accepted locally](arc01-deck/closing-report.md#independent-arc-verdict) · [Design](design.md) · [Acceptance ledger](ledger.md) · [Project 01 closeout](../project01-table-companion/closing-report.md)
 
 The offline companion already makes a session easier to resume. The long interruptions came when we needed to reconcile a real deck, describe a picture without knowing its name, or combine several replies to decide what to do. The next release should answer those questions in the words players use. The most useful answer often ends with one specific thing to check on the table.
 
@@ -40,7 +40,9 @@ Keep the accepted seven commands usable, preserve existing saved records and kee
 
 ## Authority and status
 
-Duncan selected the same Autonomous Mode as [Project 01](../project01-table-companion/project-plan.md) and initially limited the run to Arc 01. After its acceptance on 2026-12-25 he explicitly continued into Arc 02. On 2026-12-26 he continued the same mode for **Arc 03 only**. After the [Arc 03 verdict](arc03-rulings/closing-report.md#independent-arc-verdict) he explicitly continued with the same team for **Arc 04 only**. The run ends at the independent arc verdict. P07 remains Duncan’s. See the [fictional walkthrough](arc04-resume/closing-report.md#try-it-with-a-fictional-table). No later arc, merge, publication or push. Project acceptance stays with Duncan. Preserve the accepted source baseline `046fd98`, the planning base `628ebad` and the private records in main.
+Duncan selected the same Autonomous Mode as [Project 01](../project01-table-companion/project-plan.md) and initially limited the run to Arc 01. After its acceptance on 2026-12-25 he explicitly continued into Arc 02. On 2026-12-26 he continued the same mode for **Arc 03 only**. After the [Arc 03 verdict](arc03-rulings/closing-report.md#independent-arc-verdict) he explicitly continued with the same team for **Arc 04 only**. The run ends at the independent arc verdict. P07 remains Duncan’s. See the [fictional walkthrough](arc04-resume/closing-report.md#try-it-with-a-fictional-table). That run ended before integration.
+
+On 2026-12-26 Duncan separately authorised merging and pushing the work. Main advanced by fast-forward from `046fd98` to `75500d1`. The planning branch carries the separate acceptance records. Hold tags and leave P07 open for the play session. Project acceptance stays with Duncan.
 
 Sofie leads design, manages scope and independently checks the arc. Resume the same OpenAI Codex contexts and requested settings. CDC (`/root/cdc`, gpt-6.1-sol High) owns technical planning, CC assignments, independent slice review, integration review and retrospectives. CC (`/root/cc`, gpt-6-luna High) implements and tests. No substitutions or CRC. Settings are the recorded team selection, with no separate runtime attestation. Use the [arc preflight](arc04-resume/arc-plan.md) for ownership and gates.
 
@@ -56,3 +58,4 @@ Sofie leads design, manages scope and independently checks the arc. Resume the s
 - v1.7 · 2026-12-26 · Closed Arc 03 at `ef43b4c` after the ruling and picture walkthrough. P03 accepted. P04, the full P06 walkthrough and Duncan’s P07 decision remain open.
 - v1.8 · 2026-12-26 · Duncan authorised [Arc 04](arc04-resume/arc-plan.md) on the same Autonomous Mode terms. P04 and the integrated P06 walkthrough are in scope.
 - v1.9 · 2026-12-26 · Arc 04 accepted at `75500d1`. P04 and P06 complete. All four arcs are accepted locally. The project remains open for Duncan’s P07 decision.
+- v1.10 · 2026-12-26 · Integrated and verified the [playtest revision](ledger.md#decision-history) on main. Tagging deferred.
