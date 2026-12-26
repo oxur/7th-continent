@@ -10,3 +10,7 @@
 | D04 | Safe compatible consumers | Terminal/Markdown controls, raw JSON, valid unknowns, malformed private data, old families, Slice01 regressions, input bytes and no-clobber. | serious | A06 | open | Pending |
 | D05 | Practical walking choice | Help/docs/fictional walkthrough, compact result first, attached events distinct, printed departure action, honest measured player steps. | serious | A05, A07 | open | Pending |
 | D06 | Integrated exact release | Self-review, clean scoped source, current/MSRV locked offline gates and optimized archive release; P06 all prior/new paths on three roots. | serious | A07, P06 | open | Pending |
+
+## Review history
+
+- 2026-12-26 · Initial dbfd4e8 proposed done by CC; independent exact gates and 324 graph scenarios pass, but F01 missing displayed-context provenance blocks D04 and F02 explicit-heading label holds D03. All rows remain open for final disposition. [Initial report](reports/initial/closing-report.md), [verification](cdc-verification.md), [numbered Correction01](cc-prompt-iteration01.md). No silent deferral.

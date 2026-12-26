@@ -1,0 +1,13 @@
+# Slice02 · CDC verification
+
+Initial candidate held · 2026-12-26 · dbfd4e8c58f423afbcdd15c31c9f24df47168892. CDC Sol High independently reviews CC Luna High under the approved two-contributor workflow. All twelve changed paths are eligible. No source repair by CDC.
+
+Inspected the complete changed map/query/figure/source wiring and guides. A fresh exact archive passed locked offline fmt/check/Clippy-D, 119 native tests and one doctest on current/MSRV, rustdoc-D, bins/validation and optimized release. Separate independent graph generation exercised 324 three-node graph/origin scenarios, 1,303 actual CLI calls, exact list/individual JSON equality and an independent shortest-path/outcome oracle. Another 26 probes passed empty/non-terrain/missing/ambiguous origins, global figure uncertainty/coverage, hypothetical zero-step, terminal controls/raw JSON and pre-load usage errors. These are initial-revision evidence, not final acceptance.
+
+F01 blocks D04 and affected arc provenance claims: the event-card context displays its known parent's metadata but omits that parent's distinct source records. CDC reproduced with a valid contrasting-source fixture; Sofie independently reproduced omissions for all multi-link location contexts. F02 is CC's valid D03 self-review note: the explicit list-origin heading lacks a resolved number/name. [Correction01](cc-prompt-iteration01.md) prescribes the bounded repair and discriminating controls before further source changes.
+
+The initial CC report is preserved verbatim at reports/initial/closing-report.md, SHA256 dd4a78957f72f57713cdc961b9da068e52798f7570156acc92b11da74ea24f44. Separate receipt ebcc31e3a81498dc344692f08de879c1579955abd28b98a2ec907b8a270b4ef9 stays outside Git. CC's 186 comparisons/14 legacy replies/72 walks are doer evidence, separate from the CDC executions above. The initial 4-to-1 step measurement counts all three terrain checks; final composition will also report the ordinary two-other-terrain comparison explicitly.
+
+CDC's first empty-list harness check assumed the literal wording 'not checked'; actual 'No origin or target was checked' meets the contract. The original helper/failure is retained and the recovered 26-probe run passes. A preparation helper literal match failed before recovering a smaller exact match; no source change or acceptance inference followed. These harness corrections are distinguished from F01/F02.
+
+All attempts, pinned archives, logs, helper source and actual outputs remain in the private CDC evidence bundle. Final per-row disposition and correction evidence remain pending. No hidden card, household state, locator, game action or actual outcome was consulted or inferred.

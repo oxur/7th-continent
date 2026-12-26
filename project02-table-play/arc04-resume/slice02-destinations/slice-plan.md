@@ -1,6 +1,6 @@
 # Slice02 · Choose a recorded destination
 
-Active · v1.0 · 2026-12-26. [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Immutable assignment](cc-prompt.md).
+Active · v1.1 · 2026-12-26. [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Immutable assignment](cc-prompt.md).
 
 Start clean b1cee98e88152b6bc641c84bdd264072bc3e67a9, project02/arc04-resume in .worktrees/p02-arc04-resume. Final approved increment. Existing CC implements; CDC owns planning/index, independent review and A01–A07 composition; Sofie A08/project and Duncan P07. Rust only, synthetic inputs only, no dependencies, storage migration, later arc, merge or push.
 
@@ -13,3 +13,5 @@ Relevant framework/prompt/Rust/work-verification guidance supports shared typed 
 ## History
 
 - v1.0 · Opened after Slice01 independent acceptance. Six rows cover A04/A05, affected A06 and integrated A07/P06. No third slice or P07 gate opened.
+
+- v1.1 · Initial dbfd4e8 is held despite green structural/route gates. CDC reproduced missing displayed-context source entries; Sofie reproduced all multi-link location cases. CC identified the explicit-origin heading's missing label. [Correction01](cc-prompt-iteration01.md) fixes F01/F02 in four named paths, with multi-source/exclusion and hypothetical-origin controls. Initial report and 324-scenario independent evidence retained; no acceptance or scope expansion.

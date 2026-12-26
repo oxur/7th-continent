@@ -1,6 +1,6 @@
 # Arc 04 · Resume and choose
 
-**Active · v1.4 · 2026-12-26.** [Project](../project-plan.md#authority-and-status) · [Design](../design.md#resume-and-choose) · [Ledger](ledger.md)
+**Active · v1.5 · 2026-12-26.** [Project](../project-plan.md#authority-and-status) · [Design](../design.md#resume-and-choose) · [Ledger](ledger.md)
 
 ## Authority and preflight
 
@@ -30,3 +30,5 @@ Walk [P04 and P06](../ledger.md) on the exact final revision, including all earl
 - v1.3 · Slice01 accepted at b1cee98 after independent exact-archive gates, 139 release consumers and per-row review. A01–A03 done. All three numbered addenda and disclosed failed attempts remain preserved, including the overwritten first lint log. Final increment and arc composition remain open; no later scope or P07 decision.
 
 - v1.4 · Opened final [Slice02](slice02-destinations/slice-plan.md) at accepted b1cee98. Bare reachable delegates every physical terrain to the existing individual checker; explicit/split/uncertain origins retain their semantics. Additive destination/figure response views preserve typed board knowledge and storage, with map/card/path labels and integrated A07/P06 checks. No third slice or later scope.
+
+- v1.5 · Slice02 initial dbfd4e8 passes independent route/gate checks but is held for displayed-context source completeness and explicit-origin heading. Correction01 preserves original reports/evidence and fixes four existing paths. A02/A03 provenance claims reopen pending new contrasting-source proof; prior child acceptance stays historical. No scope expansion or P07 change.
