@@ -34,7 +34,7 @@
 
 **Exploration** — A fog-backed card to resolve before opening its space. See [exploration](topics/exploration-and-movement.md).
 
-**Hand** — Character, State, Skill and Bonus cards held by one player. Only Skills and Bonuses count toward the limit. See [limits](topics/setup-and-limits.md).
+**Hand** — Character, State, Skill and Bonus cards held by one player. Skills and Bonuses have separate limits. See [limits](topics/setup-and-limits.md).
 
 **Inventory** — One player’s items and their durability dice. See [items](topics/items-and-crafting.md).
 

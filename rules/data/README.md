@@ -4,7 +4,7 @@ These UTF-8 JSON files describe the same rules as the [reference](../README.md).
 
 ## Version and references
 
-Every file has an integer `schema_version` of 1. Consumers must reject unsupported versions before using records. Reject duplicate keys and unresolved references. IDs are globally unique across sources, topics, icons, actions and the odds object. A source reference has exactly `source_id`, `pdf_page`, `printed_page` and `locator`. The source ID resolves in sources.json. Pages are one-based, 1–24 for this source. Printed and PDF pages coincide on numbered pages. A cover reference may have a null printed page. Locators identify sections or examples. Preserve references when presenting claims.
+Files have an integer `schema_version` of 1 unless noted below. Consumers must reject unsupported versions before using records. Reject duplicate keys and unresolved references. IDs are globally unique across sources, topics, icons, actions and the odds object. A source reference has exactly `source_id`, `pdf_page`, `printed_page` and `locator`. The source ID resolves in sources.json. Pages are one-based, 1–24 for this source. Printed and PDF pages coincide on numbered pages. A cover reference may have a null printed page. Locators identify sections or examples. Preserve references when presenting claims.
 
 Paths use POSIX separators relative to `rules/` and must stay within it. They name existing tracked Markdown. ID arrays contain strings resolving to records. Aliases are search hints and may overlap, such as “fire” for an action and a resource. Resolve by record type and context, and present alternatives when ambiguous. An absent match remains unknown.
 
@@ -24,12 +24,24 @@ Text fields are nonempty strings. Plural alias, condition, confusion, reference 
 
 ## Query presentation
 
-`query-answers.json` has schema_version 1 and seven records with exactly
+`query-answers.json` schema_version 1 has seven records with exactly
 `id`, `summary`, `conditions` and `source_refs`. IDs cover the topic
 records exactly once. Text and conditions must be nonblank and references
 follow the same source/page rules as the other records. The query library
 validates these concise briefs when loading a reference. The topic Markdown
 remains the underlying reference.
+
+Schema version 2 retains those seven records and adds a nonempty `focused`
+array. Each focused record has exactly `topic_id`, `phrases`, `summary`,
+`conditions` and `source_refs`. The topic ID must resolve to a broad topic.
+Phrases and conditions are nonempty strings in nonempty arrays. Phrases must
+be unique after case and punctuation normalization and cannot equal a
+canonical topic ID or title. Exact focused phrases take priority over broad
+aliases, while canonical IDs and titles retain their broad answers. Other
+queries use the existing alias and token search. References follow the same
+page rules as broad briefs. Both query loading and checkout validation check
+this contract. Schema 1 remains readable without a focused field. Reply JSON
+remains schema 1.
 
 These presentation records are not among the six rendering inputs. Existing
 private editions remain usable without rebuilding. See [table queries](../../docs/seventh.md).

@@ -417,7 +417,7 @@ fn brief_validation_and_runtime_data() {
     for change in 0..6 {
         let t = fixture();
         mutate(t.path(), "query-answers.json", |v| match change {
-            0 => v["schema_version"] = json!(2),
+            0 => v["schema_version"] = json!(99),
             1 => v["records"][1]["id"] = v["records"][0]["id"].clone(),
             2 => {
                 v["records"].as_array_mut().unwrap().pop();

@@ -3,7 +3,7 @@
     {
       "conditions": [
         "Agree on the active player, who may repeat. If agreement fails, choose the player left of the previous active player. Joining from the same terrain needs the active player's permission.",
-        "The Clue stays in the shared journal. Owning an expansion does not select a Clue. Skill and Bonus hand limits are 5/3/3/2 for 1/2/3/4 players. States and Characters do not count. Items per player are 4/3/2/2 and cards per item 4/3/3/2. An action cannot start with unmet prerequisites, during another action, without all required characters, or when its icon is already in an attached Permanent event's placement arrow."
+        "The Clue stays in the shared journal. Owning an expansion does not select a Clue. For 1/2/3/4 players, hand limits are 5/3/3/2 Skills and 4/3/2/2 Bonuses, counted separately. States and Characters do not count. Items per player are 4/3/2/2 and cards per item 4/3/3/2. An action cannot start with unmet prerequisites, during another action, without all required characters, or when its icon is already in an attached Permanent event's placement arrow."
       ],
       "id": "rule.setup-and-limits",
       "source_refs": [
@@ -238,5 +238,91 @@
       "summary": "Suspend formally only when all figures share terrain and no action or mandatory action is pending. A photo records observations and does not perform the save procedure."
     }
   ],
-  "schema_version": 1
+  "schema_version": 2,
+  "focused": [
+    {
+      "topic_id": "rule.action-resolution",
+      "phrases": ["draw", "draw cards", "how many cards can I draw"],
+      "summary": "After determining cost, draw that many Action cards face down. If unlocked, you may choose extra cards before revealing.",
+      "conditions": ["A lock forbids extra draws and the multiplayer cost-for-difficulty trade. Eligible hand and used-item effects can still reduce locked cost.", "Track card origins if the deck runs out. A Curse drawn from the discard with an empty deck ends play."],
+      "source_refs": [{"source_id":"rulebook-en-2017","pdf_page":11,"printed_page":11,"locator":"Cost and drawing"},{"source_id":"rulebook-en-2017","pdf_page":17,"printed_page":17,"locator":"Life force"}]
+    },
+    {
+      "topic_id": "rule.action-resolution",
+      "phrases": ["lock", "locked cost"],
+      "summary": "A lock forbids extra draws and the multiplayer trade of lower cost for higher difficulty.",
+      "conditions": ["Eligible effects from involved players' hands and used items may still reduce cost, down to zero."],
+      "source_refs": [{"source_id":"rulebook-en-2017","pdf_page":11,"printed_page":11,"locator":"Cost"},{"source_id":"rulebook-en-2017","pdf_page":24,"printed_page":24,"locator":"Lock icon"}]
+    },
+    {
+      "topic_id": "rule.setup-and-limits",
+      "phrases": ["hand limit", "hand limits", "what is the hand limit"],
+      "summary": "For 1/2/3/4 players, each hand may hold 5/3/3/2 Skills and separately 4/3/2/2 Bonuses.",
+      "conditions": ["States and the Character do not count. After the action, involved players discard excess cards from each over-limit category."],
+      "source_refs": [{"source_id":"rulebook-en-2017","pdf_page":12,"printed_page":12,"locator":"Hand size limit and Satchel chart"},{"source_id":"rulebook-en-2017","pdf_page":23,"printed_page":23,"locator":"Hand"}]
+    },
+    {
+      "topic_id": "rule.action-resolution",
+      "phrases": ["keep a Skill", "keep skill"],
+      "summary": "The active player may keep at most one revealed Skill or give it to one other involved player.",
+      "conditions": ["A portrait Skill may go only to its matching character, who must also be involved. A Curse cannot be kept. Check hand limits after the action."],
+      "source_refs": [{"source_id":"rulebook-en-2017","pdf_page":12,"printed_page":12,"locator":"Skill step"},{"source_id":"rulebook-en-2017","pdf_page":22,"printed_page":22,"locator":"Easily forgotten rule 6"}]
+    },
+    {
+      "topic_id": "rule.setup-and-limits",
+      "phrases": ["starting deck", "starting action deck", "initial action deck"],
+      "summary": "For standard setup, shuffle 35 common Skills, five Skills per participating character, four general death Curses and one matching Curse per selected Clue.",
+      "conditions": ["Keep selected Clues under the shared Satchel & Journal. Use `seventh deck` to count the pool."],
+      "source_refs": [{"source_id":"rulebook-en-2017","pdf_page":9,"printed_page":9,"locator":"Setup"}]
+    },
+    {
+      "topic_id": "rule.setup-and-limits",
+      "phrases": ["advanced skills", "advanced skill"],
+      "summary": "Advanced Skills have a printed experience purchasing cost. Buy them when the game offers the opportunity.",
+      "conditions": ["They are not ordinary starting common or portrait Skills. A cost alone does not identify a card."],
+      "source_refs": [{"source_id":"rulebook-en-2017","pdf_page":6,"printed_page":6,"locator":"Skill purchasing cost"},{"source_id":"rulebook-en-2017","pdf_page":23,"printed_page":23,"locator":"Advanced Skill cards"}]
+    },
+    {
+      "topic_id": "rule.setup-and-limits",
+      "phrases": ["turn", "whose turn", "choose a turn"],
+      "summary": "Agree on the active player. They may act again. If you cannot agree, choose the player to the left of the last active player.",
+      "conditions": ["Other players may join from the same terrain with the active player's permission."],
+      "source_refs": [{"source_id":"rulebook-en-2017","pdf_page":10,"printed_page":10,"locator":"Turn sequence"}]
+    },
+    {
+      "topic_id": "rule.exploration-and-movement",
+      "phrases": ["exploration", "explore a space"],
+      "summary": "Take the available exploration action at its printed cost, then resolve the fog card. Once clear, take the indicated Adventure card, usually terrain.",
+      "conditions": ["A Permanent event can keep the space occupied. Placing terrain does not move figures. Moving requires a separate available action."],
+      "source_refs": [{"source_id":"rulebook-en-2017","pdf_page":18,"printed_page":18,"locator":"Opening the space"},{"source_id":"rulebook-en-2017","pdf_page":19,"printed_page":19,"locator":"Moving to another Terrain"}]
+    },
+    {
+      "topic_id": "rule.consequences",
+      "phrases": ["permanent event"],
+      "summary": "Attach the event with its placement arrow pointing toward the active figure's terrain. Its actions and effects are available there.",
+      "conditions": ["An action pictured inside the placement arrow has already been performed and cannot be repeated from that terrain while the event remains. A plain placement arrow alone records no action."],
+      "source_refs": [{"source_id":"rulebook-en-2017","pdf_page":15,"printed_page":15,"locator":"A Permanent event"},{"source_id":"rulebook-en-2017","pdf_page":6,"printed_page":6,"locator":"Exploration placement arrows"}]
+    },
+    {
+      "topic_id": "rule.consequences",
+      "phrases": ["banish", "banish a card"],
+      "summary": "Remove the card from play and put it behind the Banished cards divider until the game ends.",
+      "conditions": ["For a numbered banishment, take green if possible without looking. A return goes to the original deck; discards go to the Action Discard Pile or Past. The marked green-to-gold replacement removes green and immediately puts matching gold in its place."],
+      "source_refs": [{"source_id":"rulebook-en-2017","pdf_page":17,"printed_page":17,"locator":"Banish and return"},{"source_id":"rulebook-en-2017","pdf_page":16,"printed_page":16,"locator":"Discard a card"}]
+    },
+    {
+      "topic_id": "rule.items-and-crafting",
+      "phrases": ["food", "recovery food"],
+      "summary": "Food has no universal recovery value. Read the supplied card's action or effect and apply only its printed recovery.",
+      "conditions": ["For inventory food, spend one durability to take its white-square action or apply a matching brown-square effect. Follow the card's return or discard instruction. Unseen effects remain unknown."],
+      "source_refs": [{"source_id":"rulebook-en-2017","pdf_page":5,"printed_page":5,"locator":"Item card effects"},{"source_id":"rulebook-en-2017","pdf_page":10,"printed_page":10,"locator":"Take an action"},{"source_id":"rulebook-en-2017","pdf_page":11,"printed_page":11,"locator":"Item step"},{"source_id":"rulebook-en-2017","pdf_page":21,"printed_page":21,"locator":"Using an item"}]
+    },
+    {
+      "topic_id": "rule.consequences",
+      "phrases": ["quest item", "quest items"],
+      "summary": "Put a Quest item under the shared Satchel & Journal. Players may consult it at any time and use its effects as allowed.",
+      "conditions": ["It is not automatically an inventory item with a durability die. Follow its printed instructions and the action's conditions."],
+      "source_refs": [{"source_id":"rulebook-en-2017","pdf_page":15,"printed_page":15,"locator":"A Quest item"},{"source_id":"rulebook-en-2017","pdf_page":23,"printed_page":23,"locator":"Quest item cards"}]
+    }
+  ]
 }

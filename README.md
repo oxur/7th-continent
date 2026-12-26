@@ -55,6 +55,8 @@ The table abbreviates `./target/release/seventh` to `seventh`.
 | Command | What it answers |
 |---|---|
 | `seventh rules curse` | Where does a Curse go, and when does drawing one end the game? |
+| `seventh rules "hand limit"` | How many Skills and Bonuses can each player hold? |
+| `seventh rules draw` | When may we draw extra cards? |
 | `seventh icon mandatory` | What does the red burst mean? How does it differ from a lock? |
 | `seventh odds --cards 3 --stars 2` | What chance does the book give for this draw? |
 | `seventh deck --players 2 --curses 1` | How many Action cards belong in the standard opening pool? |

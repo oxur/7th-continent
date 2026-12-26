@@ -2,6 +2,13 @@
 
 ## Find or craft
 
+Food has no universal recovery value. Read the supplied card’s action or
+matching effect and apply only its printed recovery. For inventory food,
+lower durability by one to take its white-square action or apply a matching
+brown-square effect. Follow its destination instructions. A Quest item belongs under the
+shared Satchel & Journal and may be consulted at any time. It does not
+automatically take an inventory die. [Book pp. 5, 15, 21, 23]
+
 When an Adventure or Exploration card reveals an item, the active player may keep it, give it to another involved player or discard it. Put a die on a new item at its initial durability, or combine it with an existing item if limits allow. [Book pp. 15, 19–20]
 
 A craft action on a Skill in hand turns that Skill into an item after success. The active player may keep, combine or give it to another involved player to do so. Resources on the current terrain or attached Permanent events can reduce the craft cost by the amount printed for each relevant resource on the Skill. A fire figure on the terrain provides fire. Resources are optional and absence does not prevent crafting. Cost cannot go below zero. [Book pp. 11, 20]

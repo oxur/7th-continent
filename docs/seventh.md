@@ -80,9 +80,17 @@ Profile files must be regular, non-symlink JSON files no larger than 64 KiB.
 
 ## Query syntax and output
 
+For an immediate ruling, try `seventh rules draw`,
+`seventh rules "hand limit"` or `seventh rules "permanent event"`.
+Focused phrases give the relevant condition and printed pages first.
+Use `seventh rules rule.action-resolution` or another stable topic ID for
+the broader answer. Try `seventh rules "keep a Skill"` or
+`seventh rules "locked cost"` for the related exceptions.
+
 Use an ID, name, alias or words from a label. Symbol queries also accept the
 checked appearance. Exact IDs take priority, followed by normalized names,
-aliases and appearances, then all-token matches. Ambiguous queries list stable
+aliases and appearances, then all-token matches. Exact focused rule phrases
+take priority over broad aliases. Ambiguous queries list stable
 IDs to choose from. Unknown queries remain unknown. A blank printed cell or a
 combination outside the table has no percentage.
 

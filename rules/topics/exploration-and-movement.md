@@ -2,7 +2,7 @@
 
 ## Open a space
 
-Take an available exploration action and resolve the fog-up Exploration card before replacing it. It can reveal an event, item or other result. A Permanent event may keep the space occupied, preventing discovery of the terrain until it is removed. Once the space is open, take the Adventure card indicated by the numbox beside the terrain arrow pointing there. Check its back link when the number was obtained indirectly. Resolve the Adventure card as its type directs. If it is terrain, fit it to adjacent terrain, then fill free adjacent arrowed spaces with fog-up Exploration cards of its Roman area. No figure moves automatically. [Book pp. 14–15, 18]
+Take an available exploration action at its printed cost and resolve the fog-up Exploration card before replacing it. It can reveal an event, item or other result. A Permanent event may keep the space occupied, preventing discovery of the terrain until it is removed. Once the space is open, take the Adventure card indicated by the numbox beside the terrain arrow pointing there. Check its back link when the number was obtained indirectly. Resolve the Adventure card as its type directs. If it is terrain, fit it to adjacent terrain, then fill free adjacent arrowed spaces with fog-up Exploration cards of its Roman area. No figure moves automatically. [Book pp. 14–15, 18]
 
 ## Move to reachable terrain
 

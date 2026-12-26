@@ -2,6 +2,10 @@
 use crate::{ValidationError, data};
 mod deck;
 pub use deck::*;
+mod focused;
+pub(crate) fn validate_briefs(root: &Path, data: &data::Data) -> Result<(), ValidationError> {
+    focused::load(root, data).map(|_| ())
+}
 mod draws;
 pub use draws::*;
 mod model;
@@ -12,7 +16,7 @@ mod expedition;
 pub use expedition::*;
 mod map;
 pub use map::*;
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 use std::{
     collections::BTreeSet,
     fmt, fs, io,
@@ -328,26 +332,11 @@ pub struct Reply {
     pub uncertainties: Vec<String>,
 }
 
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct Briefs {
-    schema_version: u32,
-    records: Vec<Brief>,
-}
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct Brief {
-    id: String,
-    summary: String,
-    conditions: Vec<String>,
-    source_refs: Vec<data::Reference>,
-}
-
 /// Checked public reference and presentation records at a runtime root.
 pub struct RuleBook {
     root: PathBuf,
     data: data::Data,
-    briefs: Briefs,
+    briefs: focused::Briefs,
 }
 
 impl fmt::Debug for RuleBook {
@@ -390,23 +379,7 @@ impl RuleBook {
             source,
         })?;
         let data = data::load(&root).map_err(|source| QueryError::Rules { source })?;
-        let path = root.join("rules/data/query-answers.json");
-        let briefs: Briefs = crate::json(&path).map_err(|source| QueryError::Rules { source })?;
-        let ids: BTreeSet<_> = briefs.records.iter().map(|b| b.id.as_str()).collect();
-        if briefs.schema_version != 1
-            || briefs.records.len() != data.topics.len()
-            || ids.len() != data.topics.len()
-            || !data.topics.iter().all(|t| ids.contains(t.id.as_str()))
-            || briefs.records.iter().any(|b| {
-                !data::text(&b.summary)
-                    || !data::texts(&b.conditions)
-                    || !data::references(&b.source_refs)
-            })
-        {
-            return Err(QueryError::Rules {
-                source: crate::invalid(&path, "invalid query answer records"),
-            });
-        }
+        let briefs = focused::load(&root, &data).map_err(|source| QueryError::Rules { source })?;
         Ok(Self { root, data, briefs })
     }
 
@@ -573,6 +546,33 @@ impl RuleBook {
             });
         }
         let entries = self.entries(command);
+        if command == Command::Rules
+            && !entries
+                .iter()
+                .any(|e| e.id.eq_ignore_ascii_case(query.trim()) || normalize(e.label) == q)
+            && let Some(b) = self.briefs.select(&q)
+            && let Some(topic) = self.data.topics.iter().find(|t| t.id == b.topic_id)
+        {
+            let answer = RuleAnswer {
+                details: self.details(
+                    &topic.id,
+                    &topic.title,
+                    &b.summary,
+                    &format!("rules/{}", topic.path),
+                    &b.source_refs,
+                ),
+                conditions: b.conditions.clone(),
+                related_ids: topic.related_ids.clone(),
+            };
+            return Ok(Reply {
+                schema_version: 1,
+                command,
+                status: Status::Answered,
+                answer: Some(Answer::Rule(answer)),
+                candidates: Vec::new(),
+                uncertainties: Vec::new(),
+            });
+        }
         let mut matches: Vec<_> = entries
             .iter()
             .filter(|e| e.id.eq_ignore_ascii_case(query.trim()))

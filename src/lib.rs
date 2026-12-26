@@ -127,6 +127,7 @@ pub fn validate_checkout(root: &Path) -> Result<ValidationSummary, ValidationErr
         source,
     })?;
     let data = data::load(&root)?;
+    query::validate_briefs(&root, &data)?;
     let public_links = links::check_public(&root)?;
     let (edition, private_links) = edition::check(&root, &data)?;
     Ok(ValidationSummary {

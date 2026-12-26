@@ -8,7 +8,10 @@ A blue or purple banner can offer a number adjustment. Take the base number, or 
 
 ## Resolve what appears
 
-Place terrain in the instructed space, aligned with the board, and add fog-up Exploration cards in free arrowed spaces using the matching area. Figures do not move automatically. Attach a Permanent event with its placement arrow toward the active figure’s terrain. Its actions, resources and effects are available there. Its placement arrow records the action already performed, which cannot be repeated from that terrain while the event remains. [Book pp. 14–15]
+Place terrain in the instructed space, aligned with the board, and add fog-up Exploration cards in free arrowed spaces using the matching area. Figures do not move automatically. Attach a Permanent event with its placement arrow toward the active figure’s terrain. Its actions, resources and effects are available there. [Book pp. 14–15]
+
+An action picture inside the placement arrow records the performed action.
+A plain curved placement arrow alone does not identify an action. [Book pp. 6, 15]
 
 Resolve a Temporary event, then discard it to the Past unless it says to banish. If it offers a mandatory action, finish the current action first, then immediately take it with the same involved group and active player. No others may join. An item may go to the active player or another involved player, or be discarded. A Skill or Bonus may likewise be kept, given to another involved player, or discarded. A Quest item goes under the shared Satchel & Journal. A State follows its acquisition rules. [Book pp. 15–16]
 

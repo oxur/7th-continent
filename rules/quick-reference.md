@@ -4,6 +4,10 @@ Start with the card in front of you. Its text overrides the rulebook. These note
 
 For a picture of a rule or symbol, use the [visual guide](visual-guide.md). The printed-page references work without a local build.
 
+For a short ruling, use `seventh rules draw`, `seventh rules "hand limit"`
+or `seventh rules "permanent event"`. A topic ID opens the broader answer.
+See the [query guide](../docs/seventh.md).
+
 ## Getting ready
 
 Choose the curses you want to lift and store their Clues under the shared Satchel & Journal. You must lift all chosen curses to win. Each player chooses a Character and takes its figure and a fire figure. Take four dice in solo play, three each with two players, or two each with three or four. Read the introduction and the chosen Clues on both sides. Optional modes direct you to a card before setup. [Book pp. 3, 7, 9, 22](topics/setup-and-limits.md)
@@ -24,7 +28,7 @@ Look for the white action square on the current terrain, an attached event or Ex
 4. **Skill.** The active player may keep one revealed Skill or give it to another involved player. A character-specific Skill belongs only to its character. A Curse cannot be kept. The hand may temporarily exceed its limit.
 5. **Discard.** Put all other drawn Action cards in the Discard Pile. Discard cards of items whose dice reached zero to their proper destinations.
 6. **Consequence.** Apply the white success panel or dark failure panel. No failure panel means no panel consequence. Unless stated otherwise, the active player receives the consequence. After a failed action involving more than one character, the active player must take card 100, even if there was no failure panel. This general penalty does not apply to a solo action. Resolve mandatory follow-ups after the current action.
-7. **Hand limit.** Each involved player discards chosen excess Skills and Bonuses. States and the Character are separate.
+7. **Hand limit.** Each involved player discards chosen excess Skills and Bonuses against their separate limits. States and the Character are separate.
 
 [Book pp. 11–13, 15–17, 22](topics/action-resolution.md)
 
@@ -58,12 +62,12 @@ If the table fills, gather all figures on one terrain. Return selected terrain a
 
 ## Items and limits
 
-| Players | Skills and Bonuses per hand | Items per player | Cards per item |
-|---|---:|---:|---:|
-| 1 | 5 | 4 | 4 |
-| 2 | 3 | 3 | 3 |
-| 3 | 3 | 2 | 3 |
-| 4 | 2 | 2 | 2 |
+| Players | Skills per hand | Bonuses per hand | Items per player | Cards per item |
+|---|---:|---:|---:|---:|
+| 1 | 5 | 4 | 4 | 4 |
+| 2 | 3 | 3 | 3 | 3 |
+| 3 | 3 | 2 | 2 | 3 |
+| 4 | 2 | 2 | 2 | 2 |
 
 A found item can be kept, given to another involved player or discarded. A successful craft turns the Skill into an item. Available resources reduce cost by the printed amounts. Missing resources never prevent crafting. A fire figure supplies fire on its terrain. A new item card can go beneath an existing item within the stack limit. If it shares a keyword with the top card, add its durability to the die, up to six. A mismatch gives no increase. You may relinquish a whole item at any time. Do not dismantle a stack unless a card directs it. [Book pp. 15, 20–21](topics/items-and-crafting.md)
 

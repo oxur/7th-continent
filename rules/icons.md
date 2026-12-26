@@ -26,11 +26,11 @@ The [visual guide](visual-guide.md) connects these descriptions to private page 
 
 ## State or Character
 
-**Orange hand.** A harmful State or the character card. States are held separately from the Skill and Bonus limit. The acquisition loss symbol has a separate effect. [Book pp. 5, 7, 16, 24](topics/states-and-life-force.md) · `icon.state`
+**Orange hand.** A harmful State or the character card. States are outside the separate Skill and Bonus limits. The acquisition loss symbol has a separate effect. [Book pp. 5, 7, 16, 24](topics/states-and-life-force.md) · `icon.state`
 
 ## Bonus
 
-**Green hand.** A positive card held in hand. Counts toward the Skill and Bonus limit. It is not a blue Skill. [Book pp. 5, 15, 24](topics/setup-and-limits.md) · `icon.bonus`
+**Green hand.** A positive card held in hand. Counts toward the Bonus limit, separately from blue Skills. [Book pp. 5, 12, 15, 24](topics/setup-and-limits.md) · `icon.bonus`
 
 ## Item
 

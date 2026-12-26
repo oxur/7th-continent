@@ -35,9 +35,12 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
-    /// Find a rule topic.
+    /// Find a focused ruling or broad rule topic.
+    #[command(
+        after_help = "Try: rules draw, rules 'hand limit', rules 'permanent event'. Use a topic ID for the broader reference."
+    )]
     Rules {
-        /// Topic ID, title, alias or words.
+        /// Focused phrase, topic ID, title, alias or words.
         #[arg(required = true, num_args = 1..)]
         query: Vec<String>,
     },

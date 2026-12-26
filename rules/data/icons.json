@@ -195,7 +195,7 @@
       "appearance": "Orange hand",
       "meaning": "A harmful State or the character card.",
       "conditions": [
-        "States are held separately from the Skill and Bonus limit."
+        "States are outside the separate Skill and Bonus limits."
       ],
       "confusions": [
         "The acquisition loss symbol has a separate effect."
@@ -239,7 +239,7 @@
       "appearance": "Green hand",
       "meaning": "A positive card held in hand.",
       "conditions": [
-        "Counts toward the Skill and Bonus limit."
+        "Counts toward the Bonus limit, separately from Skills."
       ],
       "confusions": [
         "It is not a blue Skill."
