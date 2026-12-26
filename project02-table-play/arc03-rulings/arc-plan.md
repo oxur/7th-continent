@@ -22,3 +22,5 @@ Capture the baseline, then replay all 17 named prompts in both formats and recor
 ## Version history
 
 - v1.0 · 2026-12-26 · Opened the two complementary ways of looking up a ruling.
+
+- v1.1 · 2026-12-26 · Opened [Slice01](slice01-focused-rules/slice-plan.md) for focused rule answers. [Slice ledger](slice01-focused-rules/ledger.md) maps R01–R06 to A01–A03/A06–A07. Slice02 owns symbol descriptions and ambiguous gold arrows, including conditional action-in-placement-arrow guidance and unsupported eye naming. Baseline independently captured all 17 named prompts in both formats at ca3b7d4: 11 unknown and several misleading broad hits. No row accepted yet.
