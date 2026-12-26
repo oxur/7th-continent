@@ -309,6 +309,8 @@ pub enum Answer {
     Deck(Box<DeckAnswer>),
     /// Selected checkpoint state.
     State(Box<StateAnswer>),
+    /// The same checkpoint payload, presented as a short resume.
+    StateSummary(Box<StateAnswer>),
     /// Recorded card or number reference.
     Card(Box<CardAnswer>),
     /// Recorded board geometry.
@@ -831,6 +833,7 @@ pub fn render_text(reply: &Reply) -> String {
         Some(Answer::Tally(a)) => return scoring::render(a),
         Some(Answer::Deck(a)) => return deck::render(a),
         Some(Answer::State(a)) => return expedition::render_state(a),
+        Some(Answer::StateSummary(a)) => return expedition::render_summary(a),
         Some(Answer::Card(a)) => return expedition::render_card(a),
         Some(Answer::Map(a)) => return map::render_map(a),
         Some(Answer::Reachable(a)) => return map::render_route(a),
@@ -859,6 +862,7 @@ pub fn render_text(reply: &Reply) -> String {
             | Answer::Tally(_)
             | Answer::Deck(_)
             | Answer::State(_)
+            | Answer::StateSummary(_)
             | Answer::Card(_)
             | Answer::Map(_)
             | Answer::Reachable(_),

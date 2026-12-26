@@ -54,7 +54,11 @@ enum Command {
         query: Vec<String>,
     },
     /// Show the selected checkpoint's recorded state.
-    State,
+    State {
+        /// Show a compact, evidence-aware resume.
+        #[arg(long)]
+        short: bool,
+    },
     /// Find a recorded physical card or numbered reference.
     Card {
         /// Physical ID, three-digit number or recorded title.
@@ -224,7 +228,7 @@ fn run(cli: Cli) -> Result<String, QueryError> {
     let has_selector = cli.history.is_some() || cli.snapshot.is_some() || cli.checkpoint.is_some();
     let stateful = matches!(
         &cli.command,
-        Command::State | Command::Card { .. } | Command::Map | Command::Reachable { .. }
+        Command::State { .. } | Command::Card { .. } | Command::Map | Command::Reachable { .. }
     );
     if has_selector && !stateful {
         return Err(usage(
@@ -435,7 +439,8 @@ fn run(cli: Cli) -> Result<String, QueryError> {
         };
         let context = ExpeditionContext::load(&cli.root, input)?;
         match cli.command {
-            Command::State => context.state(),
+            Command::State { short: true } => context.state_short(),
+            Command::State { short: false } => context.state(),
             Command::Map => context.map(),
             Command::Reachable { target, from } => context.reachable(&target, from.as_deref())?,
             Command::Card { query } => context.card(&query.join(" "))?,

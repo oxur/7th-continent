@@ -15,6 +15,7 @@ pub mod history;
 mod links;
 mod pdf;
 pub mod query;
+mod resume;
 
 pub use build::{build_edition, compare_editions};
 

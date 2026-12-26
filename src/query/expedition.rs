@@ -3,7 +3,7 @@ use super::{
     Answer, AnswerDetails, Candidate, CandidateKind, Command, QueryError, Reply, SourceRef, Status,
     normalize,
 };
-use crate::{data, expedition::*, history};
+use crate::{data, expedition::*, history, resume};
 use serde::Serialize;
 use std::{collections::HashSet, fmt, fs, io, path::Path};
 
@@ -117,6 +117,10 @@ pub struct StateAnswer {
     pub selection: Option<Selection>,
     /// Current projection, if any.
     pub state: Option<StateView>,
+    #[serde(skip)]
+    short_lines: Option<Vec<String>>,
+    #[serde(skip)]
+    decision_contexts: Vec<String>,
 }
 
 /// How the card query was interpreted.
@@ -254,6 +258,11 @@ pub struct CardObservation {
     /// Typed references to the queried number, including for ambiguous candidates.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub references: Vec<ReferenceObservation>,
+    /// Decisions linked to this physical card or an event attached to this terrain.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub related_decisions: Vec<Decision>,
+    #[serde(skip)]
+    related_text: Vec<String>,
 }
 
 /// A typed number reference in a current decision.
@@ -578,32 +587,22 @@ impl ExpeditionContext {
             for c in &cards {
                 card_sources(c, &mut used);
             }
-            let mut seen = HashSet::new();
             let mut historical_unresolved = Vec::new();
-            for prior in &self.prior {
-                for d in prior
-                    .decisions
-                    .iter()
-                    .filter(|d| d.kind == DecisionKind::Unresolved)
-                {
-                    if !seen.insert(d.id.clone()) {
-                        continue;
-                    }
-                    let ids = d.card_ids.iter().cloned().collect();
-                    let cards = cards_for(prior, &ids);
-                    let mut used = HashSet::new();
-                    knowledge_sources(&prior.checkpoint, &mut used);
-                    evidence_sources(&d.evidence, &mut used);
-                    for c in &cards {
-                        card_sources(c, &mut used);
-                    }
-                    historical_unresolved.push(HistoricalObservation {
-                        selection: selection(prior, InputKind::History),
-                        decision: d.clone(),
-                        cards,
-                        sources: sources_for(prior, &used),
-                    });
+            for (prior, d) in resume::prior_unresolved(&self.prior) {
+                let ids = d.card_ids.iter().cloned().collect();
+                let cards = cards_for(prior, &ids);
+                let mut used = HashSet::new();
+                knowledge_sources(&prior.checkpoint, &mut used);
+                evidence_sources(&d.evidence, &mut used);
+                for c in &cards {
+                    card_sources(c, &mut used);
                 }
+                historical_unresolved.push(HistoricalObservation {
+                    selection: selection(prior, InputKind::History),
+                    decision: d.clone(),
+                    cards,
+                    sources: sources_for(prior, &used),
+                });
             }
             StateView {
                 evidence: s.evidence.clone(),
@@ -642,6 +641,17 @@ impl ExpeditionContext {
                 ),
                 selection,
                 state,
+                short_lines: None,
+                decision_contexts: self
+                    .selected
+                    .as_ref()
+                    .map(|s| {
+                        s.decisions
+                            .iter()
+                            .map(|d| resume::decision_context(s, d, literal))
+                            .collect()
+                    })
+                    .unwrap_or_default(),
             }))),
             candidates: Vec::new(),
             uncertainties: if status == Status::Unknown {
@@ -650,6 +660,19 @@ impl ExpeditionContext {
                 Vec::new()
             },
         }
+    }
+
+    /// Present the selected checkpoint as a short resume with the full state in JSON.
+    pub fn state_short(&self) -> Reply {
+        let mut reply = self.state();
+        if let Some(Answer::State(mut answer)) = reply.answer.take() {
+            answer.short_lines = self
+                .selected
+                .as_ref()
+                .map(|s| resume::overview(s, &self.prior, literal, true));
+            reply.answer = Some(Answer::StateSummary(answer));
+        }
+        reply
     }
 
     pub(super) fn details(
@@ -900,6 +923,33 @@ impl ExpeditionContext {
         for l in &locations {
             location_sources(l, &mut used);
         }
+        let related_decisions = resume::related(s, &c.id);
+        let related_text = related_decisions
+            .iter()
+            .map(|d| {
+                let context = resume::decision_context(s, d, literal);
+                format!(
+                    "{:?} · {} · {} · {} [{}]",
+                    d.kind,
+                    literal(&d.text),
+                    context,
+                    literal(&d.id.0),
+                    evidence(&d.evidence)
+                )
+            })
+            .collect();
+        for d in &related_decisions {
+            evidence_sources(&d.evidence, &mut used);
+            for p in &s.board.placements.items {
+                if d.card_ids.contains(&p.card_id) {
+                    evidence_sources(&p.evidence, &mut used);
+                    knowledge_sources(&p.attached_to, &mut used);
+                    if let Some(c) = s.cards.iter().find(|c| c.id == p.card_id) {
+                        card_sources(c, &mut used);
+                    }
+                }
+            }
+        }
         CardObservation {
             selection: self.selection(s),
             card: c.clone(),
@@ -910,6 +960,8 @@ impl ExpeditionContext {
             },
             sources: sources_for(s, &used),
             references: Vec::new(),
+            related_decisions,
+            related_text,
         }
     }
 }
@@ -1038,7 +1090,7 @@ fn piles(p: &Piles) -> [(PileName, &Pile); 6] {
 }
 
 // Keep user-supplied text inert in terminals and Markdown.
-pub(super) fn literal(s: &str) -> String {
+pub(super) fn legacy_literal(s: &str) -> String {
     let mut out = String::new();
     for (i, c) in s.char_indices() {
         match c {
@@ -1061,6 +1113,19 @@ pub(super) fn literal(s: &str) -> String {
         }
     }
     out
+}
+
+pub(super) fn literal(s: &str) -> String {
+    let safe: String = s.chars().map(|c| {
+        if matches!(c, '\u{061c}' | '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}') {
+            ' '
+        } else {
+            c
+        }
+    }).collect();
+    legacy_literal(&safe)
+        .replace("\\!", "!")
+        .replace("\\#", "#")
 }
 
 pub(super) fn evidence(e: &Evidence) -> String {
@@ -1224,7 +1289,7 @@ pub(super) fn render_state(a: &StateAnswer) -> String {
     if s.decisions.is_empty() {
         lines.push("- None recorded.".into());
     }
-    for d in &s.decisions {
+    for (i, d) in s.decisions.iter().enumerate() {
         let role = if d.evidence.basis == Basis::HouseConvention {
             format!("House convention · {:?}", d.kind)
         } else {
@@ -1237,13 +1302,18 @@ pub(super) fn render_state(a: &StateAnswer) -> String {
             .collect::<Vec<_>>()
             .join(", ");
         lines.push(format!(
-            "- {role} · {}{} [{}]",
+            "- {role} · {}{}{} [{}]",
             literal(&d.text),
             if numbers.is_empty() {
                 String::new()
             } else {
                 format!(" · {numbers}")
             },
+            a.decision_contexts
+                .get(i)
+                .filter(|c| !c.is_empty())
+                .map(|c| format!(" · {c}"))
+                .unwrap_or_default(),
             evidence(&d.evidence)
         ));
     }
@@ -1256,7 +1326,11 @@ pub(super) fn render_state(a: &StateAnswer) -> String {
                 "{} · top {} · durability {}",
                 set(&g.cards, |id| label_id(&s.cards, id)),
                 knowledge(&g.top_card, |id| label_id(&s.cards, id)),
-                knowledge(&g.durability, u8::to_string)
+                resume::qualify_known(
+                    &g.durability,
+                    knowledge(&g.durability, u8::to_string),
+                    &g.evidence
+                )
             )
         });
         lines.push(format!(
@@ -1274,7 +1348,11 @@ pub(super) fn render_state(a: &StateAnswer) -> String {
         lines.push(format!(
             "- {} · count {} · {} · {}",
             pile_label(name),
-            pile_knowledge(&p.count, u32::to_string, &mut reasons),
+            resume::qualify_known(
+                &p.count,
+                pile_knowledge(&p.count, u32::to_string, &mut reasons),
+                &p.evidence
+            ),
             pile_knowledge(&p.face, |v| face_label(*v).into(), &mut reasons),
             set(&p.cards, |id| label_id(&s.cards, id))
         ));
@@ -1300,12 +1378,34 @@ pub(super) fn render_state(a: &StateAnswer) -> String {
     lines.join("\n")
 }
 
+pub(super) fn render_summary(a: &StateAnswer) -> String {
+    let Some(sel) = &a.selection else {
+        return "No default expedition history is available.".into();
+    };
+    let mut lines = vec![format!(
+        "Checkpoint {} · players decide what happens.",
+        selection_label(sel)
+    )];
+    if let Some(short) = &a.short_lines {
+        lines.extend(short.iter().cloned());
+    }
+    lines.join("\n")
+}
+
 fn location_text(l: &CardLocation) -> String {
     match l {
         CardLocation::Board { placement } => format!(
-            "board {:?} {} [{}]",
+            "board {:?} {}{} [{}]",
             placement.kind,
             literal(&placement.id.0),
+            if placement.kind == PlacementKind::Terrain {
+                String::new()
+            } else {
+                format!(
+                    " · attachment {}",
+                    knowledge(&placement.attached_to, |id| literal(&id.0))
+                )
+            },
             evidence(&placement.evidence)
         ),
         CardLocation::Character {
@@ -1331,7 +1431,11 @@ fn location_text(l: &CardLocation) -> String {
             literal(&player_id.0),
             literal(&group.id.0),
             knowledge(&group.top_card, |id| literal(&id.0)),
-            knowledge(&group.durability, u8::to_string),
+            resume::qualify_known(
+                &group.durability,
+                knowledge(&group.durability, u8::to_string),
+                &group.evidence
+            ),
             evidence(&group.evidence)
         ),
         CardLocation::Shared {
@@ -1347,7 +1451,7 @@ fn location_text(l: &CardLocation) -> String {
         } => format!(
             "{} ({completeness:?}, count {}, {}) [{}]",
             pile_label(*name),
-            knowledge(count, u32::to_string),
+            resume::qualify_known(count, knowledge(count, u32::to_string), e),
             knowledge(face, |v| face_label(*v).into()),
             evidence(e)
         ),
@@ -1382,6 +1486,10 @@ fn observation_text(o: &CardObservation) -> Vec<String> {
                 .iter()
                 .map(|l| format!("- {}", location_text(l))),
         );
+    }
+    if !o.related_text.is_empty() {
+        lines.push("Related recorded decisions".into());
+        lines.extend(o.related_text.iter().map(|s| format!("- {s}")));
     }
     lines
 }

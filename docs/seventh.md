@@ -153,6 +153,7 @@ categories cannot certify individual identities or detect duplicates.
 cargo run --offline --locked --bin seventh -- state
 cargo run --offline --locked --bin seventh -- card 017
 cargo run --offline --locked --bin seventh -- --snapshot examples/expedition/partial.json state
+cargo run --offline --locked --bin seventh -- --snapshot examples/expedition/resume-001.json state --short
 ```
 
 State and card read `expedition/history.json` under the selected root by
@@ -170,6 +171,14 @@ searched. State separates current observations and conventions from earlier
 unresolved questions. Unknown, partial and conflicted records remain so.
 Book citations provide rule context. Recorded evidence has its own source
 metadata, which is never opened as a path.
+
+Use `state --short` for figures, grounded choices, immediate checks and earlier
+unresolved observations. The short view preserves recorded assertions and
+conditional conventions without establishing action availability or a next
+actor. Inferred values are labelled. Card lookup includes related decisions
+linked by physical identity or a known event attachment. The short JSON has
+kind `state_summary` and the same complete typed state payload as `state`.
+See the [resume walkthrough](../examples/expedition/resume.md).
 
 Use `--json` for typed schema-1 output. Keep real inputs and output private.
 Malformed or missing explicit inputs and missing checkpoints exit 1. Invalid

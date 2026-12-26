@@ -185,3 +185,9 @@ illustrated edition shows the original artwork.
   PDF, artwork, photographs, journals, personal records and real query output
   out of Git. [AGENTS.md](AGENTS.md) explains how to use the reference and
   recorded evidence without revealing unseen cards.
+
+## Resume a recorded table
+
+For a compact checkpoint view, use `seventh state --short` with an explicit
+history or snapshot. The [fictional resume walkthrough](examples/expedition/resume.md)
+shows the full workflow and evidence report.

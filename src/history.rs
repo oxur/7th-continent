@@ -1,5 +1,5 @@
 //! Local, validated expedition histories and private Markdown recovery reports.
-use crate::expedition::*;
+use crate::{expedition::*, resume};
 use serde::{Deserialize, Serialize};
 use std::{
     collections::{BTreeMap, HashSet},
@@ -360,7 +360,10 @@ fn literal(s: &str) -> String {
             out.push_str("&gt;");
         } else if c == '&' {
             out.push_str("&amp;");
-        } else if c.is_control() || c.is_whitespace() {
+        } else if c.is_control()
+            || c.is_whitespace()
+            || matches!(c, '\u{061c}' | '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}')
+        {
             out.push(' ');
         } else {
             if "\\`*_[]!~|@".contains(c)
@@ -395,6 +398,14 @@ fn knowledge<T>(value: &Knowledge<T>, show: impl Fn(&T) -> String) -> String {
             format!("conflicted ({}) {choices}", literal(reason))
         }
     }
+}
+
+fn record_knowledge<T>(
+    value: &Knowledge<T>,
+    evidence: &Evidence,
+    show: impl Fn(&T) -> String,
+) -> String {
+    resume::qualify_known(value, knowledge(value, show), evidence)
 }
 
 fn ids(values: &[EntityId]) -> String {
@@ -448,12 +459,7 @@ fn card(s: &SnapshotData, id: &EntityId) -> String {
 }
 
 fn decision(d: &Decision, s: &SnapshotData) -> String {
-    let cards = d
-        .card_ids
-        .iter()
-        .map(|id| card(s, id))
-        .collect::<Vec<_>>()
-        .join(", ");
+    let cards = resume::decision_context(s, d, literal);
     let refs = d
         .number_refs
         .iter()
@@ -570,7 +576,7 @@ fn records(out: &mut String, s: &SnapshotData) {
                     literal(&g.id.0),
                     set(&g.cards, |id| card(s, id)),
                     knowledge(&g.top_card, |id| card(s, id)),
-                    knowledge(&g.durability, |v| v.to_string()),
+                    record_knowledge(&g.durability, &g.evidence, |v| v.to_string()),
                     evidence(&g.evidence)
                 ),
             );
@@ -591,7 +597,7 @@ fn records(out: &mut String, s: &SnapshotData) {
             format!(
                 "{name} · cards {} · count {} · face {} | {}",
                 set(&pile.cards, |id| card(s, id)),
-                knowledge(&pile.count, |v| v.to_string()),
+                record_knowledge(&pile.count, &pile.evidence, |v| v.to_string()),
                 knowledge(&pile.face, |v| format!("{v:?}")),
                 evidence(&pile.evidence)
             ),
@@ -760,7 +766,7 @@ fn projection<T: Tracked>(v: &T) -> (T, Vec<Evidence>) {
     (facts, evidence)
 }
 
-// Describe knowledge without mixing provenance into the factual comparison.
+// Comparison uses stripped projections. Descriptions retain value evidence.
 fn plain<T>(k: &Knowledge<T>, show: impl Fn(&T) -> String) -> String {
     match k {
         Knowledge::Known { value } => show(value),
@@ -774,7 +780,11 @@ fn plain<T>(k: &Knowledge<T>, show: impl Fn(&T) -> String) -> String {
             literal(reason),
             alternatives
                 .iter()
-                .map(|a| show(&a.value))
+                .map(|a| resume::qualify_known(
+                    &Knowledge::Known { value: &a.value },
+                    show(&a.value),
+                    &a.evidence
+                ))
                 .collect::<Vec<_>>()
                 .join(", ")
         ),
@@ -834,8 +844,8 @@ fn diff<T: Tracked>(
                     out,
                     format!(
                         "{label} · knowledge changed · earlier {} · here {}",
-                        describe(&before),
-                        describe(&after)
+                        describe(prior),
+                        describe(value)
                     ),
                 );
             }
@@ -975,7 +985,11 @@ fn changes(out: &mut String, a: &SnapshotData, b: &SnapshotData) {
                 literal(&v.owner.0),
                 set(&v.group.cards, |x| literal(&x.0)),
                 plain(&v.group.top_card, |x| literal(&x.0)),
-                plain(&v.group.durability, |x| x.to_string())
+                resume::qualify_known(
+                    &v.group.durability,
+                    plain(&v.group.durability, |x| x.to_string()),
+                    &v.group.evidence
+                )
             )
         },
     );
@@ -1037,7 +1051,7 @@ fn changes(out: &mut String, a: &SnapshotData, b: &SnapshotData) {
             format!(
                 "cards {} · count {} · face {}",
                 set(&p.cards, |x| literal(&x.0)),
-                plain(&p.count, |x| x.to_string()),
+                resume::qualify_known(&p.count, plain(&p.count, |x| x.to_string()), &p.evidence),
                 plain(&p.face, |x| format!("{x:?}"))
             )
         };
@@ -1046,8 +1060,8 @@ fn changes(out: &mut String, a: &SnapshotData, b: &SnapshotData) {
                 &mut facts,
                 format!(
                     "{name} · knowledge changed · earlier {} · here {}",
-                    describe(&before),
-                    describe(&after)
+                    describe(old),
+                    describe(new)
                 ),
             );
         }
@@ -1151,143 +1165,6 @@ fn changes(out: &mut String, a: &SnapshotData, b: &SnapshotData) {
     }
 }
 
-fn brief_knowledge<T>(k: &Knowledge<T>, show: impl Fn(&T) -> String) -> String {
-    match k {
-        Knowledge::Known { value } => show(value),
-        Knowledge::Unknown { .. } => "unknown".into(),
-        Knowledge::NotApplicable { .. } => "not applicable".into(),
-        Knowledge::Conflicted { alternatives, .. } => format!(
-            "conflicted ({})",
-            alternatives
-                .iter()
-                .map(|a| show(&a.value))
-                .collect::<Vec<_>>()
-                .join(" / ")
-        ),
-    }
-}
-
-fn brief_card(s: &SnapshotData, id: &EntityId) -> String {
-    let Some(c) = s.cards.iter().find(|c| c.id == *id) else {
-        return literal(&id.0);
-    };
-    let title = match &c.title {
-        Knowledge::NotApplicable { .. } | Knowledge::Unknown { .. } => literal(&c.id.0),
-        _ => brief_knowledge(&c.title, |v| literal(v)),
-    };
-    match &c.printed_number {
-        Knowledge::Known { value } => format!("{title} ({})", literal(&value.0)),
-        _ => title,
-    }
-}
-
-fn brief_set<T>(s: &ObservedSet<T>, show: impl Fn(&T) -> String) -> String {
-    let items = s.items.iter().map(show).collect::<Vec<_>>().join(", ");
-    match (s.completeness, items.is_empty()) {
-        (Completeness::Unknown, _) => "unknown".into(),
-        (Completeness::Complete, true) => "empty".into(),
-        (Completeness::Partial, true) => "partial, none recorded".into(),
-        (Completeness::Partial, _) => format!("{items} (partial)"),
-        (Completeness::Complete, _) => items,
-    }
-}
-
-fn overview(out: &mut String, s: &SnapshotData, earlier_unresolved: usize) {
-    section(out, "At the table");
-    for f in &s.board.figures.items {
-        let player = s
-            .players
-            .iter()
-            .find(|p| p.id == f.player_id)
-            .map(|p| literal(&p.label))
-            .unwrap_or_else(|| literal(&f.player_id.0));
-        let terrain = brief_knowledge(&f.terrain_id, |id| {
-            s.board
-                .placements
-                .items
-                .iter()
-                .find(|p| p.id == *id)
-                .map(|p| brief_card(s, &p.card_id))
-                .unwrap_or_else(|| literal(&id.0))
-        });
-        line(out, format!("{player} · on {terrain}"));
-    }
-    if s.board.figures.items.is_empty() || s.board.figures.completeness != Completeness::Complete {
-        line(
-            out,
-            format!("Figure coverage: {:?}", s.board.figures.completeness),
-        );
-    }
-    for p in &s.players {
-        let character = brief_knowledge(&p.character_card, |id| brief_card(s, id));
-        let hand = brief_set(&p.hand, |id| brief_card(s, id));
-        let inventory = brief_set(&p.inventory, |g| {
-            let cards = brief_set(&g.cards, |id| brief_card(s, id));
-            format!(
-                "{cards}, top {}, durability {}",
-                brief_knowledge(&g.top_card, |id| brief_card(s, id)),
-                brief_knowledge(&g.durability, |v| v.to_string())
-            )
-        });
-        line(
-            out,
-            format!(
-                "{} · {character} · hand {hand} · built groups {inventory}",
-                literal(&p.label)
-            ),
-        );
-    }
-    section(out, "Next decision");
-    let conventions: Vec<_> = s
-        .decisions
-        .iter()
-        .filter(|d| d.evidence.basis == Basis::HouseConvention)
-        .collect();
-    for d in conventions {
-        line(out, format!("Table convention · {}", literal(&d.text)));
-    }
-    let options: Vec<_> = s
-        .decisions
-        .iter()
-        .filter(|d| d.kind == DecisionKind::Option)
-        .collect();
-    if options.is_empty() {
-        line(out, "No current options recorded.");
-    }
-    for d in options {
-        let refs = d
-            .number_refs
-            .iter()
-            .map(|r| format!("{} ({:?})", literal(&r.number.0), r.role))
-            .collect::<Vec<_>>()
-            .join(", ");
-        let suffix = if refs.is_empty() {
-            String::new()
-        } else {
-            format!(" · references {refs}")
-        };
-        line(out, format!("{}{suffix}", literal(&d.text)));
-    }
-    if earlier_unresolved > 0 {
-        line(
-            out,
-            format!(
-                "{earlier_unresolved} earlier unresolved observation(s) remain in the historical section."
-            ),
-        );
-    } else {
-        line(out, "No earlier unresolved observations recorded.");
-    }
-    section(out, "Detailed records and evidence");
-    for d in s
-        .decisions
-        .iter()
-        .filter(|d| d.kind == DecisionKind::Option || d.evidence.basis == Basis::HouseConvention)
-    {
-        line(out, decision(d, s));
-    }
-}
-
 /// Render a deterministic human recovery report for the selected checkpoint.
 ///
 /// # Errors
@@ -1326,14 +1203,11 @@ pub fn render_report(history: &History, id: Option<&str>) -> Result<String, Hist
         &mut out,
         "Players decide what happens next. Consult physical cards and the rules for rulings. Unknown and partial records do not establish absence.",
     );
-    let unresolved = history.snapshots()[..index]
-        .iter()
-        .flat_map(|s| s.decisions.iter())
-        .filter(|d| d.kind == DecisionKind::Unresolved)
-        .map(|d| &d.id)
-        .collect::<HashSet<_>>()
-        .len();
-    overview(&mut out, selected, unresolved);
+    section(&mut out, "At the table");
+    for entry in resume::overview(selected, &history.snapshots()[..index], literal, false) {
+        line(&mut out, entry);
+    }
+    section(&mut out, "Detailed records and evidence");
     records(&mut out, selected);
     if index == 0 {
         section(&mut out, "Changes in recorded knowledge");
@@ -1342,26 +1216,19 @@ pub fn render_report(history: &History, id: Option<&str>) -> Result<String, Hist
         changes(&mut out, &history.snapshots()[index - 1], selected);
     }
     section(&mut out, "Earlier unresolved observations");
-    let mut seen = HashSet::new();
-    for prior in &history.snapshots()[..index] {
-        for d in prior
-            .decisions
-            .iter()
-            .filter(|d| d.kind == DecisionKind::Unresolved)
-        {
-            if seen.insert(&d.id) {
-                line(
-                    &mut out,
-                    format!(
-                        "At {} · {}",
-                        literal(&prior.snapshot_id.0),
-                        decision(d, prior)
-                    ),
-                );
-            }
-        }
+    let mut any = false;
+    for (prior, d) in resume::prior_unresolved(&history.snapshots()[..index]) {
+        any = true;
+        line(
+            &mut out,
+            format!(
+                "At {} · {}",
+                literal(&prior.snapshot_id.0),
+                decision(d, prior)
+            ),
+        );
     }
-    if seen.is_empty() {
+    if !any {
         line(&mut out, "No earlier unresolved observations recorded.");
     }
     line(

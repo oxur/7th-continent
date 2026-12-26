@@ -23,6 +23,13 @@ cargo run --offline --locked --bin rules-tool -- history-report --history expedi
 
 Open the report directly for the compact table overview, current options and historical unresolved cue. Detailed records, provenance and changes follow. The change section separates factual differences from evidence updates and source catalogue changes. To select an earlier record, pass its exact snapshot ID with `--snapshot ID` and choose a new output path. For a new session, write and validate a new snapshot, then append it. Earlier records remain intact. Dates must be nondecreasing and IDs unique. Same-day records follow append order.
 
+The overview shares its selected-checkpoint projection with `seventh state
+--short`. Physical links and known event attachments ground choices. Number
+references alone do not establish locations. Earlier unresolved observations
+retain their checkpoint identity and evidence even when local IDs repeat.
+The [resume walkthrough](../examples/expedition/resume.md) demonstrates the
+short view and a fresh report with two fictional checkpoints.
+
 ```sh
 cargo run --offline --locked --bin rules-tool -- validate-snapshot --snapshot expedition/snapshots/session-003.json
 cargo run --offline --locked --bin rules-tool -- history-append --history expedition/history.json --snapshot expedition/snapshots/session-003.json

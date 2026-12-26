@@ -618,7 +618,7 @@ fn reason(result: ModelResult) -> &'static str {
 }
 
 pub(super) fn render(a: &ModelOddsAnswer) -> String {
-    let label = super::expedition::literal(&a.profile_label);
+    let label = super::expedition::legacy_literal(&a.profile_label);
     let mut lines = vec![format!(
         "Modelled before draw · {label} · {} cards",
         a.declared_size
